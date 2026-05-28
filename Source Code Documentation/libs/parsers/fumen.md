@@ -1,0 +1,1 @@
+Fumen support is currently very limited. The implementation is the same as [[song_parser]], but with the `difficulty` parameter as a no-op. Due to lack of implementation for the `.NUSBANK` format, audio is not yet supported. As of now, the only way to load a fumen chart into the game is via [[YataiDON|command line]].

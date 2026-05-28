@@ -1,0 +1,1 @@
+Instead of using the raylib functions directly, it is interfaced in the `ray::` namespace. So all functions must be called such as `ray::InitWindow()` instead of `InitWindow()`.
