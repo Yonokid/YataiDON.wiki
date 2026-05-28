@@ -1,5 +1,4 @@
 **[[Home]]**
-[[Table of Contents|Table-of-Contents]]
 
 ---
 
