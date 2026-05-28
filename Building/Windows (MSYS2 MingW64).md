@@ -75,7 +75,21 @@ config.toml
 You will likely need to copy the DLLs to the root folder; the exe is copied automatically.
 
 ---
+## Developing with Zed
 
+[Zed](https://zed.dev) is the preferred editor for this project as it is highly compatible with C++ on multiple different platforms. To enable syntax highlighting and intellisense, you'll need to add this to your `settings.json` file:
+```json
+"lsp": {
+    "clangd": {
+      "binary": {
+        "path": "C:\\msys64\\mingw64\\bin\\clangd.exe",
+      },
+    },
+  }
+```
+This will change the default LSP from zed's default clangd to the one provided by MSYS2.
+
+---
 ## Notes
 
 - **Static linking** — the binary is linked with `-static -static-libgcc -static-libstdc++`, so it does not depend on MinGW runtime DLLs. Only the FFmpeg shared libraries need to ship alongside the executable.
