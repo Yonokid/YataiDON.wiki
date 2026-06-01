@@ -44,8 +44,23 @@
 - [camera_cloud](camera_cloud)
 - [warning_screen](warning_screen)
 
+**objects/song_select**
+- [player](player)
+- [navigator](navigator)
+- [box_base](box_base)
+- [box_song](box_song)
+- [box_folder](box_folder)
+- [neiro](neiro)
+- [modifier](modifier)
+- [ura_switch](ura_switch)
+- [diff_sort](diff_sort)
+- [search_box](search_box)
+- [dan_transition](dan_transition)
+- [song_select_script](song_select_script)
+
 **scenes**
 - [game_practice](game_practice)
 - [sandbox](sandbox)
 - [skin_viewer](skin_viewer)
+- [song_select](song_select)
 - [title](title)
