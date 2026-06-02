@@ -38,11 +38,44 @@
 **objects**
 - [enums](enums)
 
+**objects/global**
+- [allnet_indicator](allnet_indicator)
+- [chara_3d](chara_3d)
+- [coin_overlay](coin_overlay)
+- [entry_overlay](entry_overlay)
+- [fps_counter](fps_counter)
+- [indicator](indicator)
+- [nameplate](nameplate)
+- [timer](timer)
+
 **objects/title**
 - [attract_camera](attract_camera)
 - [bana_advert](bana_advert)
 - [camera_cloud](camera_cloud)
 - [warning_screen](warning_screen)
+
+**objects/entry**
+- [box](box)
+- [box_manager](box_manager)
+- [costume_menu](costume_menu)
+- [entry_overlay](entry_overlay)
+- [entry_player](entry_player)
+- [entry_script](entry_script)
+
+**objects/settings**
+- [settings_box_manager](settings_box_manager)
+- [settings_box](settings_box)
+- [option_box](option_box)
+
+**objects/result**
+- [player](player)
+- [background](background)
+- [gauge](gauge)
+- [fade_in](fade_in)
+- [bottom_characters](bottom_characters)
+- [result_crown](result_crown)
+- [high_score_indicator](high_score_indicator)
+- [score_animator](score_animator)
 
 **objects/song_select**
 - [player](player)
@@ -62,5 +95,8 @@
 - [game_practice](game_practice)
 - [sandbox](sandbox)
 - [skin_viewer](skin_viewer)
+- [entry](entry)
+- [settings](settings)
+- [result](result)
 - [song_select](song_select)
 - [title](title)

@@ -20,26 +20,26 @@ Inherits from `Screen`. Constructed with the screen name `"song_select"`.
 
 ### Members
 
-| Member | Type | Description |
-|---|---|---|
-| `state` | `SongSelectState` | Current screen state |
-| `player` | `unique_ptr<SongSelectPlayer>` | The player's UI controller |
-| `script` | `unique_ptr<SongSelectScript>` | Lua script interface for skin customisation |
-| `diff_fade_out` | `FadeAnimation*` | Fade used when transitioning out of difficulty select |
-| `game_transition` | `optional<Transition>` | Fade-to-black transition when starting a song |
-| `dan_transition` | `optional<DanTransition>` | Slide transition when entering Dan mode |
-| `diff_sort_selector` | `optional<DiffSortSelect>` | The difficulty sort overlay, created on demand |
-| `search_box` | `optional<SearchBox>` | The song search overlay, created on demand |
-| `select_timer` | `unique_ptr<Timer>` | Countdown timer shown while a song is selected |
-| `diff_select_timer` | `unique_ptr<Timer>` | Countdown timer shown during difficulty selection |
-| `indicator` | `unique_ptr<Indicator>` | Play-count indicator displayed on screen |
-| `coin_overlay` | `CoinOverlay` | Global coin display |
-| `allnet_indicator` | `AllNetIcon` | Online connectivity indicator |
-| `stats_future` | `future<Statistics>` | Async task computing difficulty statistics for diff sort |
-| `cached_stats` | `Statistics` | Statistics stored once the future resolves |
-| `song_num` | `unique_ptr<SongNum>` | Total song count display |
-| `shader` | `ray::Shader` | Colour-transform shader applied during rendering |
-| `last_diff_sort` | `pair<int,int>` | The most recently applied difficulty sort filter |
+| Member               | Type                           | Description                                              |
+| -------------------- | ------------------------------ | -------------------------------------------------------- |
+| `state`              | `SongSelectState`              | Current screen state                                     |
+| `player`             | `unique_ptr<SongSelectPlayer>` | The player's UI controller                               |
+| `script`             | `unique_ptr<SongSelectScript>` | Lua script interface for skin customisation              |
+| `diff_fade_out`      | `FadeAnimation*`               | Fade used when transitioning out of difficulty select    |
+| `game_transition`    | `optional<Transition>`         | Fade-to-black transition when starting a song            |
+| `dan_transition`     | `optional<DanTransition>`      | Slide transition when entering Dan mode                  |
+| `diff_sort_selector` | `optional<DiffSortSelect>`     | The difficulty sort overlay, created on demand           |
+| `search_box`         | `optional<SearchBox>`          | The song search overlay, created on demand               |
+| `select_timer`       | `unique_ptr<Timer>`            | Countdown timer shown while a song is selected           |
+| `diff_select_timer`  | `unique_ptr<Timer>`            | Countdown timer shown during difficulty selection        |
+| `indicator`          | `unique_ptr<Indicator>`        | Play-count indicator displayed on screen                 |
+| `coin_overlay`       | `CoinOverlay`                  | Global coin display                                      |
+| `allnet_indicator`   | `AllNetIcon`                   | Online connectivity indicator                            |
+| `stats_future`       | `future<Statistics>`           | Async task computing difficulty statistics for diff sort |
+| `cached_stats`       | `Statistics`                   | Statistics stored once the future resolves               |
+| `song_num`           | `unique_ptr<SongNum>`          | Total song count display                                 |
+| `shader`             | `ray::Shader`                  | Colour-transform shader applied during rendering         |
+| `last_diff_sort`     | `pair<int,int>`                | The most recently applied difficulty sort filter         |
 
 ### Lifecycle
 
