@@ -20,26 +20,26 @@ Inherits from `Screen`. Constructed with the screen name `"song_select"`.
 
 ### Members
 
-| Member | Type | Description |
-|---|---|---|
-| `state` | `SongSelectState` | Current screen state |
-| `player` | `unique_ptr<SongSelectPlayer>` | The player's UI controller |
-| `script` | `unique_ptr<SongSelectScript>` | Lua script interface for skin customisation |
-| `diff_fade_out` | `FadeAnimation*` | Fade used when transitioning out of difficulty select |
-| `game_transition` | `optional<Transition>` | Fade-to-black transition when starting a song |
-| `dan_transition` | `optional<DanTransition>` | Slide transition when entering Dan mode |
-| `diff_sort_selector` | `optional<DiffSortSelect>` | The difficulty sort overlay, created on demand |
-| `search_box` | `optional<SearchBox>` | The song search overlay, created on demand |
-| `select_timer` | `unique_ptr<Timer>` | Countdown timer shown while a song is selected |
-| `diff_select_timer` | `unique_ptr<Timer>` | Countdown timer shown during difficulty selection |
-| `indicator` | `unique_ptr<Indicator>` | Play-count indicator displayed on screen |
-| `coin_overlay` | `CoinOverlay` | Global coin display |
-| `allnet_indicator` | `AllNetIcon` | Online connectivity indicator |
-| `stats_future` | `future<Statistics>` | Async task computing difficulty statistics for diff sort |
-| `cached_stats` | `Statistics` | Statistics stored once the future resolves |
-| `song_num` | `unique_ptr<SongNum>` | Total song count display |
-| `shader` | `ray::Shader` | Colour-transform shader applied during rendering |
-| `last_diff_sort` | `pair<int,int>` | The most recently applied difficulty sort filter |
+| Member               | Type                           | Description                                              |
+| -------------------- | ------------------------------ | -------------------------------------------------------- |
+| `state`              | `SongSelectState`              | Current screen state                                     |
+| `player`             | `unique_ptr<SongSelectPlayer>` | The player's UI controller                               |
+| `script`             | `unique_ptr<SongSelectScript>` | Lua script interface for skin customisation              |
+| `diff_fade_out`      | `FadeAnimation*`               | Fade used when transitioning out of difficulty select    |
+| `game_transition`    | `optional<Transition>`         | Fade-to-black transition when starting a song            |
+| `dan_transition`     | `optional<DanTransition>`      | Slide transition when entering Dan mode                  |
+| `diff_sort_selector` | `optional<DiffSortSelect>`     | The difficulty sort overlay, created on demand           |
+| `search_box`         | `optional<SearchBox>`          | The song search overlay, created on demand               |
+| `select_timer`       | `unique_ptr<Timer>`            | Countdown timer shown while a song is selected           |
+| `diff_select_timer`  | `unique_ptr<Timer>`            | Countdown timer shown during difficulty selection        |
+| `indicator`          | `unique_ptr<Indicator>`        | Play-count indicator displayed on screen                 |
+| `coin_overlay`       | `CoinOverlay`                  | Global coin display                                      |
+| `allnet_indicator`   | `AllNetIcon`                   | Online connectivity indicator                            |
+| `stats_future`       | `future<Statistics>`           | Async task computing difficulty statistics for diff sort |
+| `cached_stats`       | `Statistics`                   | Statistics stored once the future resolves               |
+| `song_num`           | `unique_ptr<SongNum>`          | Total song count display                                 |
+| `shader`             | `ray::Shader`                  | Colour-transform shader applied during rendering         |
+| `last_diff_sort`     | `pair<int,int>`                | The most recently applied difficulty sort filter         |
 
 ### Lifecycle
 
@@ -130,3 +130,53 @@ Records the selected song path, hash, and genre in `SessionData`, adds the song 
 ### Virtual extension points
 
 `SongSelectScreen` is subclassed by `SongSelect2PScreen` (two-player mode) and `SongSelectPracticeScreen` (practice mode). Both variants override `select_song`, `handle_input`, `draw`, `get_game_screen_target`, and several other methods to support their respective modes.
+
+---
+
+## SongSelect2PScreen
+
+`SongSelect2PScreen` inherits from `SongSelectScreen` and adds a second `SongSelectPlayer` for P2. It uses the same `"song_select"` skin assets and routes to `Screens::GAME_2P` on confirmation.
+
+### Additional members
+
+| Member | Type | Description |
+|---|---|---|
+| `player_2` | `unique_ptr<SongSelectPlayer>` | P2's UI controller (difficulty selector, nameplate, character) |
+
+### Lifecycle
+
+```cpp
+void on_screen_start() override;
+```
+Calls `SongSelectScreen::on_screen_start()`, then constructs `player_2` for `PlayerNum::P2`.
+
+### Update
+
+```cpp
+std::optional<Screens> update() override;
+```
+Mirrors the base update loop but advances both `player` and `player_2` each frame. The transition to `GAME_2P` fires only when both `player->is_ready` and `player_2->is_ready` are true and both have selected a playable difficulty. If either player confirms the Back option, both players' ready and selected-song state are reset and the screen returns to `BROWSING`.
+
+### Input Handling
+
+```cpp
+void handle_input_browsing(double current_ms) override;
+```
+Runs P1's browsing input first. If P1 selects a song, P2's difficulty list is immediately populated with that song's difficulties (and vice versa), and the state advances to `SONG_SELECTED`. Non-song-select state changes (folder navigation, search, etc.) are propagated from whichever player triggered them.
+
+```cpp
+void handle_input_selecting() override;
+```
+Runs each player's difficulty-select input independently, skipping a player once `is_ready` is set.
+
+```cpp
+void select_song(SongBox* song) override;
+```
+Writes `SessionData` for both `PlayerNum::P1` and `PlayerNum::P2` — each with their own selected difficulty and hash — then starts the `game_transition` fade. A `Loading.png` from the song directory is added to the transition if present.
+
+### Draw
+
+```cpp
+void draw() override;
+```
+Draws background diffs for both players, then the navigator, footer script, and both players' difficulty selectors side-by-side. The `is_half` flag passed to each player's `draw()` is `true` when both players have selected the same difficulty, shrinking each selector to half-width to avoid overlap.
