@@ -7,6 +7,7 @@
 - [Mac OS](<Mac OS>)
 - [Windows (MSVC)](<Windows (MSVC)>)
 - [Windows (MSYS2 MingW64)](<Windows (MSYS2 MingW64)>)
+- [Android](<Android>)
 
 ---
 

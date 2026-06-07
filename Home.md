@@ -7,6 +7,7 @@ Choose your platform to build and run the game:
 - [Linux](Linux)
 - [Mac OS](<Mac OS>)
 - [Windows — MSYS2 MinGW64](<Windows (MSYS2 MingW64)>)
+- [Android](<Android>)
 ## Command line
 
 ```
