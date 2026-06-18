@@ -14,7 +14,7 @@ Install [Homebrew](https://brew.sh) if you don't have it, then install the requi
 
 ```bash
 brew update
-brew install cmake ninja python3 pkg-config git ffmpeg sdl3
+brew install cmake ninja python3 pkg-config git ffmpeg sdl3 libogg libvorbis flac mpg123 opus
 ```
 
 > **Optional:** Install `ccache` to speed up subsequent builds:
