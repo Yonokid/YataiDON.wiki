@@ -14,7 +14,7 @@ pacman -S \
   mingw-w64-x86_64-ninja \
   mingw-w64-x86_64-python \
   mingw-w64-x86_64-pkg-config \
-  mingw-w64-x86_64-sdl3
+  mingw-w64-x86_64-sdl3 \
   git
 ```
 
