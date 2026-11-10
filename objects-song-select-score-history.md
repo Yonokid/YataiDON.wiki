@@ -1,0 +1,30 @@
+`ScoreHistory` is the score panel that appears under an open [[objects-song-select-box-song|SongBox]] after a few seconds. It is a Lua object (`Scripts/score_history.lua`): the engine passes the saved scores and the online ranking request, the skin draws the panel.
+
+## Construction
+
+```cpp
+ScoreHistory(const std::array<std::optional<Score>, 5>& scores,
+             const std::array<std::string, 5>& hashes,
+             double current_ms);
+```
+
+- builds a Lua array of the difficulties that actually have a score, each entry `{diff, score, good, ok, bad, drumroll}`;
+- passes the current score method as `is_shinuchi` (`ScoreMethod::SHINUCHI` vs normal);
+- picks the chart used for the online ranking: the highest difficulty that has both a score and a hash (4 → 0), falling back to the highest one with a hash when nothing is scored.
+
+The object is created lazily by `SongBox::update()` once all chart hashes exist, and dropped by `reset()` / `close_box()`.
+
+## Methods
+
+```cpp
+void update(double current_ms);
+void draw();
+```
+
+`update()` asks the network for the leaderboard of the chosen chart hash once. When the answer arrives it calls the module's `set_ranking` with `{diff, entries}`, where `entries` is up to three `{name, score}` rows, then calls the module's `update` with the frame time. `draw()` calls `draw`.
+
+## When it is drawn
+
+`SongBox::draw_score_history()` — reached through `Navigator::draw_score_history()` — only draws when the yellow box is fully open and the box has been open for at least 3 seconds, so the panel does not compete with the box's own open animation.
+
+The module receives no layout from the engine: positions and fonts are entirely the skin's. See [[scenes-song-select]] for the screen and [[objects-song-select-box-song]] for the owner.

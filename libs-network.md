@@ -1,0 +1,106 @@
+`src/libs/network/network.{h,cpp}` is the Hiroba client. A single global `NetworkClient network` talks to the backend over HTTP and keeps all in-flight requests asynchronous so the game loop never blocks. The matching server lives in `hiroba/`; see [[Source-Architecture|Source Architecture]].
+
+## Compile switch
+
+`NETWORK_ENABLED` is defined only when both `NETWORK_URL` and `NETWORK_AUTH_KEY` were configured (from `.env` or CMake) and the target is not Emscripten. Without it:
+
+- `NetworkClient` compiles to no-op stubs: every submit and fetch returns an empty result, `is_online()` is always `false`, and `update()` does nothing.
+- Online play, card login, score sync and Hiroba cosmetics are unavailable; local profiles and scores still work.
+
+The HTTP library itself is gated separately by `YATAIDON_HAS_HTTP`, which CMake defines for non-Emscripten builds that link cpr (the PS5 build does not). The [[libs-skin-updater|skin updater]] needs only that macro, so skins can still update on a build without Hiroba credentials.
+
+`NETWORK_URL` is the base URL with trailing slashes stripped. `NETWORK_AUTH_KEY` is embedded at build time, lightly obfuscated, and used to sign requests.
+
+## Authentication
+
+Every request carries `signed_headers(method, path, params)`:
+
+| Header | Value |
+| --- | --- |
+| `X-Timestamp` | Unix seconds |
+| `X-Nonce` | 32 random hex characters |
+| `X-Signature` | Hex HMAC-SHA256 of `METHOD\nPATH\nk=v&...\nTIMESTAMP\nNONCE`, keyed with the auth key |
+| `X-Client-Version` | `CLIENT_VERSION`, set from the CMake project version |
+
+The signed parameter list is a `std::map`, so parameters are canonicalised in key order. Most calls also send the same values as query parameters and/or a form payload.
+
+Android builds pass `android_ca()` as the SSL options; it loads the platform CA store so HTTPS works with the NDK's curl.
+
+## Online state
+
+```cpp
+void update(double current_ms);
+bool is_online() const;
+bool is_outdated() const;
+bool is_tournament() const;
+bool tournament_offline() const;
+bool probe_online();
+void start_probe();
+bool probing() const;
+std::vector<std::string> active_campaigns() const;
+```
+
+`update()` is called every frame. It polls a `/health` heartbeat at most every 120 seconds, and on each response updates:
+
+- `online` (HTTP 200),
+- `outdated` (`min_client_version` above `CLIENT_VERSION`),
+- `tournament` and the campaign list,
+- the current Kinotake team leader.
+
+`probe_online()` is the blocking startup check (1.5 s timeout); `start_probe()` is the non-blocking version and reports through `probing()` / `is_online()`. Everything is disabled when `[network] online_play` is false, even in a network-enabled build.
+
+`active_campaigns()` returns nothing while offline or when the current screen sets the `DISABLE_CAMPAIGNS` option.
+
+## Endpoints
+
+| Endpoint | Method | Used for |
+| --- | --- | --- |
+| `/health` | GET | Heartbeat, minimum version, tournaments, campaigns, Kinotake totals |
+| `/user` | GET | Whole profile (`fetch_user`), scores (`fetch_scores`), import flag |
+| `/register_user` | POST | Create an account from a username (and optional card idm) |
+| `/update_username` | POST | Rename |
+| `/update_costume` | POST | Save character/costume selection |
+| `/submit_score` | POST | One play: score fields, input log, modifiers, gauge, judge params |
+| `/submit_dan` | POST | One dan attempt with its per-song rows |
+| `/song_ranking` | GET | Top three for a chart hash |
+| `/replay` | GET | Replay input log and player data by score id |
+| `/poll_jump` | GET | Operator-requested song jump and replay jump |
+| `/gacha` | POST | Puchichara gacha |
+| `/kinotake` | POST | Kinotake play result |
+| `/don_points` | POST | Don point tally per seat |
+| `/medals` | POST | Medal claim |
+| `/revive_result` | POST | Whether a revive succeeded |
+| `/ai_battle` | GET/POST | AI battle status and result |
+| `/reward_shop`, `/reward_shop/buy` | GET/POST | Reward shop lineup and purchase |
+| `/campaign_costume` | POST | Unlock a campaign costume |
+| `/rewards` | GET | Owned cosmetics |
+| `/clear_import_flag` | POST | Acknowledge an account import |
+
+## API shape
+
+```cpp
+std::optional<RemoteUser> fetch_user(const std::string& access_code);
+std::vector<RemoteScore> fetch_scores(const std::string& access_code);
+void submit_score(const std::string& hash, int difficulty, const std::string& access_code, const Score& score,
+                  const InputLog& input_log, int64_t played_at, const std::string& modifiers_json,
+                  bool chara_is_costume, int chara_cos_index, const std::string& source_folder = "",
+                  int gauge = -1, const std::optional<JudgeParams>& judge_params = std::nullopt);
+void submit_dan(const std::string& access_code, const std::string& course_id, const DanResultData& rd,
+                const std::vector<DanSongEntry>& dan_songs, int arrival);
+```
+
+`fetch_user()` is one blocking `GET /user` for username, title, colours and costume; `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
+
+Scores are submitted with a JSON input log (`map_to_json`) and `modifiers_to_json`; `played_at` is Unix seconds. `fetch_scores()` returns `RemoteScore { hash, difficulty, Score }` for [[libs-file-scores|ScoresManager::apply_remote_scores]].
+
+Long-running requests are stored as `cpr::AsyncResponse` members and drained in `update()`: score submit, dan, gacha, Kinotake, don points, medals, revive, AI battle, shop, replay, leaderboard and heartbeat. Results land in the matching `take_*()` method (`take_replay_result`, `take_gacha_result`, `take_song_jump_result`, …). Pending counters (`kinotake_pending()`, `don_points_pending()`, `reward_shop_pending()`, `ai_battle_pending()`) let screens wait for a response.
+
+The leaderboard caches per hash and coalesces concurrent requests, including a queued "next" hash.
+
+## Card reader and accounts
+
+Card scans are handled by the entry/title screens, not by `NetworkClient`: a scan resolves to an access code, which becomes `config.network.access_code_1` or `_2`. While a scanned card owns a seat, `global_data.card_override[slot]` is set so `save_config()` writes the previous configured code back instead of the card's. Seats joined without a card use `guest:<n>` ids (`is_guest_id()`); guest profiles and scores never touch SQLite or the server. See [[libs-optional-card-reader|Card Reader]].
+
+## Android self-update
+
+On Android, `check_and_install_android_update()` and the update branch of `update()` fetch `checksums-android.sha256` and the update APK from the project's GitHub releases, verify the APK's SHA-256 against the checksum, write it to `/sdcard/YataiDON/update.apk`, and ask the activity to install it. `update_apk.sha256` records the installed checksum so an unchanged build is not downloaded again.

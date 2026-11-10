@@ -1,1 +1,0 @@
-The simulator supports `.osu` and `.osz` files. The parser follows the same implementation as [[song_parser]]. This source code is not documented as I am not the maintainer of it
