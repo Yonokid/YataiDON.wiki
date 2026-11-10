@@ -87,6 +87,10 @@ bool is_guest_id(const std::string& id);
 bool guests_only(bool two_player);
 void load_skin();
 void unload_skin();
+void set_user_appearance(const std::string& skin, const std::string& language);
+void clear_user_appearance();
+void apply_user_appearance();
+void revert_user_appearance();
 void queue_window_resize(int width, int height);
 bool apply_queued_window_resize();
 void drop_other_screens_for_skin_reload();
@@ -95,5 +99,7 @@ void reload_current_screen_scripts();
 ```
 
 `load_skin()` extracts the skin if needed, resolves the font for `general.language` (falling back to `Fonts/font.ttf`), initialises `tex`, `global_tex` (loading the `global` folder), `script_manager`, `font_manager` and the audio device, then queues a window resize to the skin's resolution. Any failure rolls back and rethrows, which is what puts the game in skinless onboarding. `unload_skin()` releases assets while the graphics context is still alive.
+
+`set_user_appearance()` stores the skin/language a logged-in account picked on the website (the first seat to log in owns the credit's look; a second seat cannot override it); `apply_user_appearance()` writes them into the config when the credit starts (`entry` ending) and `revert_user_appearance()` puts the cabinet's own values back when a screen goes to `TITLE`. Both set `skin_reload_pending`, and the main loop rebuilds every screen against the new skin before the next screen starts. A skin the cabinet does not have is ignored, and `save_config()` writes the cabinet's own values for `paths.skin` / `general.language` while an account's choice is active.
 
 `reload_skin_screens()` rebuilds every screen except the current one; `reload_current_screen_scripts()` clears all screens and re-initialises Lua, so a script edit takes effect. Both are used by the debug menu and the skin updater.

@@ -56,7 +56,7 @@ std::vector<std::string> active_campaigns() const;
 | Endpoint | Method | Used for |
 | --- | --- | --- |
 | `/health` | GET | Heartbeat, minimum version, tournaments, campaigns, Kinotake totals |
-| `/user` | GET | Whole profile (`fetch_user`), scores (`fetch_scores`), import flag |
+| `/user` | GET | Whole profile (`fetch_user`, including per-account `settings`), scores (`fetch_scores`), import flag |
 | `/register_user` | POST | Create an account from a username (and optional card idm) |
 | `/update_username` | POST | Rename |
 | `/update_costume` | POST | Save character/costume selection |
@@ -89,7 +89,7 @@ void submit_dan(const std::string& access_code, const std::string& course_id, co
                 const std::vector<DanSongEntry>& dan_songs, int arrival);
 ```
 
-`fetch_user()` is one blocking `GET /user` for username, title, colours and costume; `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
+`fetch_user()` is one blocking `GET /user` for username, title, colours, costume and the account's `skin` / `language` preferences; `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
 
 Scores are submitted with a JSON input log (`map_to_json`) and `modifiers_to_json`; `played_at` is Unix seconds. `fetch_scores()` returns `RemoteScore { hash, difficulty, Score }` for [[libs-file-scores|ScoresManager::apply_remote_scores]].
 

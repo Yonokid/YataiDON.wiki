@@ -37,6 +37,7 @@ The file is split into tables:
 | `practice_mode_bar_delay` | Delay before practice playback starts |
 | `skin_updater` | Check skin repositories for updates |
 | `fast_transitions` | Shorten screen transitions |
+| `ignore_account_appearance` | Keep this cabinet's skin and language even for accounts that picked their own (`false` by default) |
 | `touch_input` | Enable touch drum input (Android/iOS) |
 | `touch_drum_size` | Touch drum scale |
 | `webcam_number` | Camera index for webcam backgrounds; `-1` disables |
@@ -71,6 +72,16 @@ start_path = '/path/to/start/folder'
 ```
 
 `tja_path` is a list of song roots. `start_path` is the folder song select opens first. The active skin must exist under `Skins/`.
+
+### Per-account skin and language
+
+An online account can set a skin and a language on the website, next to its title and costume. On a shared cabinet the client applies them when that account's credit starts and reloads the skin, then goes back to this file's `paths.skin` and `general.language` at the title screen, so the next player gets the cabinet's own setup.
+
+- A skin the cabinet does not have under `Skins/` is ignored; the cabinet's skin is used instead.
+- A credit never writes these values back to `config.toml`.
+- With two seats the first account to log in decides; the second seat's preference is ignored.
+- `[general] ignore_account_appearance = true` turns the whole thing off: every account plays with this cabinet's skin and language.
+- The skin reload costs a transition, so accounts that keep the cabinet's values see no reload at all.
 
 ### `[network]`
 
