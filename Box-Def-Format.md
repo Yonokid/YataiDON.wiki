@@ -1,6 +1,6 @@
 # box.def format
 
-A `box.def` file turns the folder it sits in into a **box** on the song select screen: a genre folder, a collection folder, or a coloured folder with no genre art. It is plain text, one directive per line.
+A `box.def` file turns the folder it sits in into a **box** on the song select screen: a genre folder, a collection folder, or a coloured folder with no genre art.
 
 ```
 Songs/
@@ -26,10 +26,10 @@ Songs use the nearest `box.def` at or above their own folder, so one file covers
 
 ## Encoding and line syntax
 
-- UTF-8 with or without a BOM, or Shift-JIS (older simulators). The BOM is stripped and Shift-JIS is converted on read.
+- UTF-8 with BOM
 - Leading and trailing spaces, tabs and carriage returns are trimmed from each line.
 - Directives are matched case-sensitively, after leading and trailing whitespace is trimmed.
-- Anything that is not a recognised directive is ignored. There is no comment syntax.
+- Anything that is not a recognised command is ignored
 - The value starts immediately after the colon. `#TITLE:My Song` gives `My Song`; `#TITLE: My Song` keeps the leading space.
 - An invalid colour value throws while the folder is parsed, so keep colour strings well formed.
 
@@ -112,13 +112,18 @@ Setting `#BOXCOLOR` or `#BACKCOLOR` also clears the genre texture, which is how 
 A genre folder with localised text and colours:
 
 ```
-#TITLE:Namco Original
-#TITLEJA:ナムコオリジナル
-#GENRE:NAMCO
-#BOXCOLOR:#ff5a13
-#FORECOLOR:#941800
-#BOXEXPLANATION1:Namco's own songs.
-#BOXEXPLANATIONJA1:ナムコのオリジナル曲。
+#TITLEJA:ゲームミュージック
+#TITLEZH:游戏音乐
+#TITLE:Game Music
+#GENRE:ゲームミュージック
+#BACKCOLOR:#9C75BD
+#FORECOLOR:#4f2886
+#BOXEXPLANATION1:Energetic songs
+#BOXEXPLANATION2:from your
+#BOXEXPLANATION3:favorite games!!
+#BOXEXPLANATIONJA1:ゲームで使われた
+#BOXEXPLANATIONJA2:ノリノリな曲が
+#BOXEXPLANATIONJA3:えらべるよ!!
 ```
 
 A plain coloured folder with no genre art:
