@@ -9,7 +9,7 @@ The panel is drawn by the skin; this object owns the rows and the state.
 | Row | Added when | Values |
 |---|---|---|
 | `skip` | `OPTION_SKIP_ROW` skin option | off / on |
-| `neiro` | `OPTION_NEIRO_ROW` skin option | the `neiro_list.txt` sounds plus the silent entry |
+| `neiro` | `OPTION_NEIRO_ROW` skin option | the `read_neiro_names()` sounds plus the silent entry |
 
 | Row | Value |
 |---|---|
@@ -20,7 +20,7 @@ The panel is drawn by the skin; this object owns the rows and the state.
 | `random` | `modifier_random` 0 off, 1 kimagure, 2 detarame |
 | `skip` | `modifier_skip`, greyed out for `PlayerNum::TWO_PLAYER` |
 
-The `neiro` row keeps its own index and loads a preview sound on every step, playing it as a hit sound.
+The `neiro` row keeps its own index and loads a preview sound on every step, from the resolved skin chain, playing it as a hit sound.
 
 ## Construction
 

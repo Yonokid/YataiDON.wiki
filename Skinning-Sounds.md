@@ -53,7 +53,7 @@ Sounds/hit_sounds/
 │   └── ka.ogg
 ```
 
-`neiro_list.txt` lists the display names, one per line, in folder order. The engine appends a final silence entry ("無音"); choosing it stores `neiro_index = -1`.
+`neiro_list.txt` lists the display names, one per line, in folder order. A skin can translate them with `neiro_list_<language>.txt` (`neiro_list_en.txt`, `neiro_list_zh.txt`, …); the engine takes the first of the current language, `ja`, `en`, then the plain `neiro_list.txt`, so both lists must keep the same folder order. The engine appends a final silence entry labelled with the skin's `modifier_text_muon` text; choosing it stores `neiro_index = -1`.
 
 The neiro selector previews folder `0` with `don.wav` and the other folders with `don.ogg`. The game itself loads `don.ogg` and `ka.ogg` from the chosen folder as `hitsound_don_1p`, `hitsound_kat_1p`, `hitsound_don_2p` and `hitsound_kat_2p`.
 

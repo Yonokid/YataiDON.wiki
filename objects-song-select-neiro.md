@@ -8,7 +8,7 @@ The panel itself is drawn by the skin (`draw_option_panel`); this object owns th
 NeiroSelector(PlayerNum player_num, PlayerData* player);
 ```
 
-- reads `Sounds/hit_sounds/neiro_list.txt` from the resolved skin chain, one sound name per line, and appends the silent entry `"無音"`;
+- reads the names with `read_neiro_names()` (`neiro_list_<language>.txt`, falling back to `ja`, `en`, then `neiro_list.txt`, all through the resolved skin chain) and appends the silent entry labelled with the skin's `modifier_text_muon` text;
 - starts from `player->neiro_index` (`-1` means the silent entry) and clamps it into range;
 - loads the selected sound and plays `voice_hitsound_select_<n>p`;
 - grabs the shared animations: panel slide `28` (and `43` for the slide-out when the skin has it), arrow fade `29`, arrow move `30`, sideways text move `31` and fade `32`.
