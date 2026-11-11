@@ -3,14 +3,13 @@
 ## Construction
 
 ```cpp
-GenreBG(const std::string& text_name, std::optional<Color> color, TextureIndex texture_index, float distance);
+GenreBG(const std::string& text_name, std::optional<Color> color, float distance);
 ```
 
 | Parameter | Description |
 |---|---|
 | `text_name` | Folder name for the title tab; the font shrinks by 10·scale at 30+ characters |
 | `color` | Optional tint; loads a colour-transform shader so the skin can recolour the band |
-| `texture_index` | Frame of the genre background atlas |
 | `distance` | How far the band slides in, clamped to the screen width |
 
 All four entry animations start immediately, and their durations are multiplied by 0.2 when `general.fast_transitions` is on:

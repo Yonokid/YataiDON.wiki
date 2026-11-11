@@ -13,7 +13,6 @@ Sets `text_name = "BACK_BOX"` and otherwise behaves exactly like a base box. The
 | Field | Value |
 |---|---|
 | `back_color`, `fore_color` | `BackBox::COLOR` — `Color(170, 115, 35)` |
-| `texture_index` | `TextureIndex::NONE` (the recoloured folder board) |
 | `genre_index` | The genre of the folder being left, or `GenreIndex::NAMCO` |
 
 Passing the folder's genre is what keeps the repeated inline back boxes the same colour as the folder they belong to.

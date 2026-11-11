@@ -7,11 +7,11 @@
 | Field | Type | Description |
 |---|---|---|
 | `name` | `std::string` | Display name override |
-| `texture_index` | `TextureIndex` | Box background texture; `NONE` means "recolour the green folder board" |
 | `genre_index` | `GenreIndex` | Genre, drives the background colour and voice |
 | `genre_label` | `std::string` | Localised genre name |
 | `collection` | `std::string` | Collection kind (`RECENT`, `FAVORITE`, `NEW`, `SEARCH`, `DIFFICULTY`, `RECOMMENDED`, `PLAY_COUNT`, AI-assigned, waiwai, ...) |
-| `back_color` / `fore_color` / `box_color` | `std::optional<Color>` | Colour overrides |
+| `back_color` / `box_color` | `std::vector<Color>` | Colour lists; empty = unset, one colour = flat recolour, two or more = a gradient from top to bottom |
+| `fore_color` | `std::optional<Color>` | Outline / text colour override |
 | `explanation` | `std::array<std::string, 3>` | Up to three description lines |
 
 `resolve_box_colors()` (`color_utils.h`) turns those three overrides into `BoxColors{box, outline, text}`; `DEFAULT_COLORS` supplies per-genre defaults.
@@ -38,8 +38,8 @@ The box starts at `+infinity` on the x axis and fades in over 266 ms after a 100
 |---|---|---|
 | `text_name` | `std::string` | Raw name; `SongBox` and `DanBox` overwrite it |
 | `genre_index`, `genre_label`, `collection`, `explanation` | | Copied from `BoxDef` |
-| `texture_index` | `TextureIndex` | Background texture |
-| `back_color` / `fore_color` / `text_color` | `std::optional<Color>` / `Color` | Resolved colours |
+| `back_color` | `std::vector<Color>` | Resolved box colours (`box_color` if set, else `back_color`); drives the recolour shader (first colour) and the gradient textures (two or more) |
+| `fore_color` / `text_color` | `Color` | Resolved colours |
 | `fade`, `open_anim`, `open_fade` | `unique_ptr<...>` | Lifecycle animations |
 | `position` | `float` | Position along the list axis (x, or y in a vertical gallery) |
 | `cross_pos`, `cross_target`, `cross_lead`, `move_delta` | `float` | Row-axis drift for a vertical gallery |
@@ -98,7 +98,7 @@ float box_y() const;   // vertical ? position : 0
 | `has_recolor()` / `begin_recolor()` / `end_recolor()` | Shader guard for genre-coloured folder boards |
 | `lua_kind()` | Which usertype the script receives |
 
-The bindings (`box_lua_bindings.cpp`) expose `box_x`, `box_y`, `left_bound`, `right_bound`, `fade`, `open_fade`, `open_anim`, `draw_state`, `lua_kind`, `text_name`, `path`, `is_new`, `genre_frame`, `fore_color`, `name`, `collection`, `genre_index`, `texture_index` and the recolour guard.
+The bindings (`box_lua_bindings.cpp`) expose `box_x`, `box_y`, `left_bound`, `right_bound`, `fade`, `open_fade`, `open_anim`, `draw_state`, `lua_kind`, `text_name`, `path`, `is_new`, `genre_frame`, `fore_color`, `name`, `collection`, `genre_index`, `texture_index` (0 = recolourable flat texture, 1 = recommended, 2 = favorite) and the recolour guard.
 
 `utf8_char_count()` (also in `box_base.h`) counts code points after stripping text markup; every box uses it to shrink long names.
 

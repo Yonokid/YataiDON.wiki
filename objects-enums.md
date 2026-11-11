@@ -65,12 +65,6 @@ Returns `"normal"`, `"expert"` or `"master"`; an out-of-range value returns `"no
 | `WAIWAI_TUTORIAL_SELECTED` | Waiwai how-to-play movie selected                |
 | `WAIWAI_MODE_SELECTED`  | Waiwai mode selected on the 2P screen              |
 
-## TextureIndex
-
-The frame used when a song box is built from a special folder. `NONE = 0`, `VOCALOID = 1`, `DEFAULT = 2`, `RECOMMENDED = 3`, `FAVORITE = 4`, `RECENT = 5`. Gradients are real textures rather than tints, hence the index.
-
-`TEXTURE_MAP` maps folder names (`"VOCALOID"`, `"ボーカロイド"`, `"RECOMMENDED"`, `"FAVORITE"`, `"RECENT"`) to those values.
-
 ## GenreIndex
 
 | Value | Genre      | Value | Genre       |

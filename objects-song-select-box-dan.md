@@ -7,7 +7,7 @@ DanBox(const fs::path& path, const std::string& title, int color,
        const std::vector<DanSongEntry>& songs, const std::vector<Exam>& exams, int total_notes);
 ```
 
-The base `BoxDef` is synthesised: `texture_index = TextureIndex(color)`, `genre_index = GenreIndex::DAN`, no collection. The constructor stores the course and sets `text_name = title`.
+The base `BoxDef` is synthesised: `box_color` = the colour list for `color` 1, 2 and 5 (empty for 0; more than one colour is a gradient); colours 3 and 4 use the painted skin textures (`texture_index` 1 and 2), `genre_index = GenreIndex::DAN`, no collection. The constructor stores the course and sets `text_name = title`.
 
 ## Members
 

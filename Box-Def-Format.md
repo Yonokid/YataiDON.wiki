@@ -41,8 +41,8 @@ Songs use the nearest `box.def` at or above their own folder, so one file covers
 | `#TITLE<LANG>:text` | Localised name, e.g. `#TITLEEN:`, `#TITLEJA:`, `#TITLEZH:`, `#TITLEKO:`. Overrides `#TITLE` for that language. |
 | `#GENRE:name` | Genre. Sets the genre label, genre colours and (for a few names) the box texture. |
 | `#COLLECTION:name` | Turns the box into a dynamic collection (see below). |
-| `#BOXCOLOR:#RRGGBB` | Tints the box body. Takes precedence over `#BACKCOLOR`. Also disables the genre texture, giving a flat coloured box. |
-| `#BACKCOLOR:#RRGGBB` | Box background colour when `#BOXCOLOR` is absent. Also disables the genre texture. |
+| `#BOXCOLOR:#RRGGBB[,#RRGGBB...]` | Tints the box body. Takes precedence over `#BACKCOLOR`. Also disables the genre texture, giving a flat coloured box. |
+| `#BACKCOLOR:#RRGGBB[,#RRGGBB...]` | Box background colour when `#BOXCOLOR` is absent. Also disables the genre texture. |
 | `#FORECOLOR:#RRGGBB` | Outline colour. When `#BOXCOLOR` is set it is also used for the title text. |
 | `#BOXEXPLANATION1:text` | First explanation line (up to three: `1`, `2`, `3`). |
 | `#BOXEXPLANATION<LANG>1:text` | Localised explanation line, e.g. `#BOXEXPLANATIONEN1:`. Overrides the plain line for that language. |
@@ -72,7 +72,7 @@ Directives are applied in file order where they overlap. A later `#GENRE` or `#C
 | Dan | `DAN`, `段位道場` |
 | Difficulty | `DIFFICULTY` |
 
-An unknown genre falls back to the default genre (magenta box). `VOCALOID`/`ボーカロイド`, `RECOMMENDED`, `FAVORITE` and `RECENT` also select a dedicated box texture.
+An unknown genre falls back to the default genre. Box colour comes only from `#BOXCOLOR` / `#BACKCOLOR`; a box.def without either draws the skin's plain folder texture. `#COLLECTION:RECOMMENDED` and `#COLLECTION:FAVORITE` keep painted skin textures (frames 1 and 2 of the `box/folder_*` textures, frame 0 is the flat recolour base) unless a colour directive follows; the default, Vocaloid and Recent folders carry their old looks as `#BOXCOLOR` gradients.
 
 ### Collections
 
@@ -92,6 +92,8 @@ A collection gathers songs from the folder beside it — or from every configure
 
 An unrecognised collection value does not enable a dynamic collection; the box still opens and lists its own contents.
 
+`#COLLECTION:COLLAB` is not a dynamic collection: the folder lists its own songs and the skin draws its collab overlay (`genre_overlay`) on the box instead of the genre graphic and explanation. Songs inside a COLLAB folder keep the name outline of the genre folder they come from (for song lists), or of their own TJA `GENRE`, not the folder's colours.
+
 `#COLLECTION:` also sets the genre and box texture from the value, so a `#COLLECTION:FAVORITE` box looks like the favourite genre unless a colour directive overrides it.
 
 ## Colours
@@ -106,6 +108,16 @@ Resolution when no colour is given:
 - `#FORECOLOR` sets the outline, and the title text when `#BOXCOLOR` is present; text is white otherwise.
 
 Setting `#BOXCOLOR` or `#BACKCOLOR` also clears the genre texture, which is how you make a plain coloured folder.
+
+### Gradients
+
+Give `#BOXCOLOR` or `#BACKCOLOR` two or more comma-separated colours for a top-to-bottom gradient, with the stops evenly spaced:
+
+```
+#BOXCOLOR:#D328D8,#21CFB5,#BDF739
+```
+
+The first colour is still used for the outline and as the fallback. The gradient is drawn on the box and the open folder background in skins that support it (PyTaikoGreen); the tab above an opened folder and the clip on a closed folder stay the flat first colour. If both directives carry a list, `#BOXCOLOR` wins.
 
 ## Examples
 

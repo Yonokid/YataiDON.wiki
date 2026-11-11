@@ -17,6 +17,7 @@ Takes its name from `box_def.name` and creates the 166 ms `enter_fade`. The song
 | `crown` / `crown_p2` | `std::map<int, Crown>` | Best crown per difficulty for P1 / P2 |
 | `entered` | `bool` | The folder has been entered |
 | `genre_voice_started` | `bool` | The hover voice is playing |
+| `custom_voice` | `std::string` | Sound name of `box.ogg`, loaded in `load_text()`; empty when absent |
 | `enter_fade` | `unique_ptr<FadeAnimation>` | Entry fade |
 | `box_texture` / `box_icon` | `std::optional<Texture>` | Folder art from disk |
 
@@ -37,7 +38,7 @@ void exit_box() override;
 std::string hover_voice() const;
 ```
 
-Returns `voice_waiwai_open` / `voice_waiwai_exit` for the waiwai collection folders, otherwise `genre_voice_<genre index>`.
+Returns `voice_waiwai_open` / `voice_waiwai_exit` for the waiwai collection folders, then `custom_voice` when the folder has a `box.ogg`, otherwise `genre_voice_<genre index>`.
 
 `enter_box()` sets `entered`, starts `enter_fade` and stops the hover voice; `exit_box()` clears `entered` and resets the fade.
 
