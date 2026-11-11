@@ -62,7 +62,7 @@ Defaults come from the `get_config()` fallbacks, not the in-class initialisers (
 | `keys.exit_key` / `fullscreen_key` / `borderless_key` | `Q` / `f11` / `f10` |
 | `keys.pause_key` / `back_key` / `restart_key` | `space` / `escape` / `f1` |
 | `keys_1p` | `D F J K` |
-| `keys_2p` | `Z X C V` |
+| `keys_2p` | none |
 | `gamepad_1p` | `10 16 17 12` |
 | `audio.sample_rate` | `44100` |
 | `audio.buffer_size` | `128` (`256` on Android) |

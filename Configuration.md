@@ -147,6 +147,6 @@ Defaults from `config.toml`:
 | Borderless | `F10` |
 | Exit | `Q` |
 
-Player 2 defaults to `V`/`C` (left) and `M`/`,` (right). Bindings accept key names such as `escape`, `f11`, `comma`, `space`, single letters, and digits.
+Player 2 has no keyboard bindings by default; set them in Settings. Bindings accept key names such as `escape`, `f11`, `comma`, `space`, single letters, and digits.
 
 See [Command line](Home#command-line) for launching a chart directly.
