@@ -17,7 +17,7 @@ Loads the `NetworkMsg` class from `Scripts/global/network_msg.lua` with no argum
 void show(const std::string& label);
 void hide();
 ```
-Forward the label / hide request to the script. The label is a key into the script's `NetworkMsg.LABELS` table; each key selects a bar frame, dots animation and text:
+Forward the label / hide request to the script and hold the engine input lock while the banner is up (via `set_modal_input_lock` in `libs/math/animation.h`), so presses made during a network wait are dropped instead of buffering for the screen behind it. The label is a key into the script's `NetworkMsg.LABELS` table; each key selects a bar frame, dots animation and text:
 
 | Label | Meaning |
 |---|---|
