@@ -123,7 +123,7 @@ void toggle_favorite(SongBox* song);
 void add_to_recent(const SongBox* song);
 ```
 
-Both rewrite `song_list.txt` in the `FAVORITE` / `RECENT` folder through `queue_song_list_write()` and invalidate the folder summaries. `toggle_favorite()` needs a chart hash, so it refuses songs whose hash cannot be computed.
+Both rewrite `song_list.txt` in the `FAVORITE` / `RECENT` folder through `queue_song_list_write()` and invalidate the folder summaries. `toggle_favorite()` needs a chart hash, so it refuses songs whose hash cannot be computed. With an account owning the lists (see [[libs-file-filesystem|libs-file-filesystem]]) the write goes to that account's file and the whole list is also sent to the server on a worker thread. `init()` calls `reload_favorites()` so a list downloaded at login replaces what `preload()` read at startup.
 
 ## Jumping
 

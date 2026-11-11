@@ -73,15 +73,19 @@ start_path = '/path/to/start/folder'
 
 `tja_path` is a list of song roots. `start_path` is the folder song select opens first. The active skin must exist under `Skins/`.
 
-### Per-account skin and language
+### Per-account settings
 
-An online account can set a skin and a language on the website, next to its title and costume. On a shared cabinet the client applies them when that account's credit starts and reloads the skin, then goes back to this file's `paths.skin` and `general.language` at the title screen, so the next player gets the cabinet's own setup.
+An online account can set a skin, a language, its modifiers and neiro, and its favorites on the website, next to its title and costume. On a shared cabinet the client applies the skin and language when that account's credit starts and reloads the skin, then goes back to this file's `paths.skin` and `general.language` at the title screen, so the next player gets the cabinet's own setup.
 
 - A skin the cabinet does not have under `Skins/` is ignored; the cabinet's skin is used instead.
 - A credit never writes these values back to `config.toml`.
 - With two seats the first account to log in decides; the second seat's preference is ignored.
 - `[general] ignore_account_appearance = true` turns the whole thing off: every account plays with this cabinet's skin and language.
 - The skin reload costs a transition, so accounts that keep the cabinet's values see no reload at all.
+
+Modifiers and neiro are applied at login for every online account, and the panel pushes the account's values back when it closes, so the website and the cabinet stay in step. A neiro index the cabinet's skin does not have is clamped to the last sound it does have.
+
+Favorites and recently played stay local (`Songs/14 Favorites/song_list.txt` and `Songs/15 Recently Played/song_list.txt`, shared by everyone on the cabinet) unless `guest_mode` is on, where a carded account gets its own lists from the server instead. See `[network]` below.
 
 ### `[network]`
 
@@ -91,7 +95,7 @@ An online account can set a skin and a language on the website, next to its titl
 | `online_play` | Send requests to the backend at runtime |
 | `sync_scores` | Download scores at startup |
 | `auto_login` | Log in automatically on launch |
-| `guest_mode` | Seats joined without a card play as guests and save nothing |
+| `guest_mode` | Seats joined without a card play as guests and save nothing. A carded account here keeps its favorites and recently played on the server (`song_list_<access_code>.txt`) and syncs them both ways; guests still see no collection folders |
 
 Online features also require a build configured with `NETWORK_URL` and `NETWORK_AUTH_KEY` (below).
 

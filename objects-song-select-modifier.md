@@ -30,6 +30,8 @@ ModifierSelector(PlayerNum player_num, PlayerData* player);
 
 Builds the row list, reads the language for labels, grabs animations 28/29/30/31/32 (plus the optional 43 close animation), starts the slide-in and plays `voice_options_<n>p`. The destructor unloads the neiro preview.
 
+`song_select/player.cpp` calls `SongSelectPlayer::push_modifiers()` when the panel closes: after `scores_manager.save_player_data()` it sends the six rows and the neiro index to the account's `user_settings` on a worker thread, so the website copy stays current. It is skipped offline and for guest ids.
+
 ## Members
 
 | Member | Type | Description |

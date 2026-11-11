@@ -56,9 +56,11 @@ std::vector<std::string> active_campaigns() const;
 | Endpoint | Method | Used for |
 | --- | --- | --- |
 | `/health` | GET | Heartbeat, minimum version, tournaments, campaigns, Kinotake totals |
-| `/user` | GET | Whole profile (`fetch_user`, including per-account `settings`), scores (`fetch_scores`), import flag |
+| `/user` | GET | Whole profile (`fetch_user`, including per-account `settings`, `favorites` and `recent`), scores (`fetch_scores`), import flag |
 | `/register_user` | POST | Create an account from a username (and optional card idm) |
 | `/update_username` | POST | Rename |
+| `/update_settings` | POST | One per-account preference: `skin`, `language`, `modifier_*`, `neiro_index` |
+| `/update_song_list` | POST | Replace the account's whole `favorites` or `recent` list |
 | `/update_costume` | POST | Save character/costume selection |
 | `/submit_score` | POST | One play: score fields, input log, modifiers, gauge, judge params |
 | `/submit_dan` | POST | One dan attempt with its per-song rows |
@@ -87,9 +89,15 @@ void submit_score(const std::string& hash, int difficulty, const std::string& ac
                   int gauge = -1, const std::optional<JudgeParams>& judge_params = std::nullopt);
 void submit_dan(const std::string& access_code, const std::string& course_id, const DanResultData& rd,
                 const std::vector<DanSongEntry>& dan_songs, int arrival);
+void update_settings(const std::string& access_code, const std::string& key, const std::string& value);
+void push_modifiers(const std::string& access_code, const PlayerData& player);
+void update_song_list(const std::string& access_code, const std::string& kind,
+                      const std::vector<std::string>& hashes);
 ```
 
-`fetch_user()` is one blocking `GET /user` for username, title, colours, costume and the account's `skin` / `language` preferences; `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
+`fetch_user()` is one blocking `GET /user` for username, title, colours, costume, the account's `settings` map (`skin`, `language`, `modifier_*`, `neiro_index`) and its `favorites` / `recent` song hashes; `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
+
+`push_modifiers()` posts the six modifier rows and `neiro_index` through `update_settings()` when the panel closes; both are blocking, so callers run them on a detached thread. `update_song_list()` posts the whole list as a JSON array of the client's song hashes (`get_single_hash`), sent whenever a favorite or a recent song changes on a guest_mode cabinet.
 
 Scores are submitted with a JSON input log (`map_to_json`) and `modifiers_to_json`; `played_at` is Unix seconds. `fetch_scores()` returns `RemoteScore { hash, difficulty, Score }` for [[libs-file-scores|ScoresManager::apply_remote_scores]].
 

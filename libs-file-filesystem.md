@@ -55,9 +55,20 @@ void normalize_song_list(const fs::path& path, SongListSnapshot expected,
                          std::vector<SongListEntry> entries, std::stop_token cancellation);
 void init_song_list_writer();
 uint64_t song_list_write_revision();
+
+// Favorites and Recently Played: the cabinet's list, or an account's own on a guest_mode cabinet
+void set_song_list_account(const std::string& access_code);
+std::string song_list_account();
+void set_song_list_folders(const fs::path& favorites, const fs::path& recent);
+fs::path song_list_file(const fs::path& folder);
+bool is_song_list_file(const fs::path& file);
+void write_account_song_lists(const std::string& access_code, const std::vector<std::string>& favorites,
+                              const std::vector<std::string>& recent);
 ```
 
 Writes go through a single background writer. `queue_song_list_write()` bumps the path's revision and returns immediately; `read_song_list_snapshot()` returns the pending or in-flight entries before touching the disk, so readers never see a half-written list. `normalize_song_list()` writes only if the revision still matches the snapshot the caller read, and is cancelled by its stop token — this is how a slow chart scan avoids overwriting a newer list. `song_list_write_revision()` is the last revision actually flushed. `init_song_list_writer()` starts the worker at boot.
+
+`Navigator::preload()` registers the `#COLLECTION:FAVORITE` and `RECENT` folders with `set_song_list_folders()`. From then on `song_list_file()` returns `song_list_<access_code>.txt` instead of `song_list.txt` in those two folders while `set_song_list_account()` has an account, and `is_song_list_file()` ignores the other one, so a guest and a card holder never share a list. `write_account_song_lists()` switches to an account and replaces both files with the hashes the server sent. The title screen calls `set_song_list_account("")` with `clear_guests()`, which brings the cabinet's own lists back.
 
 ## Skin chain
 
