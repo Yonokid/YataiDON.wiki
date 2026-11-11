@@ -17,6 +17,11 @@ void update(double current_ms);
 Forwards the time. The script decrements once per 1000 ms, plays `timer_blip` and the number animations below 10 seconds, plays `voice_timer_10`, `voice_timer_5` and `voice_timer_0` at those values, and calls the confirm callback at zero.
 
 ```cpp
+void hold(double current_ms);
+```
+Call instead of `update()` while the countdown is paused. Sets the script's `last_time` to now, so resuming does not drop a second at once.
+
+```cpp
 void draw(float x = 0, float y = 0);
 ```
 Forwards the position. The script draws the background (red below 10 seconds), the highlight, and each digit from the counter sprite sheet, spaced by the `timer_text_margin` skin value and centred.
@@ -30,7 +35,7 @@ Returns the script's current `time` field, or `-1` when the timer was not loaded
 
 | Screen | Length |
 |---|---|
-| [[scenes-entry|Entry]] login | 15 s |
+| [[scenes-entry|Entry]] | 60 s waiting, 15 s side select, 60 s mode select |
 | [[scenes-song-select|Song select]] | 100 s, 60 s for difficulty select |
 | [[scenes-dan-select|Dan select]] | 100 s, 30 s for course select |
 | [[scenes-reward-shop|Reward shop]] | shop-specific |
