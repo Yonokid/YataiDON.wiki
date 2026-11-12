@@ -47,7 +47,7 @@ void draw() override;
 void apply_reward();
 ```
 
-`apply_reward()` does nothing for a legacy record (no verdict) or a skipped course. Otherwise it looks up the previous dan record for the course id, which gives `prev_best` (rank), `prev_best_score` and `prev_arrival`. It then derives `shodan` (a new pass on a non-gaiden course), `best_score_show` and `congrats_due` (a pass on the highest dan index). On a rank-up it raises the stored `PlayerData::dan`, `gold` (rank ≥ 4) and `rainbow` (rank 6), saves the dan score, and submits the dan result online when the seat has an access code and is not a guest.
+`apply_reward()` does nothing for a legacy record (no verdict) or a skipped course. Otherwise it looks up the previous dan record for the course id, which gives `prev_best` (rank), `prev_best_score` and `prev_arrival`. It then derives `shodan` (a new pass on a non-gaiden course from a Nijiiro 2021–2026 set; older sets are saved and submitted but never rank up the profile or grant the costume), `best_score_show` and `congrats_due` (a pass on the highest dan index). On a rank-up it raises the stored `PlayerData::dan`, `gold` (rank ≥ 4) and `rainbow` (rank 6). A new pass also equips that dan's costume (dress 145 for dan index 0, otherwise `146 + dan_index`; Hiroba grants the same id in `/submit_dan`): it is saved with `save_player_costume`, and a second `Chara3D` (`reward_chara`) wearing it is swapped in when the celebration starts, standing on the drum. The dan score is then saved, and submits the dan result online when the seat has an access code and is not a guest.
 
 ### Timeline
 
