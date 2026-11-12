@@ -18,13 +18,13 @@ The object is created lazily by `SongBox::update()` once all chart hashes exist,
 
 ```cpp
 void update(double current_ms);
-void draw();
+void draw(double open_ms);
 ```
 
-`update()` asks the network for the leaderboard of the chosen chart hash once. When the answer arrives it calls the module's `set_ranking` with `{diff, entries}`, where `entries` is up to three `{name, score}` rows, then calls the module's `update` with the frame time. `draw()` calls `draw`.
+`update()` asks the network for the leaderboard of the chosen chart hash once. When the answer arrives it calls the module's `set_ranking` with `{diff, entries}`, where `entries` is up to three `{name, score}` rows, then calls the module's `update` with the frame time. `draw(open_ms)` calls the module's `draw` with the milliseconds since the box opened; the skin decides when to show the panel (PyTaikoGreen and Simple wait 3000 ms).
 
 ## When it is drawn
 
-`SongBox::draw_score_history()` — reached through `Navigator::draw_score_history()` — only draws when the yellow box is fully open and the box has been open for at least 3 seconds, so the panel does not compete with the box's own open animation.
+`SongBox::draw_score_history()` — reached through `Navigator::draw_score_history()` — only draws once the yellow box is fully open; the open-time delay is left to the skin.
 
 The module receives no layout from the engine: positions and fonts are entirely the skin's. See [[scenes-song-select]] for the screen and [[objects-song-select-box-song]] for the owner.
