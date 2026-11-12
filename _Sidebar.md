@@ -120,6 +120,7 @@
 - [kinotake_indicator](objects-global-kinotake-indicator)
 - [nameplate](objects-global-nameplate)
 - [network_msg](objects-global-network-msg)
+- [toast](objects-global-toast)
 - [practice_timer](objects-global-practice-timer)
 - [timer](objects-global-timer)
 
