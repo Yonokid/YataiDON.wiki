@@ -23,7 +23,7 @@ struct ConfigRef {
 | `paths/` | `skin` |
 | `network/` | `online_play`, `access_code_1`, `access_code_2`, `sync_scores`, `guest_mode` |
 | `nameplate_1p/`, `nameplate_2p/` | `name`, `title`, `title_bg`, `dan`, `gold`, `rainbow` |
-| `keys/` | `exit_key`, `fullscreen_key`, `borderless_key`, `pause_key`, `back_key`, `restart_key` |
+| `keys/` | `exit_key`, `fullscreen_key`, `borderless_key`, `back_key`, `restart_key` |
 | `keys_1p/`, `keys_2p/`, `gamepad_1p/`, `gamepad_2p/` | `left_kat`, `left_don`, `right_don`, `right_kat` |
 | `audio/` | `device_type`, `device`, `sample_rate`, `buffer_size` |
 | `volume/` | `sound`, `music`, `voice`, `hitsound`, `attract_mode` |

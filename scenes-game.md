@@ -75,7 +75,6 @@ virtual void release_chart_resources();
 
 ```cpp
 void restart_song();
-void toggle_pause();
 void pause_playback();
 void resume_playback(std::optional<double> chart_ms = std::nullopt);
 void resync_song(double current_ms);
@@ -84,7 +83,7 @@ void set_players_audio_end();
 
 `restart_song()` unloads the song, re-initialises the chart from the session (the restart seat is `restart_player_num()`), clears miss streaks on the background, rebuilds `ResultTransition`, plays `restart` and resets the clock.
 
-`pause_playback()` pauses the clock and the stream, remembering the played position; `resume_playback()` optionally seeks first, then resumes the clock and replays the stream from the remembered position. `toggle_pause()` switches between them.
+`pause_playback()` pauses the clock and the stream, remembering the played position; `resume_playback()` optionally seeks first, then resumes the clock and replays the stream from the remembered position. The back key opens the pause menu (`open_pause_menu()`), which pauses and sets `pause_used`; `save_score()` then saves and submits nothing for that run. `restart_song()` clears the flag.
 
 `resync_song()` compares the stream position with the clock and lets the clock correct small drift against the monitor refresh rate; it does nothing while paused or before the audio starts.
 
@@ -123,7 +122,7 @@ void update_gameplay(double current_ms);
 void update_background(double current_ms);
 ```
 
-Each frame: `Screen::update()`, the all-net icon, the clock, the opening transition, then `update_gameplay()` — collect a pending audio load, start the song and unlock input once the transition is done, resync, update the background or movie, update every player and `SongInfo` — then the skip row and the result transition. It returns `Screens::RESULT` when the result transition has finished and its voice line is over, and calls `end_song()` once the clock passes the player's end time. While the song limit is not in force, `global_keys()` handles restart and the back key (`Screens::SONG_SELECT`).
+Each frame: `Screen::update()`, the all-net icon, the clock, the opening transition, then `update_gameplay()` — collect a pending audio load, start the song and unlock input once the transition is done, resync, update the background or movie, update every player and `SongInfo` — then the skip row and the result transition. It returns `Screens::RESULT` when the result transition has finished and its voice line is over, and calls `end_song()` once the clock passes the player's end time. While the song limit is not in force, `global_keys()` handles restart and the back key, which opens the [[objects-game-pause-menu|pause menu]]; quitting from it goes to `select_screen()`.
 
 ### Draw
 

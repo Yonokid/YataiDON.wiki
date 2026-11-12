@@ -60,7 +60,7 @@ Defaults come from the `get_config()` fallbacks, not the in-class initialisers (
 | `card_reader.baudrate` | `38400` (anything else is coerced to 38400) |
 | `paths.tja_path` | `{"Songs"}` |
 | `keys.exit_key` / `fullscreen_key` / `borderless_key` | `Q` / `f11` / `f10` |
-| `keys.pause_key` / `back_key` / `restart_key` | `space` / `escape` / `f1` |
+| `keys.back_key` / `restart_key` | `escape` / `f1` |
 | `keys_1p` | `D F J K` |
 | `keys_2p` | none |
 | `gamepad_1p` | `10 16 17 12` |

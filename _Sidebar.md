@@ -102,6 +102,7 @@
 - [note_arc](objects-game-note-arc)
 - [ai_battle_overlay](objects-game-ai-battle-overlay)
 - [practice_menu](objects-game-practice-menu)
+- [pause_menu](objects-game-pause-menu)
 - [tutorial_overlay](objects-game-tutorial-overlay)
 - [papamama](objects-game-papamama)
 - [dan_game_lua](objects-game-dan-game-lua)
