@@ -32,6 +32,7 @@ Boolean toggles live in `screen.options` in `Graphics/skin_config.json`. Only th
 | `disable_reward_shop` | The reward shop is removed from entry and total result |
 | `disable_total_result` | The total result screen is skipped |
 | `disable_waiwai` | Waiwai mode is removed from entry and song select |
+| `disable_enso_battle` | The Enso Battle board is removed from entry |
 | `ai_no_support_levels` | AI battle plays the chosen chart as-is, with no easier support levels |
 | `ai_wait_loading_card` | The AI battle chart waits for the loading card to finish |
 
