@@ -40,6 +40,7 @@ Running with no arguments opens the title screen.
 | Dan Dojo | Back-to-back courses with shared pass/fail exams. |
 | Practice | Scrub through a chart, set a loop, and play a section. |
 | AI Battle | Race a CPU opponent over the same chart. |
+| Enso Battle | Hit notes to damage monsters and fire special moves. |
 | Waiwai | Two-player party mode with shared art and its own tutorial. |
 
 A credit runs through song select, gameplay, the result screen, and the coin/campaign screens (kinotake tally, total result, reward shop) before returning to the title.

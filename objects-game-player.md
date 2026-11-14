@@ -53,9 +53,13 @@ the timeline and the gauge. `JudgeCounter` exists only when `general.judge_count
 | `kusudama_partner`| `Player*`                         | The other lane in 2P; shares kusudama hits                |
 | `synchro_art` / `partner_times` / `big_times` | `optional<array<SynchroArt, 2>>`, `unordered_set<long long>` | 2P synchro pair textures and the note times that trigger them |
 | `autoplay_judge`  | `function<Judgments(const Note&)>`| Optional override of what autoplay lands each note        |
+| `on_note_judged`  | `function<void(const Note&, Judgments)>` | Called after every note judgment ([[scenes-enso-battle]]) |
 
 Visibility flags used by other scenes: `hide_gauge`, `hide_gogo_flame`, `hide_score_counter`, `hide_ending_anim`,
-`rainbow_arc`.
+`skip_ending_anim` (no clear/FC/fail animation at all, so its sounds and voice don't play either), `hide_judgment` (no ring,
+flash or text over the judge circle),
+`rainbow_arc` (AI battle's angled arc, no gauge hit effect), `fade_arc` (the arc's note fades out; see [[objects-game-note-arc]]).
+`use_lane_cover(name)` swaps the lane cover for `lane/<name>` when the skin has it (battle mode's red/teal covers).
 
 ## State inherited from JudgeCore
 

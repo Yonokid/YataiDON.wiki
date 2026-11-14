@@ -63,6 +63,8 @@ Every callback is optional: one that is not defined is simply not called. The Lu
 | `tutorial_overlay` | `TutorialOverlay` | `new()` | `update`, `hit`, `gauge`, `is_finished`, `draw_back`, `draw` |
 | `papamama` | `Papamama` | `new()` | `update`, `draw` |
 | `ai_battle` | `AIBattleOverlay` | `new()` | `reset`, `set_section_result`, `set_match_result`, `draw_back`, `draw_front`, `draw_scoreboard`, `draw_clash`, `draw_finale`, `border_x`, `handle_skip` |
+| `enso_battle` | `EnsoBattleOverlay` | `new()` | `reset`, `pop_enemy`, `hit`, `roll_hit`, `kill`, `start_skill`, `drop_chest`, `song_end`, `set_status`, `draw_back`, `draw_front` |
+| `battle_result` | `BattleResultBoard` | `new(data)` | `begin`, `update`, `decide`, `draw_background`, `draw`, `is_done`, `nameplate_pos` |
 | `game_over` | `GameOver` | `new(overlay)` | `update`, `draw`, `is_finished` |
 | `result_player` | `ResultPlayer` | `new(player_num, is_2p, has_2p, gauge_length, difficulty, difficulty, crown, score_diff, is_shinuchi, display, inverse, random, speed)` | `update`, `draw`, `draw_gauge`, `draw_front`, `draw_song_info`, `chara_pos`, `nameplate_pos`, `chara_mirror`, `fade_in_started`, `chara_miss_loop`, `ranking`, `reveal_end_ms`, `hide_stage`; `count_up_*` fields |
 | `result_background` | `ResultBackground` | `new(player_num, width)` | `draw` |
@@ -90,6 +92,9 @@ Every callback is optional: one that is not defined is simply not called. The Lu
 | `practice_help`, `entry_info`, `bncoin_popup` | `PracticeHelp`, `EntryInfo`, `BanaCoinPopup` | `new(...)` | `update`, `input`, `draw`, `is_done` |
 | `score_history` | `ScoreHistory` | `new(available, is_shinuchi, now)` | `update`, `draw`, `set_ranking` |
 | `ai_intro`, `ai_support_menu` | `AIIntro`, `AISupportMenu` | `new()` | `update`, `input`, `draw`, `is_done` / `draw`, `set_status` |
+| `battle_select` | `BattleSelectInfo` | `new(data)` | `draw` |
+| `battle_story` | `BattleStory` | `new(ids)` | `update`, `input`, `draw`, `is_done`, `played` |
+| `skill_picker` | `BattleSkillPicker` | `new(data)` | `open`, `move`, `decide`, `draw` |
 | `ura_switch` | `UraSwitchAnimation` | `new()` | `start`, `update`, `draw` |
 | `attract_scene`, `warning_screen`, `tournament_attract`, `attract_announce` | `AttractScene`, `WarningScreen`, `TournamentAttract`, `AttractAnnounce` | `new()` / `new(ms)` / `new(mode)` | `update`, `draw`, `is_finished`, `close` (tournament adds `can_spin`, `spin`) |
 

@@ -24,13 +24,12 @@ Inherits from `SongSelectScreen`.
 
 | Member | Type | Description |
 |---|---|---|
-| `menu` | `optional<AISupportMenu>` | Support-level / status panel, see [[objects-song-select-ai-support-menu]] |
-| `intro` | `unique_ptr<AIIntro>` | First-visit explanation, see [[objects-song-select-ai-intro]] |
+| `picker` | `SubdiffPicker` | Support-level picker and its status panel, see [[objects-song-select-subdiff-picker]] |
+| `intro` | `unique_ptr<StoryScript>` | First-visit explanation (`AIIntro`), see [[objects-song-select-story-script]] |
 | `ai_chara` | `unique_ptr<Chara3D>` | The opponent model, dressed in `AI_COSTUME` |
 | `status` | `AIBattleStatus` | The seat's server status (answered, rank, …) |
-| `chosen_course`, `level_cursor`, `choosing_level`, `level_decided` | — | Support-level picker state |
 
-Support levels exist only for courses with more than one level: `FIRST_LEVEL = {1, 2, 6, 10}` and `LEVEL_COUNT = {1, 4, 4, 4}` for Easy/ Normal/Hard/Oni. The level picker times out after `LEVEL_SELECT_SECONDS` (10 s).
+The support levels and their timeout are described in [[objects-song-select-subdiff-picker]].
 
 ### Lifecycle and update
 
@@ -41,7 +40,7 @@ std::optional<Screens> update() override;
 void draw() override;
 ```
 
-`on_screen_start()` fetches the seat's AI status from the network (or leaves it empty for a guest), runs the base select start, builds the opponent model and rolls `global_data.ai_condition`, then creates the support menu and resets the level picker. On a first visit with the `ai_intro` script it creates the intro and silences the select music; otherwise it plays the call voice (`ai_select_vo_kadai` for an assigned song, `ai_select_vo_call` otherwise).
+`on_screen_start()` fetches the seat's AI status from the network (or leaves it empty for a guest), runs the base select start, builds the opponent model and rolls `global_data.ai_condition`, then resets the picker and hands the status to its support menu. On a first visit with the `ai_intro` script it creates the intro and silences the select music; otherwise it plays the call voice (`ai_select_vo_kadai` for an assigned song, `ai_select_vo_call` otherwise).
 
 While the intro is up, `update()` handles only the intro (left/right/confirm, then its own update) and does not run the select screen at all; when it finishes it restarts `bgm`, plays the call voice and creates the 100 s browse timer. Otherwise the base update runs and the opponent model is advanced. `draw()` draws only the intro while it is up.
 
@@ -51,15 +50,14 @@ While the intro is up, `update()` handles only the intro (left/right/confirm, th
 void handle_input_selecting() override;
 void select_song(SongBox* song) override;
 void draw_overlays() override;
-int hovered_course() const;
 void play_call_voice();
 ```
 
-`handle_input_selecting()` runs the base difficulty input first. When the hovered course has several support levels and the difficulty is decided, it switches into the level picker: kat moves the cursor, don decides, and a 10 s timer decides for the player. While picking, further difficulty input is ignored.
+`handle_input_selecting()` gives the input to the picker while it is open; otherwise it runs the base difficulty input and then `picker.open_if_decided(...)`.
 
-`select_song()` refuses while a level is still undecided. It writes the chosen support level into the seat's `SessionData::subdiff` (`FIRST_LEVEL[course] + level_cursor`, or 0 for the full chart) and marks `ai_assigned` when the song belongs to the assigned collection, then calls the base selection and plays `ai_select_vo_begin`.
+`select_song()` refuses while a level is still undecided. It writes `picker.subdiff()` into the seat's `SessionData::subdiff` and marks `ai_assigned` when the song belongs to the assigned collection, then calls the base selection and plays `ai_select_vo_begin`.
 
-`draw_overlays()` draws the opponent model in the free character slot (the P2 slot when the player is P1) and the support menu with the hovered course, level cursor, picking state, branching flag, seat and condition tier, then the base overlays.
+`draw_overlays()` draws the opponent model in the free character slot (the P2 slot when the player is P1) and the picker with the hovered course, the current song, the seat and the condition tier, then the base overlays.
 
 ## AIGameScreen
 

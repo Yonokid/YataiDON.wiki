@@ -73,6 +73,7 @@ std::vector<std::string> active_campaigns() const;
 | `/medals` | POST | Medal claim |
 | `/revive_result` | POST | Whether a revive succeeded |
 | `/ai_battle` | GET/POST | AI battle status and result |
+| `/enso_battle` | GET/POST | Battle mode progress (`fetch_battle_status`) and song result (`submit_battle`); see [[scenes-enso-battle]] |
 | `/reward_shop`, `/reward_shop/buy` | GET/POST | Reward shop lineup and purchase |
 | `/campaign_costume` | POST | Unlock a campaign costume |
 | `/rewards` | GET | Owned cosmetics |
@@ -101,7 +102,7 @@ void update_song_list(const std::string& access_code, const std::string& kind,
 
 Scores are submitted with a JSON input log (`map_to_json`) and `modifiers_to_json`; `played_at` is Unix seconds. `fetch_scores()` returns `RemoteScore { hash, difficulty, Score }` for [[libs-file-scores|ScoresManager::apply_remote_scores]].
 
-Long-running requests are stored as `cpr::AsyncResponse` members and drained in `update()`: score submit, dan, gacha, Kinotake, don points, medals, revive, AI battle, shop, replay, leaderboard and heartbeat. Results land in the matching `take_*()` method (`take_replay_result`, `take_gacha_result`, `take_song_jump_result`, …). Pending counters (`kinotake_pending()`, `don_points_pending()`, `reward_shop_pending()`, `ai_battle_pending()`) let screens wait for a response.
+Long-running requests are stored as `cpr::AsyncResponse` members and drained in `update()`: score submit, dan, gacha, Kinotake, don points, medals, revive, AI battle, battle mode, shop, replay, leaderboard and heartbeat. Results land in the matching `take_*()` method (`take_replay_result`, `take_gacha_result`, `take_song_jump_result`, …). Pending counters (`kinotake_pending()`, `don_points_pending()`, `reward_shop_pending()`, `ai_battle_pending()`) let screens wait for a response.
 
 The leaderboard caches per hash and coalesces concurrent requests, including a queued "next" hash.
 

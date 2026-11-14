@@ -30,4 +30,4 @@ Both are built with `make_chara_from_player_data()`:
 
 The models are file-static `std::array<std::unique_ptr<Chara3D>, 2>`; they survive screen changes until something calls release. The engine never draws them: the skin's loading/VS transition calls `tex.ai_vs_chara_load()` / `draw()` / `release()` around the hand-over from [[scenes-ai-battle|AI song select]] to the AI game.
 
-Related: [[objects-global-chara-3d]] for the model wrapper, [[objects-song-select-ai-intro]] and [[objects-song-select-ai-support-menu]] for the other AI song-select objects.
+Related: [[objects-global-chara-3d]] for the model wrapper, [[objects-song-select-story-script]] and [[objects-song-select-ai-support-menu]] for the other AI song-select objects.

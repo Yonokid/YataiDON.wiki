@@ -24,6 +24,7 @@ The third constructor argument selects the Lua draw mode:
 | `SONG_SELECT`, `SONG_SELECT_2P` | `entry_game` |
 | `DAN_SELECT` | `entry_dan` |
 | `AI_SELECT` | `entry_ai_battle` |
+| `BATTLE_SELECT` | `entry_enso_battle` |
 | `PRACTICE_SELECT` | `entry_practice` |
 | `ENTRY` | `entry_costume` |
 | `REWARD_SHOP` | `entry_shop` |

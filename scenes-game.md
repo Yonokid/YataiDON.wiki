@@ -122,7 +122,7 @@ void update_gameplay(double current_ms);
 void update_background(double current_ms);
 ```
 
-Each frame: `Screen::update()`, the all-net icon, the clock, the opening transition, then `update_gameplay()` — collect a pending audio load, start the song and unlock input once the transition is done, resync, update the background or movie, update every player and `SongInfo` — then the skip row and the result transition. It returns `Screens::RESULT` when the result transition has finished and its voice line is over, and calls `end_song()` once the clock passes the player's end time. While the song limit is not in force, `global_keys()` handles restart and the back key, which opens the [[objects-game-pause-menu|pause menu]]; quitting from it goes to `select_screen()`.
+Each frame: `Screen::update()`, the all-net icon, the clock, the opening transition, then `update_gameplay()` — collect a pending audio load, start the song and unlock input once the transition is done, resync, update the background or movie, update every player and `SongInfo` — then the skip row and the result transition. It returns `result_screen()` (default `Screens::RESULT`) when the result transition has finished and its voice line is over, and calls `end_song()` once the clock passes the player's end time. While the song limit is not in force, `global_keys()` handles restart and the back key, which opens the [[objects-game-pause-menu|pause menu]]; quitting from it goes to `select_screen()`.
 
 ### Draw
 

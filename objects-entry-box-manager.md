@@ -17,6 +17,7 @@ Requires `global_data.config` and animation id 9 as a `FadeAnimation` (the selec
 | Game (`entry_game`) | Always, unless the Waiwai board replaces it |
 | Dan (`entry_dan`) | `dan_available`, 1P only, not a guest board |
 | AI battle (`entry_ai_battle`) | The skin has an `ai_support_menu` script |
+| Enso battle (`entry_enso_battle`) | The skin has an `enso_battle` script |
 | Practice (`entry_practice`) | Label is non-empty |
 | Costume (`entry_costume`) | Label is non-empty and `SCO::DISABLE_CHARA_3D` is off |
 | Reward shop (`entry_shop`) | Label non-empty, `SCO::DISABLE_REWARD_SHOP` off, skin has a `reward_shop` script |
@@ -60,7 +61,7 @@ Starts the fade-out without routing, used after the practice help or reward-shop
 bool selection_allowed() const;
 bool is_disabled(int index) const;
 ```
-Practice and AI battle are greyed out in 2P (no 2P mode); `selection_allowed()` also rejects the dan tile in 2P. Disabled tiles are still drawn, just not selectable.
+Practice, AI battle and enso battle are greyed out in 2P (no 2P mode); `selection_allowed()` also rejects the dan tile in 2P. Disabled tiles are still drawn, just not selectable.
 
 ### Queries
 

@@ -12,7 +12,7 @@ Loads the `AISupportMenu` object from the `ai_support_menu` script and caches `d
 bool loaded() const;   // the Lua object exists
 ```
 
-[[scenes-ai-battle|AISongSelectScreen]] always emplaces one (`menu.emplace()`); if the skin has no script, `loaded()` is false and `hovered_course()` returns `-1`, which disables the level submenu.
+[[objects-song-select-subdiff-picker|SubdiffPicker]] owns one, so both the AI and the Enso battle song select draw it; if the skin has no script, `loaded()` is false and `hovered_course()` returns `-1`, which disables the level submenu.
 
 ## Methods
 
@@ -41,10 +41,10 @@ void draw(double ms, int course, int cursor, bool choosing, bool branching, int 
 | `choosing` | The level submenu is open |
 | `branching` | The hovered course's chart is branching (`SongBox::course_info(course).is_branching`) |
 | `player` | `1` or `2` |
-| `tension` | `ai_condition_tier(global_data.ai_condition)` — the rolled AI strength tier |
+| `tension` | `ai_condition_tier(global_data.ai_condition)` — the rolled AI strength tier; -1 (Enso battle) hides the badge |
 
 ## Hovering
 
-`AISongSelectScreen::hovered_course()` gates everything: it returns `-1` when the menu is missing, the screen is not in `SONG_SELECTED`, or the `AI_NO_SUPPORT_LEVELS` skin option is set. Otherwise it returns the open song's selected difficulty, which is what enables the four-course level submenu and the branching flag.
+`SubdiffPicker::hovered_course()` gates everything: it returns `-1` when the menu is missing, the screen is not in `SONG_SELECTED`, or the `AI_NO_SUPPORT_LEVELS` skin option is set. Otherwise it returns the open song's selected difficulty, which is what enables the four-course level submenu and the branching flag.
 
 The AI match itself (condition, brains, section tallies) lives in [[objects-game-ai-battle-overlay]] and `objects/game/ai_match.h`; the screen flow is in [[scenes-ai-battle]].

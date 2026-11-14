@@ -4,7 +4,8 @@ The `NoteArc` is the trail a hit note leaves between the judgment circle and the
 
 ```cpp
 NoteArc(NoteType note_type, double current_ms, PlayerNum player_num, bool big, bool is_balloon,
-        float start_x = 0, float start_y = 0, bool rainbow_arc = false, bool synchro = false);
+        float start_x = 0, float start_y = 0, bool rainbow_arc = false, bool synchro = false,
+        bool fade = false);
 ```
 
 | Parameter     | Description                                              |
@@ -17,6 +18,7 @@ NoteArc(NoteType note_type, double current_ms, PlayerNum player_num, bool big, b
 | `start_x/y`   | Judgment-circle position; `0, 0` means "use the default" |
 | `rainbow_arc` | Rainbow run: no [[objects-game-gauge-hit-effect|GaugeHitEffect]] afterwards |
 | `synchro`     | The 2P partner hit the mirrored note                     |
+| `fade`        | The note fades from 1 to 0 over its flight (enso battle) |
 
 Before loading the script the note type is normalised: a big `DON` / `KAT` becomes `DON_L` / `KAT_L`, and a balloon head (or any `is_balloon` arc) becomes `DON_L`.
 
@@ -68,5 +70,5 @@ Arcs are skipped entirely while `hide_gauge` is set (the AI lane), and the AI ba
 | --------- | ------------------------------------------------------------------------------ |
 | Script    | `Scripts/game/note_arc.lua`                                                    |
 | Class     | `NoteArc`                                                                      |
-| Functions | `new(note_type, big, is_balloon, player_num, start_x, start_y, rainbow_arc, synchro)`, `draw(y, elapsed_ms, duration_ms)` |
+| Functions | `new(note_type, big, is_balloon, player_num, start_x, start_y, rainbow_arc, synchro, fade)`, `draw(y, elapsed_ms, duration_ms)` |
 | Fields    | `firework_frames` (optional number, read after construction)                    |

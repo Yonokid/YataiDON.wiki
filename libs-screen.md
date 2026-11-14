@@ -29,7 +29,9 @@ Screen logic must not run in the constructor; it belongs in `on_screen_start()`.
 | `DAN_RESULT` | Dan result | `AI_SELECT` | AI battle song select |
 | `SETTINGS` | Settings | `AI_GAME` | AI battle gameplay |
 | `LOADING` | Startup loading | `AI_RESULT` | AI battle result |
-| `INPUT_CALI` | Input calibration | | |
+| `INPUT_CALI` | Input calibration | `BATTLE_SELECT` | Enso battle song select |
+| | | `BATTLE_GAME` | Enso battle gameplay |
+| | | `BATTLE_RESULT` | Enso battle result |
 
 `screens_to_string()` returns `"UNKNOWN"` for an out-of-range value, and a `fmt::formatter<Screens>` is specialised so screens log by name.
 
