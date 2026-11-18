@@ -66,7 +66,7 @@ Every callback is optional: one that is not defined is simply not called. The Lu
 | `enso_battle` | `EnsoBattleOverlay` | `new()` | `reset`, `pop_enemy`, `hit`, `roll_hit`, `kill`, `start_skill`, `drop_chest`, `song_end`, `set_status`, `draw_back`, `draw_front` |
 | `battle_result` | `BattleResultBoard` | `new(data)` | `begin`, `update`, `decide`, `draw_background`, `draw`, `is_done`, `nameplate_pos` |
 | `game_over` | `GameOver` | `new(overlay)` | `update`, `draw`, `is_finished` |
-| `result_player` | `ResultPlayer` | `new(player_num, is_2p, has_2p, gauge_length, difficulty, difficulty, crown, score_diff, is_shinuchi, display, inverse, random, speed)` | `update`, `draw`, `draw_gauge`, `draw_front`, `draw_song_info`, `chara_pos`, `nameplate_pos`, `chara_mirror`, `fade_in_started`, `chara_miss_loop`, `ranking`, `reveal_end_ms`, `hide_stage`; `count_up_*` fields |
+| `result_player` | `ResultPlayer` | `new(player_num, is_2p, has_2p, gauge_length, difficulty, difficulty, crown, score_diff, is_shinuchi, display, inverse, random, speed)` | `update`, `draw`, `draw_gauge`, `draw_front`, `draw_song_info`, `chara_pos`, `nameplate_pos`, `chara_mirror`, `fade_in_started`, `chara_reveal`, `ranking`, `reveal_end_ms`, `hide_stage`; `count_up_*` fields |
 | `result_background` | `ResultBackground` | `new(player_num, width)` | `draw` |
 | `bottom_characters` | `BottomCharacters` | `new()` | `start`, `update`, `draw`, `is_finished` |
 | `result_crown`, `result_crown_message` | `ResultCrown`, `ResultCrownMessage` | `new(crown, is_2p)`, `new(frame, is_2p)` | `update`, `draw`, `is_settled` |

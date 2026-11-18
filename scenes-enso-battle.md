@@ -24,7 +24,7 @@ The screen has a [[objects-song-select-subdiff-picker|SubdiffPicker]], as AI bat
 
 ### Skill picker
 
-The wheel's neiro slot holds a "choose a special move" (必殺技をえらぶ) box instead, and the neiro moves into the modifier panel as a row (the same path as the skin option `option_neiro_row`). Don on that slot opens the `SkillPicker` (`objects/song_select/skill_picker`).
+The wheel's neiro slot holds a "choose a special move" (必殺技をえらぶ) box instead, and the neiro moves into the modifier panel as a row (the same path as the skin option `option_neiro_row`). Don on that slot opens the `SkillPicker` (`objects/song_select/skill_picker`). Opening it plays `voice_battle_partner`, and opening the support menu plays `voice_battle_finediff`.
 
 - It has three slots. Kat cycles the current slot and don confirms it and moves on. Confirming the third closes the panel.
 - A slot holds an unlocked move, random (ランダム) or none (なし). `battle_moves` (Hiroba's `moves`, 1 offline) decides how many moves are unlocked, in the order of `BATTLE_MOVE_UNLOCKS`.
@@ -104,6 +104,7 @@ There is no stage choice: each song is fought on the furthest stage the player h
 - The boss's HP and maximum come from Hiroba, which keeps them per player and stage (see [Progress](#progress)). Its HP carries across songs and credits. Only a song played to the end counts, so a song that is quit does not.
 - The boss's intercept effects occasionally cover the notes; `update_battle` passes gogo time changes to the overlay (`set_gogo`) because each boss has separate normal and gogo patterns (see [[objects-game-enso-battle-overlay#boss-intercepts]]).
 - The boss is not defeated mid-song. Once its HP reaches 0, hits still land until the song ends, and then it dies. The next song brings a fresh boss.
+- Scylla, the Phoenix, the Dragon King and the Maou speak (boss defs with `voice` in `enso_stages.lua`): a line when the fight starts, one when a special move knocks them back, and a laugh after the song when they survive.
 
 
 ### Minor enemies
@@ -111,6 +112,8 @@ There is no stage choice: each song is fought on the furthest stage the player h
 A note or roll hit defeats at most one enemy; damage beyond its remaining HP is lost. Only the special move's damage carries into the next enemies, so it can defeat several. Whether higher bond levels lift this cap is unknown.
 
 Battle power, shown on the score cover, is all damage dealt (notes, rolls and special moves) divided by `BATTLE_POWER_DAMAGE` (500)
+
+On a tracked play (Hiroba answered at battle select), the first time battle power passes the player's `best_power` the 自己ベスト更新 (new personal best) banner slides in over the power panel for about 2.5 s, once per song.
 
 ### Per-hit hook
 
@@ -125,5 +128,7 @@ std::function<void(const Note&, Judgments)> Player::on_note_judged;
 `select_screen()` returns `BATTLE_SELECT`, `run_failed()` returns `false` (no retry mini-game) and `allow_retry` is `false`. Normal scores are still saved, as in AI battle.
 
 When `global_data.battle_song` holds a finished song and the skin has a `battle_result` script, the screen hands itself to a `BattleResultBoard` (`objects/result/battle_result_board.{h,cpp}`, the Lua class `BattleResultBoard`) in place of the score panel. The board waits for the fade in and then for the `POST /enso_battle` answer, at most 5 s (`BATTLE_ANSWER_TIMEOUT_MS`). Waiting here also means the next song select reads the boss HP that this song left. Without an answer (offline, a guest, autoplay) the board still shows battle power, kills or boss damage, with the boss HP worked out locally, but no exp gauge or reward panel.
+
+After the last count-up the board plays one outcome, a jingle (it stops the result music) and Don's line: the EX boss beaten, the stage 10 boss beaten, another boss beaten, a new stage opened, or a new best battle power, in that order of priority. Nothing plays when none applies or without a Hiroba answer. Amitie's answer to it comes in the next story scene (boss and stage announcements). A boss win on the boss panel also plays a short win jingle.
 
 The board takes the drum: Don skips to the end of the count-ups, and then leaves. Back quits the credit as on the normal result screen. The board also leaves by itself 10 s after the last count-up.

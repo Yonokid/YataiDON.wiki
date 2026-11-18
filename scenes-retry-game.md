@@ -13,8 +13,6 @@ Inherits from `Screen`. Constructed with `"retry_game"`.
 | `scene` | `optional<RetryGameScene>` | The skin-side mini-game, created with the seat and the hit target |
 | `chara` | `unique_ptr<Chara3D>` | The seat's model, animated by the scene's phase |
 | `chara_phase` | `string` | Last phase seen: `wait`, `count`, `success`, `failure` |
-| `chara_target`, `chara_progress` | `float` | Animation progress target and current value |
-| `last_ms` | `double` | Previous frame, for the progress interpolation |
 | `allnet_indicator`, `coin_overlay` | objects | HUD |
 
 `needed_hits` is 30.
@@ -30,7 +28,7 @@ void draw() override;
 Screens select_screen() const; // protected, virtual: SONG_SELECT
 ```
 
-`on_screen_start()` calls the base and creates `RetryGameScene(seat, needed_hits)`. It builds the seat's model with its colours and face, applies the skin's 3D rotation (`tex.chara_3d_config`), sets the frozen `DON_FUKKATU_LOOP` animation and resets the phase and progress.
+`on_screen_start()` calls the base and creates `RetryGameScene(seat, needed_hits)`. It builds the seat's model with its colours and face, applies the skin's 3D rotation (`tex.chara_3d_config`), holds `DON_FUKKATU_FACE01` for the wait and resets the phase.
 
 `on_screen_end()` drops the scene and the model, then calls the base.
 
@@ -43,9 +41,9 @@ std::optional<Screens> update() override;
 ```
 
 1. `Screen::update()`, then the all-net icon.
-2. Every don press (left and right counted separately) calls `scene->hit()` and plays `don`; while the scene is in its `count` phase each hit also raises `chara_target` by 0.5.
+2. Every don press (left and right counted separately) calls `scene->hit()` and plays `don`; while the scene is in its `count` phase the first hit plays `DON_FUKKATU_FACE02` and every later one `DON_SWING01`, each returning to `DON_FUKKATU_FACE01`.
 3. `scene->update(now)`.
-4. A phase change sets the model animation: `success` → `DON_FULL_GAGE`, `failure` → `DON_MISS_NORMAL`, and unfreezes it. During `count` the animation progress eases towards the target.
+4. A phase change sets the model animation: `success` → `DON_FUKKATU1P_SUCCESS` (`DON_FUKKATU2P_SUCCESS` for P2), followed 400 ms later by `DON_FUKKATU_FACE03`; `failure` → `DON_MISS_NORMAL`.
 5. When the scene finishes it submits the result with `network.submit_revive_result()` for the seat's access code. Success returns `select_screen()`; failure resets the session and either ends the credit through `end_or_game_over(begin_total_result())` when the song limit is reached, or returns `select_screen()` with `global_data.returned_from_result` set.
 
 ### Draw

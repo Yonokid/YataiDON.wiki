@@ -24,7 +24,7 @@ The split is one-way: `Navigator` submits a `LoadRequest` and never touches the 
 
 | Member | Type | Description |
 |---|---|---|
-| `is_processing` | `std::atomic<bool>` | A load is running; the scene suppresses input |
+| `is_processing` | `std::atomic<bool>` | A load is running or the genre frame's sides are moving; the scene suppresses input |
 | `current_path` | `fs::path` | Directory currently listed |
 | `start_path` | `fs::path` | Configured `start_path`, resolved inside a song root |
 | `current_search` | `std::string` | Active search query for the `SEARCH` collection |
@@ -64,8 +64,8 @@ A leaf folder's songs replace the list in place instead of opening a new directo
 
 | Method | Description |
 |---|---|
-| `begin_inline_load()` | Emits the open wheel event, sizes the [[objects-song-select-genre-bg|genre background]], slides the boxes to the right of the folder out of the way and submits an `INLINE` request |
-| `exit_inline()` | Fades out the inserted songs, sweeps the genre background closed, sets `is_processing` |
+| `begin_inline_load()` | Emits the open wheel event, starts the [[objects-song-select-genre-bg|genre frame]] popping in and submits an `INLINE` request; once the songs are in, the frame's sides open and carry the neighbouring boxes out |
+| `exit_inline()` | Fades out the inserted songs and closes the genre frame's sides, which carry the neighbouring boxes back to their closed slots; then the folder returns and the frame pops out. Sets `is_processing` |
 | `collapse_inline_now()` | Drops the inline list immediately (used when jumping away) |
 
 `InlineState` records what to restore:

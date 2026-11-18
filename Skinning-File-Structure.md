@@ -47,7 +47,7 @@ Skins/
 | `Sounds/` | Hit sounds and per-screen sound effects (see [[Skinning-Sounds\|Sounds]]) |
 | `Fonts/font.ttf` | Main text font; `font_<lang>.ttf` is preferred for that language (`jp`, `cn`, `kr`, `tw`), `font.ttf` is the fallback |
 | `Fonts/debug_ui.ttf`, `debug_code.ttf` | Fonts for the [[objects-global-debug-menu\|Debug Menu]] |
-| `Models/` | `cos/<name>.glb`, `head/<name>.glb`, `body/<name>.glb`, `animations.glb`, `face/`, `acce/`, `costume_*.json` |
+| `Models/` | `cos/<name>.glb`, `head/<name>.glb`, `body/<name>.glb`, `animations.glb`, `face/`, `paint/<n>.png`, `acce/`, `costume_*.json` |
 | `Videos/op_videos/`, `Videos/attract_videos/` | Every `.mp4` is collected for the title screen, in directory order |
 | `.skin-repo` | First line: repository URL, second line: branch (`main` when absent). Read by the skin updater |
 | `checksums.sha256` | Written by `build_release.sh`; the skin updater downloads only files that differ |

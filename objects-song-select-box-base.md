@@ -81,7 +81,7 @@ void fade_in(float delay);
 void fade_out();
 void snap_cross(float x);
 void glide_cross(float x);
-float box_x() const;   // vertical ? cross_pos : position
+float box_x() const;   // vertical ? cross_pos : position + ride (the genre frame carries boxes while its sides move)
 float box_y() const;   // vertical ? position : 0
 ```
 

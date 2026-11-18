@@ -18,7 +18,7 @@ Loads the `SongSelect` object from the `song_select` script and caches these hoo
 | `draw_box(box)` | the wheel, once per visible box |
 | `draw_box_bg(box)` | the open box's background behind the sort window |
 | `draw_background(navigator)` | the scrolling genre background |
-| `draw_genre_bg(genre_bg, start, end, folder)` | the [[objects-song-select-genre-bg|genre band]] |
+| `draw_genre_bg(genre_bg)` | the [[objects-song-select-genre-bg|genre frame]] |
 | `draw_selector(player, is_half, fade_in, pass)` | the difficulty wheel |
 | `draw_option_panel(player, kind)` | neiro / modifier panel |
 | `draw_sort_window(window)` | [[objects-song-select-diff-sort]] |
@@ -50,7 +50,7 @@ void draw_top(float dan_progress);
 bool draw_box(BaseBox* box);
 bool draw_box_bg(BaseBox* box);
 bool draw_background(Navigator* nav);
-bool draw_genre_bg(GenreBG* genre_bg, float start_pos, float end_pos, BaseBox* folder);
+bool draw_genre_bg(GenreBG* genre_bg);
 bool draw_selector(SongSelectPlayer* player, bool is_half, float fade_in, int pass);
 bool draw_background_diffs(SongSelectPlayer* player);
 bool draw_search_box(const std::string& search, double bg_resize, double fade_in);

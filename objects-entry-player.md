@@ -51,9 +51,9 @@ void open_costume_menu();
 ```
 Creates the menu for this seat. The first time per screen, if the server has the `mario` campaign active, it is opened with the collaboration bonus (a delayed intro voice).
 
-`handle_input()` forwards every press to the costume menu while it is open. As the selection changes it rebuilds `chara` so the drum previews the highlighted costume, head/body or preset. When `confirmed` is set it parses the costume name into `chara_head_index` / `chara_body_index` or `chara_cos_index` (`chara_is_costume` true for whole costumes), saves it with `save_player_costume()` and plays `costume_select_<n>p` plus `DON_BALLOON_SUCCESS`. An unparsable name is logged and the menu closes without saving.
+`handle_input()` forwards every press to the costume menu while it is open. As the selection changes it rebuilds `chara` so the drum previews the highlighted costume, head/body or preset. When `confirmed` is set it parses the costume name into `chara_head_index` / `chara_body_index` or `chara_cos_index` (`chara_is_costume` true for whole costumes), saves it with `save_player_costume()` and plays `costume_select_<n>p` plus `DON_ENTRY1P_COSCH_OUT`. Opening the menu plays `DON_ENTRY1P_COSCH_IN`. An unparsable name is logged and the menu closes without saving.
 
-Otherwise `handle_input()` drives the carousel: confirm opens the costume menu when the costume tile is highlighted, and calls `BoxManager::select_box()` for every other tile; left/right call `move_left()` / `move_right()`.
+Otherwise `handle_input()` drives the carousel: confirm opens the costume menu when the costume tile is highlighted, and calls `BoxManager::select_box()` for every other tile, playing `DON_ENTRY1P_OUT`; left/right call `move_left()` / `move_right()`.
 
 ## Drawing
 

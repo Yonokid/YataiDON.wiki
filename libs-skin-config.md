@@ -38,7 +38,7 @@ enum class SCO : unsigned int {
     DAN_TITLE_HORIZONTAL, DAN_CHIP_NAME_BLACK, DISABLE_CHARA_3D, CROP_RESULT_SCREENSHOT,
     LOADING_COUNTDOWN, DISABLE_RETRY_GAME, HIDDEN_ONI, DISABLE_CAMPAIGNS,
     DISABLE_REWARD_SHOP, AI_WAIT_LOADING_CARD, AI_NO_SUPPORT_LEVELS,
-    DISABLE_TOTAL_RESULT, DISABLE_WAIWAI, DISABLE_ENSO_BATTLE,
+    DISABLE_TOTAL_RESULT, DISABLE_WAIWAI, DISABLE_ENSO_BATTLE, DISABLE_DAN,
 };
 ```
 
@@ -54,7 +54,7 @@ enum class SCO : unsigned int {
 | `disable_chara_3d` | No 3D characters |
 | `crop_result_screenshot` | F12 on the result screen saves only the top half |
 | `loading_countdown` | Loading screen plays the countdown module |
-| `disable_retry_game`, `disable_campaigns`, `disable_reward_shop`, `disable_total_result`, `disable_waiwai`, `disable_enso_battle` | Hide those flows |
+| `disable_retry_game`, `disable_campaigns`, `disable_reward_shop`, `disable_total_result`, `disable_waiwai`, `disable_enso_battle`, `disable_dan` | Hide those flows |
 | `hidden_oni` | Oni and Ura are hidden behind a locked slot that opens with the Oni command |
 | `ai_wait_loading_card` | The AI battle chart waits for the loading card |
 | `ai_no_support_levels` | AI select plays the chart as it is |

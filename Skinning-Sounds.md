@@ -34,6 +34,15 @@ The subfolder name and file name are joined with an underscore, so `game/combo/1
 
 `Sounds/don.wav` and `Sounds/ka.wav` are the skin-wide hit sounds; they are not the selected neiro. A sound whose name is `bgm` or ends in `_bgm` loops by default.
 
+## Start and loop
+
+A looping sound can have an intro that plays once. Put it beside the loop with `_start` added to the file name:
+
+```
+Sounds/song_select/bgm_start.ogg    -> played once
+Sounds/song_select/bgm.ogg          -> loops after the start
+```
+
 ## Parents
 
 A parent skin's `Sounds` folder is scanned too, nearest ancestor first. The first file to claim a name keeps it, so the child's file wins.

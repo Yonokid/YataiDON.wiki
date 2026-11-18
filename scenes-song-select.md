@@ -103,7 +103,7 @@ virtual Screens get_game_screen_target() { return Screens::GAME; }
 | Method | Default | Used for |
 |---|---|---|
 | `get_game_screen_target()` | `GAME` | `GAME_2P`, `GAME_PRACTICE`, `AI_GAME`, `WAIWAI_GAME` |
-| `hides_dan()` | `entry_dan` skin config absent | Hide dan courses in 2P/practice/AI |
+| `hides_dan()` | `disable_dan` set, or `entry_dan` skin config present | Hide dan courses in 2P/practice/AI |
 | `shows_ai_assigned()` | `false` | AI assigned-song folder |
 | `is_2p_screen()` / `is_waiwai_screen()` | `false` | Navigator layout |
 | `allows_second_player_join()` | `true` | Practice and AI say no |

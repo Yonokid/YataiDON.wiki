@@ -14,7 +14,7 @@ Loads the `Timer` class with `(time, current_time_ms, confirm_func, is_frozen)`.
 ```cpp
 void update(double current_ms);
 ```
-Forwards the time. The script decrements once per 1000 ms, plays `timer_blip` and the number animations below 10 seconds, plays `voice_timer_10`, `voice_timer_5` and `voice_timer_0` at those values, and calls the confirm callback at zero.
+Forwards the time. The script decrements once per 1000 ms, plays `timer_blip` and the number animations below 10 seconds, plays `voice_timer_30`, `voice_timer_10` and `voice_timer_5` at those values, and calls the confirm callback at zero.
 
 ```cpp
 void hold(double current_ms);

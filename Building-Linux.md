@@ -32,7 +32,7 @@ sudo apt-get install -y ccache mold
 - `libnfc-dev` enables direct MIFARE/FeliCa card reading. Builds without it still support a serial reader.
 - `patchelf` is only needed when packaging a portable release.
 
-> **FFmpeg** is required as a system dependency unless you pass a static prefix (see below). **SDL3**, **raylib**, **libsndfile**, **libsamplerate**, **SQLite**, **Lua**, **sol2**, **CPR/curl**, **RtAudio**, **PortAudio**, and **libremidi** are fetched or built by CMake when a system copy is not found.
+> **FFmpeg** is required as a system dependency unless you pass a static prefix (see below). **SDL3**, **raylib**, **libsndfile**, **libsamplerate**, **SQLite**, **Lua**, **sol2**, **CPR/curl**, **RtAudio**, **PortAudio**, **libfacedetection**, and **libremidi** are fetched or built by CMake when a system copy is not found.
 
 ## Clone
 

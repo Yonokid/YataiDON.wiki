@@ -141,6 +141,8 @@ replay or the server check reproduce the same path.
 | `current_lyric`       | `OutlinedText`                                         | C++                          |
 | `chara` / `nameplate` | `Chara3D` / `Nameplate`                                | C++ / C++ (skin models)      |
 
+A kusudama that times out plays `kusudama_fail` and a voice: `kusudama_fail_voice` alone, or `kusudama_fail_voice_1p` and `kusudama_fail_voice_2p` when two players share it.
+
 The Don is a [[objects-global-chara-3d|Chara3D]] built from the saved `PlayerData`; the plate is a
 [[objects-global-nameplate|Nameplate]] placed at `game_p1` / `game_p2`.
 
@@ -223,4 +225,4 @@ roll or balloon) and `handle_input` reads the drums or the replay log. `note_man
 `draw_notes`, `draw_bar`, `draw_drumroll`, `draw_balloon`, `draw_kusudama_stars`, `draw_tetunagi`, `draw_synchro`,
 `draw_song_timer`, `draw_modifiers`, `draw_lane_course_name`. `drumroll_counter_manager`, `balloon_counter_manager` and
 `kusudama_counter_manager` own the counters' lifetimes; `rest_anim`/`on_miss` pick the Don animation for the current
-state (go-go, miss streak of 6 tints the Don and the background, full gauge, clear, balloon).
+state (go-go, miss streak of 6 tints the Don and the background, full gauge, clear, balloon). The first kusudama hit plays `DON_KUSU1P_IN` and then waits on `DON_KUSU1P_NOBEAT`; every later hit pumps `DON_KUSU1P_LOOP` once. A pop or a miss ends both players' kusudama motion with `DON_KUSU1P_FAILURE`.

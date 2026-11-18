@@ -2,7 +2,12 @@
 
 ## AnimIndex
 
-The animation set is addressed by `AnimIndex`. Entries `0`-`25` are the normal set; `26`-`51` are the same animations mirrored, offset by `DON_BALLOON_FAILURE_MIRROR`. `set_anim` applies the offset automatically when `mirror` is set.
+The animation set is addressed by `AnimIndex` and follows the order of `animations.glb`, which holds two blocks:
+
+- `0`-`25` in-song and menu basics, `26`-`51` their mirrors.
+- `52`-`109` entry, costume change, revive, item, kusudama, result, song-select exit and swing animations, `110`-`167` their mirrors.
+
+`set_anim` takes the unmirrored index. When `mirror` is set it plays the authored 2P version if one exists (`DON_ENTRY1P_*` -> `DON_ENTRY2P_*`, `DON_KUSU1P_*`, `DON_GENERAL1P_*`, `DON_FUKKATU1P_SUCCESS`, `DON_SELECT1P_*`, `DON_RESULT_FAILURE[_LOOP]` -> `DON_RESULT2P_FAILURE[_LOOP]`), otherwise the mirrored copy. Asking for a 2P animation directly plays it as is, so an unmirrored 2P Don can use it. `set_mirror` and `use_default_pose` replay the animation as it was asked for. An index missing from the skin's `animations.glb` falls back to `DON_NORMAL`.
 
 | Value | Description |
 |---|---|
@@ -27,7 +32,7 @@ Chara3D(std::string& head_name, std::string& body_name, bool mirror = false, boo
 ```
 The first form loads one costume from `Models/cos/<model_name>.glb`. The second composes a character from `Models/body/<body_name>.glb` plus `Models/head/<head_name>.glb`; the head part is face-plane-normalised so head art lines up with the body.
 
-Both forms then load `Models/animations.glb`, the face sheet from `Models/face/`, and face animations from `Graphics/global/animation.json`, and start in `DON_NORMAL`. `Models` has no inheritance mechanism of its own, so each path resolves against the child skin first and falls back to the parent's.
+Both forms then load `Models/animations.glb`, and the face sheet `Models/face/face_000000.png`, and start in `DON_NORMAL`. `Models` has no inheritance mechanism of its own, so each path resolves against the child skin first and falls back to the parent's.
 
 `use_skin_config` applies `tex.chara_3d_config` (the `chara_3d` block of `texture.json`: `scale`, `rot_x`, `rot_y`, `rot_z`). Without it the default `Chara3DConfig` is used.
 
@@ -52,13 +57,15 @@ Material indices that do not exist in the imported model are dropped.
 
 ```cpp
 void apply_face(int face_index);
+void set_paint(int index);
 void set_body_texture(fs::path& texture_path);
 void set_face_rim_texture(fs::path& texture_path);
 void set_puchi(int index);
 void set_don_colors(Color body, Color face, Color rim);
 void set_tint(Color color, float amount);
 ```
-- `apply_face` switches the face material to a frame of the `Models/face/*.png` sheet. Frames are square and stacked vertically; the frame size is the sheet width.
+- `apply_face` switches the face material to a frame of the current face sheet. Frames are square and stacked vertically; the frame size is the sheet width.
+- `set_paint` swaps the face sheet for the makeup sheet `Models/paint/<index>.png` (same 12-frame layout), keeping the current frame. Paint sheets draw the bare face at 3/4 of `face_000000`'s size so makeup can reach past it, so the face plane grows by 4/3 while makeup is on. `index <= 0` goes back to `Models/face/face_000000.png`. `make_chara_from_player_data` applies `PlayerData::chara_paint_index`.
 - `set_body_texture` / `set_face_rim_texture` replace the `RGB_don_color_S_CUS_0x10000001_` and `don_FACEHIP_color_S_CUS_0x10000001_` material textures.
 - `set_puchi` loads an accessory from `Models/acce/<index>.png` (two frames stacked vertically). `index <= 0` removes it. It bobs beside the character and is tinted with the character.
 - `set_don_colors` recolours every `taikoEffectChangeColors` texture pixel by pixel: blue-ish pixels become `rim`, green-ish `face`, everything else `body`; near-grey and near-black pixels are left alone.
@@ -69,8 +76,6 @@ void set_tint(Color color, float amount);
 ```cpp
 void set_bpm(float bpm);
 void set_anim(AnimIndex idx);
-void set_anim_progress(float progress);
-void set_frozen(bool value);
 void set_mirror(bool value);
 void set_rotation(float x, float y, float z);
 void use_default_pose(bool mirror);
@@ -78,14 +83,12 @@ int get_anim_count() const;
 std::string get_anim_name(int idx);
 ```
 - `set_bpm` sets the frame pacing. `DON_NORMAL` runs at 3 beats per cycle, `DON_SABI` at 6, `DON_BALLOON_LOOP` at half a beat per cycle.
-- `set_anim` starts an animation at frame 0. `DON_ENTRY_IN` is redirected to `DON_ENTRY_LOOP` and `DON_FUKKATU_START` to `DON_FUKKATU_LOOP`. Animations whose name contains `loop` (plus normal, sabi, balloon-no-beat and miss6) loop; everything else plays once and returns to the previous looping animation.
-- `set_anim_progress` jumps to a frame from a `0..1` loop position; used to sync the character to the chart.
-- `set_frozen` holds the current pose (menu previews, pause).
+- `set_anim` starts an animation at frame 0. `DON_ENTRY_IN` is redirected to `DON_ENTRY_LOOP` and `DON_FUKKATU_START` to `DON_FUKKATU_LOOP`. Animations whose name contains `loop` (plus normal, sabi, balloon-no-beat, kusudama-no-beat, miss6 and `fukkatu_face01`) loop, except the kusudama `loop`, which is a one-shot pump per hit; everything else plays once and returns to the previous looping animation, except `DON_ENTRY1P_OUT` and `DON_SELECT1P_OUT` (and their 2P versions), which stop on their last frame until the next `set_anim`.
 - `set_mirror` switches sides while keeping the current frame and elapsed frame time.
 - `set_rotation` and `use_default_pose` set the model rotation; `use_default_pose` restores the default `Chara3DConfig`.
 - `get_anim_count` / `get_anim_name` expose the loaded animation set.
 
-Each animation also selects a face animation from `Graphics/global/animation.json` (looked up by a fixed id per `AnimIndex`). The revive sequence holds face frame `8` instead of running a face animation.
+The expression comes from the animation itself: `animations.glb` keys the face frame (`0`-`11`) into the `EXTRA` bone's x translation, multiplied by 100. The track is read straight from the glb when it is loaded, sampled at 60 fps like the poses, and each applied pose sets the matching face, so expressions stay in step with the motion at any playback speed.
 
 ## Update and Draw
 
@@ -93,7 +96,7 @@ Each animation also selects a face animation from `Graphics/global/animation.jso
 void update(double current_ms);
 void draw(float x, float y, float scale_mul = 1.0f);
 ```
-`update` advances the skeleton frame when enough time has passed for the current BPM, applies the pose, and advances the face animation. A frozen character does not update.
+`update` advances the skeleton frame when enough time has passed for the current BPM (animations from the second block play at the glTF's own 60 fps length instead; single-frame poses there hold for one beat), and applies the pose and its face.
 
 `draw` renders the body and the accessory. The body is drawn into an off-screen render target covering only the character's screen rectangle (at the platform supersample factor), runs the outline/FXAA pass, then composites it; when render textures are unavailable or the camera is rotated it falls back to a full-screen target. `scale_mul` scales the character and the outline thickness.
 

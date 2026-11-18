@@ -79,7 +79,7 @@ void update_sounds(double now);
 
 `update()` advances the all-net icon, input, the sound cues, `page2_fade`, `fade_out`, the nameplate and the model. While celebrating, after 3 s it refreshes the nameplate from the just-updated `PlayerData` so the new dan badge appears. The congrats popup ends after `CONGRATS_END_MS`, or after the staff roll when the skin has one, and then starts the fade. A finished `fade_out` returns `Screens::DAN_SELECT`.
 
-`update_sounds()` plays the page-1 plate sounds, then the page-2 cues: `total_intro`, `count_up_loop`, `achieve_tamashii` for a full gauge, `gauge_up_loop` / `gauge_down_loop` per filling row, `gauge_judgement` per row, the verdict stamp (`stamp_notclear`, `stamp_clear_normal`, `stamp_clear_upper`) and the matching voice line. The celebration adds `advance_intro`, `voice_advance` and `advance_shogo`; the congrats popup adds `voice_glad`, `popup_superlative` and, once the staff roll starts, stops `bgm` and plays `staffroll`.
+`update_sounds()` plays the page-1 plate sounds, then the page-2 cues: `total_intro`, `count_up_loop`, `achieve_tamashii` for a full gauge, `gauge_up_loop` / `gauge_down_loop` per filling row, `gauge_judgement` per row, the verdict stamp (`stamp_notclear`, `stamp_clear_normal`, `stamp_clear_upper`) and the matching voice line (a failed course also plays `atmos_fail`, a cleared one `atmos_clear`). The celebration adds `advance_intro`, `voice_advance` and `advance_shogo`; the congrats popup adds `voice_glad`, `popup_superlative` and, once the staff roll starts, stops `bgm` and plays `staffroll`.
 
 ### Draw
 

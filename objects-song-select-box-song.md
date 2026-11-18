@@ -28,6 +28,7 @@ Takes the already-parsed `SongParser` and the hashes computed on the loader thre
 | `diff_fade_in` | `FadeAnimation*` | Difficulty panel fade, started by `enter_box()` |
 | `is_ura` | `bool` | Ura is the active difficulty |
 | `oni_locked` | `bool` | `hidden_oni` skin option: Oni stays hidden until opened |
+| `popular_rank` | `int` | Place in Hiroba's ten most played songs (best of the box's chart hashes); 0 = not ranked or offline, -1 = list not loaded yet. PTG draws the 人気 NO.x tag under the closed-box crown |
 | `song_genre_index` / `song_genre_label` | `GenreIndex` / `std::string` | The song's own genre (a `box.def` in its folder wins) |
 | `holds_preview_slot` | `bool` | This box owns the single BGM slot |
 
@@ -86,4 +87,4 @@ CourseInfo course_info(int diff) const;
 
 ## Lua surface
 
-`SongBox` is bound as a `BaseBox` subclass with `text_subtitle`, `subtitle`, `subtitle_large`, `bpm_text`, `is_ura`, `oni_locked`, `is_favorite`, `diff_fade_in`, `has_ura`, `ex_data_flag`, `course_info(diff)` (plus `has_score`), `course_info_p2(diff)`, `has_preimage()` and `draw_preimage(x, y, w, h, fade)`. The skin draws the whole box, including the difficulty strip, from these fields.
+`SongBox` is bound as a `BaseBox` subclass with `text_subtitle`, `subtitle`, `subtitle_large`, `bpm_text`, `is_ura`, `oni_locked`, `popular_rank`, `is_favorite`, `diff_fade_in`, `has_ura`, `ex_data_flag`, `course_info(diff)` (plus `has_score`), `course_info_p2(diff)`, `has_preimage()` and `draw_preimage(x, y, w, h, fade)`. The skin draws the whole box, including the difficulty strip, from these fields.

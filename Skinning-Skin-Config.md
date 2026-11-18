@@ -113,7 +113,7 @@ These names are read by C++. **Required** keys are always present: a skin (or it
 | `song_select_box_name` | | `font_size` — song name |
 | `song_select_box_subtitle` | | `font_size` — subtitle |
 | `song_select_box_bpm` | | `font_size` — BPM label |
-| `song_select_genre_bg_boundary` | | `x` / `width` — left / right exit boundary of the genre background |
+| `song_select_genre_bg_boundary` | | `x` / `width` — left / right edge of the closed genre frame (around the centre box); the sides open from here |
 | `song_select_row_pitch` | yes | `x` — row spacing, `y` — gap around the selected row (vertical gallery) |
 | `song_select_row_curve` | yes | `x` — cross-axis spacing of the curved rows |
 | `mod_badge_grid` | yes | `x`, `y` origin, `width`/`height` cell pitch, `font_size` columns (default 3) |

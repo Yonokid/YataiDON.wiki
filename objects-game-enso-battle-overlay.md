@@ -4,7 +4,7 @@
 
 | Method | Lua | Fed with |
 |---|---|---|
-| `reset(judge_x, judge_y, stage, orbs)` | `reset(judge_x, judge_y, stage, orbs)` | on screen start and every chart load; screen-pixel centre of the judge circle (`JudgePos`), the stage (1–11) and whether the Maou event runs (the chest counter's orb badge) |
+| `reset(judge_x, judge_y, stage, orbs, best_power)` | `reset(judge_x, judge_y, stage, orbs, best_power)` | on screen start and every chart load; screen-pixel centre of the judge circle (`JudgePos`), the stage (1–11), whether the Maou event runs (the chest counter's orb badge) and the player's best battle power from Hiroba (-1 for untracked plays) |
 | `pop_enemy(ms, kind)` | `pop_enemy(ms, kind)` | a new enemy joins the end of the field; `kind` indexes the stage's enemy list (see [Stages](#stages)); a boss stage whose boss is gone uses the stage before it. The field's first enemy is the target |
 | `boss(ms, hp, hp_max)` | `boss(ms, hp, hp_max)` | a boss stage, on every chart load; `hp` is what the boss has left at the song's start. The script then draws the boss and its HP gauge instead of the enemy field and the kill counter |
 | `hit(ms, damage, good, critical, kat, big)` | `hit(...)` | every OK-or-better note |

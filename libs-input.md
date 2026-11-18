@@ -81,10 +81,15 @@ The four `is_*_pressed()` helpers check one side of one player's drum against th
 extern std::atomic<bool> touch_drum_pressed;
 void set_touch_drum_enabled(bool enabled);
 std::optional<Vec2> take_touch_tap();     // latest finger press, 0..1 across the window; consumes it
-bool draw_touch_drum();                   // draws the on-screen drum, false when hidden
+void draw_touch_drum(Camera2D camera);    // draws the on-screen drum (main screen's camera)
+void push_second_screen_touch(bool down, int id, float x, float y, int w, int h);
 ```
 
 Touches on the drum are turned into virtual key codes (`TOUCH_L_KAT`, `TOUCH_R_KAT`, `TOUCH_L_DON`, `TOUCH_R_DON`) so they flow through the same buffers as keys. `draw_touch_drum()` is called by the loop after the screen draws, and `take_touch_tap()` gives raw taps to screens that need them even with the drum hidden.
+
+### Second screen (dual-screen handhelds)
+
+On Android with the bgfx backend, the drum moves to a second display when the device has one. `YataiDONActivity` shows an `android.app.Presentation` with a `SurfaceView` on the first display that is not its own, and hands the surface to native code (`nativeDrumSurface`) and its touches to `push_second_screen_touch()` (`nativeDrumTouch`). The platform exposes the window through `platform_second_screen()` / `platform_hold_second_screen()`.
 
 ## Text fields
 

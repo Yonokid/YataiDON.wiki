@@ -52,6 +52,12 @@ Inherits from [[scenes-game-2p|Game2PScreen]].
 
 `apply_shared_art()` needs the overlay to be loaded and the skin to have `effect/gauge_back`. It then hides both players' own gauges, turns on the rainbow arc, places the stage characters at (510, 710) and (770, 710) × `screen_scale`, and loads the per-seat synchro art (`effect/synchro_big_don_1p_*` and `…_2p_*`) into each player.
 
+### Collab art and rare notes
+
+The song's collab is its `SCENEPRESET` in lower case when the skin has `Graphics/waiwai_game/tips/<collab>.png`, otherwise `taiko` (`global_data.waiwai_collab`, set by song select and again at game start). That banner is drawn by the song transition (`Transition::add_tips`) at (64, 413) over the closed rainbow, fading with the song title, on both the song select and the game side.
+
+`apply_shared_art()` also loads `waiwai_game/rare/<collab>` (`note_0`…`note_2`; a frame folder animates at 150 ms per frame). When the set has art, the song gets 1–3 rare notes (`1 + hash(song_hash) % 3`, `global_data.waiwai_rare_total`), and each player gets that many of their own small don notes from the middle 80% of the chart, picked with a seed from the song hash (different per seat). `Player::set_rare_notes` stores them by rounded hit time; they draw with the collab art (kind = order % number of kinds) and fly along the rainbow arc with it when hit. Scoring is unchanged. Hits are kept as a bitmask per player; `on_screen_end` ORs both into `global_data.waiwai_rare_hits` for the result.
+
 `update()` runs the base, then feeds the overlay the chart time (`clock.position() - start_delay`), a finished flag once the later end time is reached, and the shared gauge point. There is no synchronisation tracking yet, so the point is derived from the mean of both gauges: `mean × 50`, clamped to 35–50 when both cleared and 0–34 otherwise.
 
 `draw_players()` draws the base lanes, then the stage characters, then the overlay at the chart time, then both players' arcs.
@@ -70,7 +76,7 @@ double reveal_end_ms() override;
 bool run_failed() const override;
 ```
 
-`on_screen_start()` calls the base and then replaces the normal result layout: `player_1` and `background` are dropped, any `Loading.png` graphic is unloaded, `bgm` is stopped and the `waiwai_result` sounds are loaded. It builds `FadeIn` for `PlayerNum::TWO_PLAYER`, creates both character models (P1 and P2), creates `WaiwaiOverlay("WaiwaiResult", "waiwai_result")` and hands it the score with `set_result(gauge_point, duet_percent, message, retry_pending())`.
+`on_screen_start()` calls the base and then replaces the normal result layout: `player_1` and `background` are dropped, any `Loading.png` graphic is unloaded, `bgm` is stopped and the `waiwai_result` sounds are loaded. It builds `FadeIn` for `PlayerNum::TWO_PLAYER`, creates both character models (P1 and P2), creates `WaiwaiOverlay("WaiwaiResult", "waiwai_result")` and hands it the score with `set_result(gauge_point, duet_percent, message, retry_pending(), collab, rare_total, rare_hits)`. PTG shows one of the collab's message plates for the tier (`waiwai_result/messages/<collab>_<tier>/plate.png`, one atlas per tier whose crop frames repeat for repeated lines; picked at random) instead of the `text_config` line, and after the duet count a rare-note step
 
 The score is derived from the two sessions: the gauge point from the mean of `gauge_length / 87`, the duet percent from weighted accuracy (`good × 2 + ok` over `judged × 2`), and the message tier from the point (50+ excellent, 35+ good, 17+ bad, otherwise very bad). `run_failed()` is true when either seat did not clear.
 

@@ -51,7 +51,7 @@ std::optional<Screens> update() override;
 void draw() override;
 ```
 
-`on_screen_start()` calls the base, resets the medals, sets the kinotake indicator to the `"entry"` variant, builds a new `BoxManager` (seeded with `global_data.entry_join_pending`), and enters `WAITING`. It resets every popup and the login state, clears the campaign unless this is a resume (`entry_join_pending` / `entry_campaign_resume`), starts the network probe when online, adopts a card scanned on the title, requests the card reader on a worker thread, loads a preview nameplate from the local database, starts the 60 s waiting timer, starts the `entry` Lua script in side-select mode, builds the P1 preview model and plays `bgm`. A pending second-player join or campaign resume jumps straight to its state.
+`on_screen_start()` calls the base, resets the medals, sets the kinotake indicator to the `"entry"` variant, builds a new `BoxManager` (seeded with `global_data.entry_join_pending`), and enters `WAITING`. It resets every popup and the login state, clears the campaign unless this is a resume (`entry_join_pending` / `entry_campaign_resume`), starts the network probe when online, adopts a card scanned on the title, requests the card reader on a worker thread, loads a preview nameplate from the local database, starts the 60 s waiting timer, starts the `entry` Lua script in side-select mode, builds the P1 preview model (playing `DON_ENTRY1P_SELECT` into `DON_ENTRY1P_SELECT_LOOP`) and plays `bgm`. A pending second-player join or campaign resume jumps straight to its state.
 
 `on_screen_end()` sets `global_data.guest_credit` (any exit other than `TITLE` with guests only), stops the entry and name-select music, abandons an in-flight login (the future is parked so the screen is not blocked), stops the card reader, then calls `Screen::on_screen_end()`.
 
@@ -64,14 +64,14 @@ std::optional<Screens> update() override;
 Each frame:
 
 1. `Screen::update()`, then collects a finished `pending_login_` with `finish_login()`.
-2. Joins with a card scanned on the title, then polls the card reader. A card is accepted only when no login/probe is running, no popup is open, a seat is free and the card has not already been used.
+2. Joins with a card scanned on the title, then polls the card reader. A card is accepted only when no login/probe is running, no popup is open, a seat is free and the card has not already been used. An accepted card plays `card_read`; a card already used, or one the server refuses to register, plays `card_error`.
 3. Advances the all-net icon, kinotake badge, network banner (`clear_reading` while a login or probe runs), entry overlay, `entry` Lua, name picker, box manager and the timer. Name entry, popups, a login or probe in flight and a chosen box hold it (`Timer::hold`), so it resumes where it stopped; on expiry `on_timeout()` runs after the update. Then the nameplate, preview model, waiting models and each `EntryPlayer`.
 4. `update_campaign()` can return `Screens::CAMPAIGN`. On the first frame in `SELECT_MODE` it checks `network.active_campaigns()`: `kinotake` goes straight to the campaign screen, any other campaign opens `CampaignMenu`.
 5. Box manager requests open the costume menu (`SELECT_COSTUME`), the reward shop (`open_reward_shop()`) or the BanaCoin popup.
 6. Popup completion: the BanaCoin popup charges `BNCOIN_PRACTICE_COST` (100) and starts practice; `EntryInfo` continues to the reward shop; `PracticeHelp` starts the selected box.
 7. A costume menu closing returns to `SELECT_MODE`.
 8. When `box_manager->is_finished()`, the screen waits for the mode voice line to finish, then leaves for `box_manager->selected_box()`. For `Screens::REWARD_SHOP` it first records the resume seats (`leave_for_campaign()`) and sets `global_data.reward_shop_from_entry`.
-9. Once the join cloud animation ends, plays the `select_mode` voice once.
+9. Once the join cloud animation ends, plays the `select_mode` voice once. If the skin has `waiwai_adv` and does not disable Waiwai, that voice plays first and `select_mode` follows when it ends.
 10. Finally `handle_input()`.
 
 ### Input

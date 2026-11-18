@@ -50,6 +50,15 @@ camera.open()                 -- opens [general] webcam_number
 camera.close()
 camera.update()
 camera.draw(x, y, w, h)       -- draws the current frame into the rectangle
+camera.detect_faces(true)     -- start face detection (false or camera.close() stops it)
+camera.faces()                -- {x, y, w, h} per face, fractions of the frame, latest result
 ```
 
 `camera.draw` does nothing until `is_ready()`; the script should call `camera.update()` once per frame before drawing.
+
+## Face detection
+
+`detect_faces(true)` creates the camera's face tracking state (`WebCamera::FaceTracking` in `webcam.cpp`), which runs [libfacedetection](https://github.com/ShiqiYu/libfacedetection) on a `LatestWorker` thread. Every frame `update()` offers the RGBA frame; while a detection is running the frame is dropped, otherwise it is shrunk to 320 px wide BGR (nearest neighbour) and handed to the worker. Faces under confidence 70 are dropped. `faces()` returns the last result, so a slow detector only lowers the update rate, never the frame rate.
+
+The library is built from source by `cmake/deps.cmake` (its own CMake forces AVX2 and OpenMP): NEON on 64-bit ARM, plain C++ elsewhere. The game defines `YATAIDON_HAS_FACE_DETECTION` when it links it; builds without it get an empty `faces()`.
+

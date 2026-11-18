@@ -62,9 +62,11 @@ std::vector<std::string> active_campaigns() const;
 | `/update_settings` | POST | One per-account preference: `skin`, `language`, `modifier_*`, `neiro_index` |
 | `/update_song_list` | POST | Replace the account's whole `favorites` or `recent` list |
 | `/update_costume` | POST | Save character/costume selection |
+| `/update_paint` | POST | Save makeup (site only, needs the unlock-all checkmark) |
 | `/submit_score` | POST | One play: score fields, input log, modifiers, gauge, judge params |
 | `/submit_dan` | POST | One dan attempt with its per-song rows |
 | `/song_ranking` | GET | Top three for a chart hash |
+| `/most_played_songs` | GET | Ten most played songs (all time); fetched once per session by `popular_rank(hash)` (1-10, 0 when unranked or offline, -1 while loading) or `popular_songs()` (title in the configured language + genre, nullptr while loading; Lua `network.popular_songs()`) |
 | `/replay` | GET | Replay input log and player data by score id |
 | `/poll_jump` | GET | Operator-requested song jump and replay jump |
 | `/gacha` | POST | Puchichara gacha |
@@ -96,7 +98,7 @@ void update_song_list(const std::string& access_code, const std::string& kind,
                       const std::vector<std::string>& hashes);
 ```
 
-`fetch_user()` is one blocking `GET /user` for username, title, colours, costume, the account's `settings` map (`skin`, `language`, `modifier_*`, `neiro_index`) and its `favorites` / `recent` song hashes; `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
+`fetch_user()` is one blocking `GET /user` for username, title, colours, costume, makeup (`chara_paint`, null = none), the account's `settings` map (`skin`, `language`, `modifier_*`, `neiro_index`) and its `favorites` / `recent` song hashes; `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
 
 `push_modifiers()` posts the six modifier rows and `neiro_index` through `update_settings()` when the panel closes; both are blocking, so callers run them on a detached thread. `update_song_list()` posts the whole list as a JSON array of the client's song hashes (`get_single_hash`), sent whenever a favorite or a recent song changes on a guest_mode cabinet.
 

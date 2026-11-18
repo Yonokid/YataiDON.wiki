@@ -22,4 +22,4 @@ void draw();
 | `update(current_ms)` | `update` |
 | `draw()` | `draw` |
 
-[[objects-song-select-player|SongSelectPlayer]] owns it as `std::optional<UraSwitchAnimation> ura_switch`, creates it in `toggle_ura_mode()` and calls `draw()` from its draw path while the animation is alive. The toggle itself (swapping the Oni and Ura slots in `curr_diffs`, setting `is_ura`) is engine state; the module only animates it.
+[[objects-song-select-player|SongSelectPlayer]] owns it as `std::optional<UraSwitchAnimation> ura_switch`, creates it in `toggle_ura_mode()` and calls `draw()` from its draw path while the animation is alive. The toggle itself (swapping the Oni and Ura slots in `curr_diffs`, setting `is_ura`) is engine state; the module only animates it. PyTaikoGreen's module also plays `ura_land` when a switch onto Ura finishes.

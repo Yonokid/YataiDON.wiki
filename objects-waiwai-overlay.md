@@ -21,7 +21,8 @@ Loads that object and caches `update`, `draw`, `draw_front`, `set_result`, `set_
 void update(double ms, int state);
 void draw(double ms);
 void draw_front(double ms);
-void set_result(int gauge_point, int duet_percent, int message, bool revive);
+void set_result(int gauge_point, int duet_percent, int message, bool revive, const std::string& collab,
+                int rare_total, unsigned rare_hits);
 void set_gauge(int point);
 int motion() const;
 bool is_finished();
@@ -31,7 +32,7 @@ bool is_finished();
 
 `draw()` paints behind the screen's own elements, `draw_front()` in front of them. The game and result screens use both: the overlay's back layer, the characters, then the front layer.
 
-`set_result()` is the result board's data: gauge points, duet percentage, a message id and whether a retry is pending. `set_gauge(point)` is called every frame by the game with the combined gauge value, so the overlay can animate the shared gauge.
+`set_result()` is the result board's data: gauge points, duet percentage, a message id, whether a retry is pending, the song's collab art set, the number of rare notes and a bitmask of the rare notes hit (bit n = the n-th rare note, by either player). `set_gauge(point)` is called every frame by the game with the combined gauge value, so the overlay can animate the shared gauge.
 
 `motion()` reads the script's `motion` field (`-1` when unset); the result screen waits for it before revealing the rest of the screen. `is_finished()` defaults to `false`, which is what keeps the intro and tutorial overlays blocking input until the script says it is done.
 

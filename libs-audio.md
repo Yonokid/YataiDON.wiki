@@ -26,7 +26,11 @@ A `sound` is decoded into memory up front. A `music` stream reads from disk as i
 | Use for | hitsounds, UI sounds, the chart's own song | song-select previews |
 | Two players | `std::array<SoundPlayback, 2> player_playback` — independent cursors over one PCM buffer | one stream |
 
-Both carry `normalization_gain` from the loudness scanner (EBU R128, cached under `cache/loudness`), so a quiet song and a loud one sit at the same perceived level. `is_bgm_sound(name)` reports the sounds that loop by default: `"bgm"` and anything ending in `_bgm`.
+Both carry `normalization_gain` from the loudness scanner (EBU R128, cached under `cache/loudness`), so a quiet song and a loud one sit at the same perceived level. `is_bgm_sound(name)` reports the sounds that loop by default: `"bgm"` and anything ending in `_bgm`. A sound with a loop intro (below) also loops by default.
+
+### Loop intros
+
+`load_sound()` looks for `<stem>_start.<ext>` beside the file it loads. When one exists, the start and the loop are joined into one buffer and `sound::loop_start_frame` is set to the length of the start, so the mixer plays the start once and then wraps to the loop with no gap. The start is not a sound of its own: it is unloaded after the join, and `load_screen_sounds()` skips `*_start` files that have a base file beside them. `has_loop_intro(name)` reports whether a sound was joined this way, and the Lua `audio.play_sound` uses it to default `loop` to true. The start and the loop must have the same channel count, otherwise only the loop plays.
 
 `PlayerSoundScope` tags the current thread with a `PlayerNum`; player-owned callbacks (including skin Lua) inherit it, which is how `play_player_sound()` and the per-player playback cursors know whose hit it is.
 

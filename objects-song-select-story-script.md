@@ -38,4 +38,6 @@ std::vector<std::string> played();
 3. When `is_done()` becomes true the screen drops it, restarts the `bgm`, plays the AI call voice (`ai_select_vo_call`, or `ai_select_vo_kadai` for the rank-10 assignment) and starts the 100 s selection timer.
 4. `draw()` replaces the whole song-select draw while the intro is up.
 
+The intro's dialogue (`PHRASES`) and tutorial captions (`CAPTIONS`) are `{ ja = ..., en = ... }` tables in `ai_intro.lua`, picked by `tex.language()` with English, then Japanese, as fallback. `\n` splits rows, `*word*` draws a word in the emphasis colour of its style, and `{win}` inlines the `icon_win` texture. Captions shrink their font until they fit their `width`. Stylised art (titles, the ahead/behind bursts, badges, judgement marks, the rank panel and the difficulty bubble) stays baked into textures.
+
 The AI song select itself is documented in [[scenes-ai-battle]]; the other AI objects are [[objects-song-select-ai-support-menu]] and [[objects-song-select-ai-vs-chara]].
