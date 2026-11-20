@@ -46,7 +46,7 @@ The bests table is built from `AIBattleProgress::bests` and is always present, e
 
 ## Flow in the AI result screen
 
-The board is created only when `global_data.ai_match.sections` is non-empty and the skin has the script; it then hides the player panel with `hide_stage()` and stops the BGM. The screen keeps `reveal_end_ms()` at 0 while the board is up, so the base screen cannot skip or auto-advance.
+The board is created only when `ai_match.sections` is non-empty and the skin has the script; it then hides the player panel with `hide_stage()` and stops the BGM. The screen keeps `reveal_end_ms()` at 0 while the board is up, so the base screen cannot skip or auto-advance.
 
 Input starts only after the board is begun: Don calls `decide()`, Kat calls `toggle()`. When `is_done()`, an answered match creates an [[objects-result-ai-reward-flow|AIRewardFlow]]; otherwise the screen exits. The board draws its own background first, then the song info and score panel, then itself, then the reward flow.
 

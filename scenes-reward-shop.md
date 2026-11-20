@@ -29,7 +29,7 @@ std::optional<Screens> update() override;
 void draw() override;
 ```
 
-`on_screen_start()` calls the base, reads and clears `global_data.reward_shop_from_entry`, and derives `joined[]` from `global_data.entry_resume_seats` (entry visit) or `global_data.credit_seats` (credit end). It clears the shop, timer and flags and records `wait_since`. An entry visit resets the medals and requests the lineup immediately.
+`on_screen_start()` calls the base, reads and clears `global_data.credit.reward_shop_from_entry`, and derives `joined[]` from `global_data.entry.resume_seats` (entry visit) or `global_data.credit.seats` (credit end). It clears the shop, timer and flags and records `wait_since`. An entry visit resets the medals and requests the lineup immediately.
 
 `on_screen_end()` clears the shop, timer, nameplates and models, resets the medals and calls the base.
 

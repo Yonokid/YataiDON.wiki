@@ -7,7 +7,7 @@ Nameplate() = default;
 Nameplate(const std::string& name, const std::string& title, PlayerNum player_num, int dan, bool is_gold,
           bool is_rainbow, int title_bg);
 ```
-Loads the `Nameplate` class with `(name, title, seat, dan, is_gold, is_rainbow, title_bg, team)`. The extra `team` argument is taken from `global_data.kinotake_team[seat - 1]` for the P1/P2 seats and is `-1` for every other seat; the script uses it to swap in the Kinotake team frame and art.
+Loads the `Nameplate` class with `(name, title, seat, dan, is_gold, is_rainbow, title_bg, team)`. The extra `team` argument is taken from `global_data.campaign.kinotake_team[seat - 1]` for the P1/P2 seats and is `-1` for every other seat; the script uses it to swap in the Kinotake team frame and art.
 
 | Argument | Description |
 |---|---|

@@ -1,4 +1,4 @@
-`libs/gfx.h` is the backend-neutral graphics facade: everything the game draws goes through it. It declares free functions and value types only; the implementations are `libs/gfx_raylib.cpp` (raylib, the default) and `libs/gfx_bgfx.cpp` (bgfx, Linux desktop and Android with SDL3). No raylib or bgfx type appears in the header, and scenes and objects must not include either backend's headers.
+`libs/gfx.h` is the backend-neutral graphics facade: everything the game draws goes through it. It declares free functions and value types only; the implementations are `libs/gfx_raylib.cpp` (raylib, the default) and `libs/gfx_bgfx.cpp` (bgfx). No raylib or bgfx type appears in the header, and scenes and objects must not include either backend's headers.
 
 ## Types
 
@@ -126,6 +126,10 @@ std::vector<unsigned char> load_file_bytes(const char* path);
 
 CPU-side image work lives in `libs/gfx/image.cpp` for both backends; only the GPU upload (`load_texture_from_image`, `update_texture`) and the framebuffer read (`load_image_from_screen`) are backend code. See [[libs-gfx-image|libs-gfx-image]].
 
+## bgfx renderer selection
+
+`gfx_bgfx.cpp` tries OpenGL first, then Vulkan, then OpenGL ES, and uses the first that initialises. Shaders in `shader/bgfx/` are built for SPIR-V, GLSL 430, ESSL 300 and (Windows builds only) DXBC; the active renderer picks the matching binary. Set `video.renderer` in `config.toml` (`auto`, `vulkan`, `opengl`, `opengles`, `direct3d11`, `direct3d12`) to force one. The chosen renderer is logged at startup (`bgfx: <name> renderer`).
+
 ## Render targets and shaders
 
 ```cpp
@@ -179,3 +183,7 @@ void set_material_texture(Material* material, int map_type, Texture texture);
 ```
 
 Used by the 3D character renderer and the title screen; see [[objects-global-chara-3d|objects-global-chara-3d]].
+
+### Batching statistics
+
+Start the game with `YATAIDON_BGFX_STATS=1` to log, every 120 frames, the per-frame averages of submits, sprites and vertices, plus bgfx's last-frame `numDraw`, CPU time, `waitSubmit` and `waitRender`. The `flushes:` list counts what ended each batch: `texture`, `lines`, `draw_kind` (sprites versus plain triangles), `texture_overflow` (more than 8 textures in one sprite batch), `blend`, `scissor`, `camera`, `shader`, `uniform`, `mesh`, `pass` and `end` (the final flush of a frame). The biggest counter shows which state change to reduce first.

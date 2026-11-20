@@ -33,7 +33,7 @@ using InputLog = std::vector<std::pair<double, InputLogType>>;
 DrumType drum_of(InputLogType type);
 ```
 
-`InputLog` is a `(time_ms, side)` list, which is what `SessionData::replay_input_log` stores and what the AI battle uses.
+`InputLog` is a `(time_ms, side)` list, which is what a replay's `ReplayData::input_log` holds and what the AI battle uses.
 
 ## Lane geometry
 

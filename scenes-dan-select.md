@@ -36,7 +36,7 @@ void draw() override;
 
 `on_screen_start()` calls the base, builds the `DanSelectScene` (dropping it when the skin has no valid `dan_select` Lua), passes the skin's ribbon layout (`center`, `spacing`, `side_l`, `side_r`) to the navigator, plays `bgm` and the `dan_select` voice, takes skin animation 8 as `confirm_fade`, and resets the state, confirm box, wheel lock and modifier selector. It loads the seat's `PlayerData` into the preview model and nameplate, loads the `song_select/modifier` folder, remembers `dan_player_data`, and starts the course scan from the folder in `SessionData::selected_dan_folder` (seeded from `global_data.dan_folder`). `legacy_blocking` runs `dan_navigator.init()` inline; otherwise `dan_navigator.begin_init()` starts a worker thread. It also tells the skin's Lua whether this is a `"full"` intro (arriving from entry) or `"open"` one, and publishes the scan state.
 
-`on_screen_end()` aborts a running scan and drops the scene. When leaving for `Screens::GAME_DAN` it copies the selected course into `SessionData`: `selected_dan` (songs), `selected_dan_exam`, `song_title`, `dan_color`, `dan_rank`, `dan_index`, `dan_index_max` (the highest index in the folder), `dan_gaiden`, `dan_gen3` and the first song as `selected_song`.
+`on_screen_end()` aborts a running scan and drops the scene. When leaving for `Screens::GAME_DAN` it fills `SessionData::dan` (`DanCourse`: `songs`, `exams`, `color`, `rank`, `index`, `index_max` (the highest index in the folder), `gaiden`, `modern`, `gen3`) and sets `song_title` and the first song as `selected_song`.
 
 ### Scan state and the timer
 

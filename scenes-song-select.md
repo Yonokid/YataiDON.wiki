@@ -66,7 +66,7 @@ Per frame:
 2. `update_selection_ui()`: all-net icon, `diff_fade_out`, the script, the timers (the practice session timer instead when `uses_session_timer()`), the indicator and the search box.
 3. `update_diff_sort()`: when the navigator's diff sort folder is ready, waits for `stats_future`, builds the `DiffSortSelect` from the cached or scoped statistics and enters `DIFF_SORTING`. With the `one_menu_sort` skin option the window applies its result itself (`apply_sort_window_result()`).
 4. `poll_song_jump()` asks `/poll_jump` at most every 10 s for P1 and jumps to a song the server suggests.
-5. `take_replay_jump()` fetches a replay from the server, writes the replay fields into the seat's `SessionData` and returns `Screens::GAME`.
+5. `take_replay_jump()` fetches a replay from the server, stores the `ReplayData` as the seat's `SessionData::replay` and returns `Screens::GAME`.
 6. `poll_second_player_join()`: a don on the other seat asks to join, returns to `Screens::ENTRY` after a 1.5 s hold, and only while fewer than two songs have been played and nothing is loading.
 7. `handle_input()`.
 8. The player is updated; when it reports ready, the current song is selected (`select_song()`), or `Difficulty::BACK` closes the panel and returns to `BROWSING`.

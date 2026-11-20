@@ -46,7 +46,7 @@ There are no git submodules.
 
 The scripts copy `YataiDON.exe` to the repository root. FFmpeg and MinGW runtime DLLs are copied to `build/bin/` by the build; copy them next to the executable in the root directory before running.
 
-The default renderer is raylib. `./build_release.sh --bgfx` is rejected on Windows; bgfx is Linux desktop and Android only.
+The default renderer is raylib. `./build_release.sh --bgfx` builds the bgfx backend. Its `auto` order is OpenGL, Vulkan, OpenGL ES; set `video.renderer` to `direct3d11` or `direct3d12` to use Direct3D.
 
 ## Running
 

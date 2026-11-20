@@ -35,7 +35,7 @@ bool platform_threaded_renderer();
 float platform_supersample();
 ```
 
-`platform_game_time_ms()` is what `get_current_ms()` (`libs/time.h`) returns, so the whole game clock stops while a mobile app is backgrounded. `platform_apply_target_fps()` returns the rate actually in effect (a console display may switch refresh rates) and `-1` means unlimited. When `platform_present_paces_frames()` is true the main loop does not sleep. `platform_supersample()` is the offscreen 3D supersampling factor before FXAA.
+`platform_game_time_ms()` is what `get_current_ms()` (`libs/time.h`) returns, so the whole game clock stops while a mobile app is backgrounded. `platform_apply_target_fps()` returns the rate actually in effect (a console display may switch refresh rates) and `-1` means unlimited. When `platform_present_paces_frames()` is true the main loop does not sleep. `platform_threaded_renderer()` makes the bgfx backend run its own render thread (Linux, PS5, Switch), so the backend submit and present overlap the next frame's game work; other platforms render on the game thread. `platform_supersample()` is the offscreen 3D supersampling factor before FXAA.
 
 ## Input, audio, video
 

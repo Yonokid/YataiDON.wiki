@@ -51,7 +51,7 @@ void handle_skip(int count, int total, bool skipped);
 | `won` | `margin >= 0 && !skipped` — a tie goes to the player, a skip gives the rest to the AI |
 | `angry` | `AIBrain::anger` (0–2) |
 
-The arithmetic lives in `ai_match.h`: `ai_territory_points()` weights GOOD/OK per course, `ai_territory_margin()` compares only the notes both sides have judged, `ai_section_starts()` snaps section boundaries to barlines, and `AIBrain` decides the AI's Good/OK rates from the player's tally, its own anger (started from `global_data.ai_condition`) and a losing streak.
+The arithmetic lives in `ai_match.h`: `ai_territory_points()` weights GOOD/OK per course, `ai_territory_margin()` compares only the notes both sides have judged, `ai_section_starts()` snaps section boundaries to barlines, and `AIBrain` decides the AI's Good/OK rates from the player's tally, its own anger (started from `ai_condition`) and a losing streak.
 
 `AIBattleStatus` ([[libs-network|network.h]]) and `AIMatchResult` ([[libs-global-data|global_data.h]]) are not read by the overlay itself:
 

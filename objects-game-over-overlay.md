@@ -49,6 +49,6 @@ std::optional<Screens> end_or_game_over(Screens next_screen) {
 }
 ```
 
-`game_over_overlay()` is `!global_data.guest_credit`, so a guests-only credit still gets the real game-over screen and its advertisement. While the overlay is active the main loop calls `Screen::update_game_over()` instead of the screen's `update()`, and `_do_draw()` draws the host then the overlay. When the sequence finishes, the loop ends the screen with `Screens::TITLE`.
+`game_over_overlay()` is `!global_data.credit.guest`, so a guests-only credit still gets the real game-over screen and its advertisement. While the overlay is active the main loop calls `Screen::update_game_over()` instead of the screen's `update()`, and `_do_draw()` draws the host then the overlay. When the sequence finishes, the loop ends the screen with `Screens::TITLE`.
 
 Screens that use it: [[scenes-result]], [[scenes-total-result]], [[scenes-reward-shop]], [[scenes-kinotake-result]] and the retry screen. The standalone [[scenes-game-over]] screen uses `GameOverSequence` directly (`overlay = false`).

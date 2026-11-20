@@ -32,6 +32,6 @@ void draw(float fade = 1.0f);
 ## Usage
 
 - [[scenes-title|Title]] creates it with `"attract"` and calls `refresh()` every frame. It is drawn only while a campaign is active and the screen is not showing the op video or the tournament attract.
-- [[scenes-entry|Entry]] creates it with `"entry"` and only calls `refresh()` when `global_data.kinotake_team[0]` or `[1]` is set (the entry campaign flow filled them), so the panel does not appear for a player who is not in the campaign.
+- [[scenes-entry|Entry]] creates it with `"entry"` and only calls `refresh()` when `global_data.campaign.kinotake_team[0]` or `[1]` is set (the entry campaign flow filled them), so the panel does not appear for a player who is not in the campaign.
 
-`global_data.kinotake_team` is also passed to [[objects-global-nameplate|Nameplate]], which draws the team frame and team art on the player plate during the event.
+`global_data.campaign.kinotake_team` is also passed to [[objects-global-nameplate|Nameplate]], which draws the team frame and team art on the player plate during the event.

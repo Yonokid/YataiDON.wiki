@@ -71,7 +71,7 @@ std::vector<std::string> active_campaigns() const;
 | `/poll_jump` | GET | Operator-requested song jump and replay jump |
 | `/gacha` | POST | Puchichara gacha |
 | `/kinotake` | POST | Kinotake play result |
-| `/don_points` | POST | Don point tally per seat |
+| `/don_points` | POST | Don point tally per scored song |
 | `/medals` | POST | Medal claim |
 | `/revive_result` | POST | Whether a revive succeeded |
 | `/ai_battle` | GET/POST | AI battle status and result |
@@ -91,7 +91,7 @@ void submit_score(const std::string& hash, int difficulty, const std::string& ac
                   bool chara_is_costume, int chara_cos_index, const std::string& source_folder = "",
                   int gauge = -1, const std::optional<JudgeParams>& judge_params = std::nullopt);
 void submit_dan(const std::string& access_code, const std::string& course_id, const DanResultData& rd,
-                const std::vector<DanSongEntry>& dan_songs, int arrival);
+                int arrival); // per-song hashes come from rd.course.songs
 void update_settings(const std::string& access_code, const std::string& key, const std::string& value);
 void push_modifiers(const std::string& access_code, const PlayerData& player);
 void update_song_list(const std::string& access_code, const std::string& kind,
@@ -110,7 +110,7 @@ The leaderboard caches per hash and coalesces concurrent requests, including a q
 
 ## Card reader and accounts
 
-Card scans are handled by the entry/title screens, not by `NetworkClient`: a scan resolves to an access code, which becomes `config.network.access_code_1` or `_2`. While a scanned card owns a seat, `global_data.card_override[slot]` is set so `save_config()` writes the previous configured code back instead of the card's. Seats joined without a card use `guest:<n>` ids (`is_guest_id()`); guest profiles and scores never touch SQLite or the server. See [[libs-optional-card-reader|Card Reader]].
+Card scans are handled by the entry/title screens, not by `NetworkClient`: a scan resolves to an access code, which becomes `config.network.access_code_1` or `_2`. While a scanned card owns a seat, `global_data.card.overridden[slot]` is set so `save_config()` writes the previous configured code back instead of the card's. Seats joined without a card use `guest:<n>` ids (`is_guest_id()`); guest profiles and scores never touch SQLite or the server. See [[libs-optional-card-reader|Card Reader]].
 
 ## Android self-update
 

@@ -68,6 +68,7 @@ Defaults come from the `get_config()` fallbacks, not the in-class initialisers (
 | `audio.buffer_size` | `128` (`256` on Android) |
 | `video.target_fps` | `-1` (uncapped) |
 | `video.vsync` | `true` on iOS, else `false` |
+| `video.renderer` | `"auto"` |
 
 ## Key names
 
@@ -88,6 +89,6 @@ An invalid binding logs a warning and falls back to the section's default (or is
 - 24-digit numeric access codes are truncated to their last 20 digits, matching the server.
 - `[gamepad]` is used for `gamepad_1p` when the newer table is absent.
 
-`save_config()` writes the card-reader override back instead of the configured code while a scanned card owns the seat: `global_data.card_override[slot] ? global_data.card_prev_code[slot] : config.network.access_code_<slot>`.
+`save_config()` writes the card-reader override back instead of the configured code while a scanned card owns the seat: `global_data.card.overridden[slot] ? global_data.card.prev_code[slot] : config.network.access_code_<slot>`.
 
 `VolumeConfig::global` exists in the struct but is neither read from nor written to `config.toml`; the other five volume keys are.

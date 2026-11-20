@@ -55,7 +55,7 @@ Each script copies the binary to `./YataiDON` in the repository root.
 
 ### Graphics backends
 
-raylib is the default. A bgfx backend is available for Linux desktop and Android/SDL3 only:
+raylib is the default. Pass `--bgfx` to use the bgfx backend:
 
 ```bash
 ./build_release.sh --bgfx

@@ -26,17 +26,17 @@ std::string get_choice();          // "skip" when nothing was picked
 | `RIGHT` | 2 |
 | `DECIDE` | 3 |
 
-`get_choice()` defaults to `"skip"` when Lua cannot answer. The screen treats `"skip"` as "no campaign" and stores any other value in `global_data.campaign`.
+`get_choice()` defaults to `"skip"` when Lua cannot answer. The screen treats `"skip"` as "no campaign" and stores any other value in `global_data.campaign.name`.
 
 ## Flow in the entry screen
 
 `update_campaign()` runs when the screen is in `SELECT_MODE`, a player has joined, no login is pending and the cloud animation is done. It fetches `network.active_campaigns()`, removes `mario` (that one is a costume bonus, not a menu entry) and then:
 
-- `kinotake` with a `campaign_event` script set `global_data.campaign = "kinotake"` and leave immediately.
+- `kinotake` with a `campaign_event` script set `global_data.campaign.name = "kinotake"` and leave immediately.
 - An empty list skips the menu.
 - Otherwise the menu opens in `EntryState::CAMPAIGN`. Input is routed to it and it is drawn on its own, in place of the carousel.
 
-When `is_done()` the choice is stored and the screen returns to `SELECT_MODE`. A non-empty choice calls `leave_for_campaign()`, which records the joined seats in `global_data.entry_resume_seats` and sets `entry_campaign_resume`, so the entry screen is rebuilt with the same players after the campaign scene finishes.
+When `is_done()` the choice is stored and the screen returns to `SELECT_MODE`. A non-empty choice calls `leave_for_campaign()`, which records the joined seats in `global_data.entry.resume_seats` and sets `entry.campaign_resume`, so the entry screen is rebuilt with the same players after the campaign scene finishes.
 
 ## Related
 

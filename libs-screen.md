@@ -65,7 +65,7 @@ std::optional<Screens> update_game_over();
 The base class owns a `GameOverOverlay game_over` and offers:
 
 ```cpp
-static bool game_over_overlay();                       // !global_data.guest_credit
+static bool game_over_overlay();                       // !global_data.credit.guest
 std::optional<Screens> end_or_game_over(Screens next);
 ```
 

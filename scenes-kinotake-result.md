@@ -15,7 +15,7 @@ Inherits from `Screen`. Constructed with `"kinotake_result"`.
 | `allnet_indicator`, `coin_overlay` | objects | HUD |
 | `wait_since` | `double` | Start of the wait for the server answer |
 
-The screen never chooses its own exit: `next()` reads `global_data.kinotake_next`, which the result screen stored when it redirected here.
+The screen never chooses its own exit: `next()` reads `global_data.campaign.kinotake_next`, which the result screen stored when it redirected here.
 
 ### Lifecycle
 

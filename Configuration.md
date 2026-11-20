@@ -11,7 +11,7 @@ The file is split into tables:
 | `[general]` | Language, offsets, score method, counters, skin updater, touch input |
 | `[audio]` | Output backend, device, sample rate, buffer size |
 | `[volume]` | Master and per-category volumes |
-| `[video]` | Fullscreen, borderless, FPS cap, vsync |
+| `[video]` | Fullscreen, borderless, FPS cap, vsync, renderer (bgfx) |
 | `[paths]` | Active skin and song folders |
 | `[limits]` | Credit length, practice time limit, frozen timer |
 | `[keys]`, `[keys_1p]`, `[keys_2p]` | Keyboard bindings |

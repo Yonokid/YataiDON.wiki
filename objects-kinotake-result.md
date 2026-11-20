@@ -36,4 +36,4 @@ std::pair<float, float> nameplate(int seat);
 
 [[scenes-kinotake-result|KinotakeResultScreen]] waits for the network tally, constructs the object, and each frame updates it, forwards the confirm/skip input, and draws it before the nameplates. When it finishes (or there is nothing to show — `KinotakeTally::any()` is false) the screen resets the tally and moves on, possibly through `end_or_game_over()` (see [[objects-game-over-overlay]]).
 
-Related: [[objects-campaign-event]] for where `global_data.kinotake_team` is chosen, and [[scenes-kinotake-result]] for the screen.
+Related: [[objects-campaign-event]] for where `global_data.campaign.kinotake_team` is chosen, and [[scenes-kinotake-result]] for the screen.

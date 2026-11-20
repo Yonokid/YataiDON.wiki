@@ -37,7 +37,7 @@ function DanGameDraw:draw(t)
 `DanGameScreen::draw()` calls it first, before the gauge and the lane, and only when `dan_info_cache` and `draw_seq` both exist:
 
 ```cpp
-draw_seq->draw(*dan_info_cache, exam_failed, song_index, dan_color, sd.dan_rank, get_frame_ms());
+draw_seq->draw(*dan_info_cache, exam_failed, song_index, dan_color, sd.dan.rank, get_frame_ms());
 ```
 
 `dan_info_cache` is rebuilt every frame in `DanGameScreen::update()` from `calculate_dan_info()`, so the table always reflects the current note and gauge state.

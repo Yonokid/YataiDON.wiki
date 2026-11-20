@@ -88,4 +88,4 @@ Opening scans COM ports or resets a device, which takes seconds. `ReaderOpener` 
 
 ## Use in the screens
 
-The title screen opens the reader for the attract loop; the entry screen opens it when a seat is free, starts polling, and turns the LED white. A detected card is matched against `used_cards_` for the credit, the LED turns green, and the card id becomes the access code for the joining seat. `global_data.card_override[slot]` then makes `save_config()` keep the previously configured code instead of persisting the card. A seat that joins without a card uses a `guest:<n>` id, which never writes scores or profiles.
+The title screen opens the reader for the attract loop; the entry screen opens it when a seat is free, starts polling, and turns the LED white. A detected card is matched against `used_cards_` for the credit, the LED turns green, and the card id becomes the access code for the joining seat. `global_data.card.overridden[slot]` then makes `save_config()` keep the previously configured code instead of persisting the card. A seat that joins without a card uses a `guest:<n>` id, which never writes scores or profiles.

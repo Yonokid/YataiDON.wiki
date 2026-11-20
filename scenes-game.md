@@ -109,7 +109,7 @@ void end_song(double end_time, double transition_delay, BackgroundNotification n
 void save_score(const std::string& player_id, PlayerNum player_num);
 ```
 
-One second after the chart end, `end_song()` copies each player's `ResultData` into `SessionData`, saves the score, spawns the ending animations, optionally tells the background (`handle_song_end`), increments `global_data.songs_played` and sets `score_saved`. The result transition starts `transition_delay` after the end: `kFastResultTransitionDelayMs` (3000) with fast transitions, 2800 when skipped, otherwise 8533.34.
+One second after the chart end, `end_song()` copies each player's `ResultData` into `SessionData`, saves the score, spawns the ending animations, optionally tells the background (`handle_song_end`), increments `global_data.credit.songs_played` and sets `score_saved`. The result transition starts `transition_delay` after the end: `kFastResultTransitionDelayMs` (3000) with fast transitions, 2800 when skipped, otherwise 8533.34.
 
 `save_score()` skips auto-play and replay runs and sub-difficulties (only the previous score is carried over). Otherwise it builds a `Score` with crown (DFC / FC / CLEAR / NONE) and rank, saves it locally, and — unless gen3 scoring is configured — submits the score with its input log and modifiers, the gauge length and judge params, the credit gauge/title lists, the medal submission and, for Kinotake seats, the Kinotake submission.
 

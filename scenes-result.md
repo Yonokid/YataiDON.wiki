@@ -60,7 +60,7 @@ virtual double reveal_end_ms();
 
 `start_fade_out()` starts the credit end when the player quit or the song limit was reached. If the credit-end target is `Screens::GAME_OVER` and the game-over overlay applies (`game_over_overlay()`, i.e. not a guest-only credit) it starts the shared overlay and stops `bgm` instead of fading, so the ad plays over this screen.
 
-`credit_end_screen()` calls `begin_total_result()` once and remembers the answer in `credit_next`. When a Kinotake answer is pending or a tally exists and the skin has a `kinotake_result` script, it returns `Screens::KINOTAKE_RESULT` with the real target stored in `global_data.kinotake_next`.
+`credit_end_screen()` calls `begin_total_result()` once and remembers the answer in `credit_next`. When a Kinotake answer is pending or a tally exists and the skin has a `kinotake_result` script, it returns `Screens::KINOTAKE_RESULT` with the real target stored in `global_data.campaign.kinotake_next`.
 
 `reveal_end_ms()` is the player panel's reveal end; subclasses override it for two panels or a skin overlay.
 

@@ -18,29 +18,30 @@ extern GlobalData global_data;
 
 ## `GlobalData`
 
+Only state that more than one file reads lives here. State owned by a single screen is a file-local static in that screen's `.cpp` (battle stage/boss/moves in `battle.cpp`, the AI condition and match tally in `ai_battle.cpp`, the waiwai collab and rare notes in `waiwai.cpp`).
+
 | Member | Meaning |
 |--------|---------|
 | `Config* config` | The loaded `config.toml` |
 | `PlayerNum player_num`, `first_login_player` | Active seat and which seat owns access code 1 |
-| `std::vector<SessionData> session_data` | Per-seat session state, three entries |
-| `std::vector<int> last_difficulty`, `std::vector<fs::path> dan_folder` | Per-seat song-select memory |
-| `std::string current_screen`, `previous_screen` | Set by the loop from `screens_to_string()` |
+| `std::array<SessionData, 3> session_data` | Per-seat session state |
+| `std::array<int, 3> last_difficulty`, `std::array<fs::path, 3> dan_folder` | Per-seat song-select memory |
 | `CameraConfig camera` | Zoom, scales, offset, rotation, border colour |
-| `bool force_auto_play`, `skinless`, `needs_onboarding` | Startup and debug switches |
+| `std::string current_screen`, `previous_screen` | Set by the loop from `screens_to_string()` |
 | `bool in_transition`, `returned_from_result` | Screen-flow flags |
-| `std::string title_state`, `double title_state_start_ms` | Title screen state |
-| `int live_skip_count`, `bool live_skip_used` | Skip counter shared by the game screens |
-| `int songs_played`, `total_songs`, `bncoin` | Counters |
-| `std::string campaign`, `int campaign_next`, `bool entry_campaign_resume` | Campaign flow |
-| `PlayerNum entry_join_pending`, `entry_joined_seat`, `entry_resume_seats[2]` | Entry screen join/resume |
-| `std::vector<int> credit_gauges[2]`, `credit_titles[2]`, `bool credit_seats[2]`, `guest_credit` | The credit that just ended (total result, game over) |
-| `int kinotake_team[2]`, `kinotake_next` | Kinotake flow |
-| `AIMatchResult ai_match`, `double ai_condition` | AI battle |
-| `bool reward_shop_from_entry` | Mode select opened the shop: no reward time, back to entry |
+| `bool force_auto_play`, `skinless`, `needs_onboarding`, `skin_reload_pending` | Startup, debug and skin switches |
+| `bool hold_genre_voice` | A song select story/intro is running: folder voices wait for it |
+| `int live_skip_count` | Skip counter shared by the game screens and Lua |
 | `std::shared_ptr<PracticeTimer> practice_timer` | Countdown spanning practice select and practice game |
-| Card reader fields (`card_reader_card_id_hex`, `card_reader_card_valid`, `card_prev_code[2]`, `card_override[2]`) | Optional card reader |
+| `std::vector<int> battle_skills` | Battle skill picker slots, shared by battle select and the picker |
+| `CardSession card` | Optional card reader: `reader_hex`, `reader_valid`, `prev_code[2]`, `overridden[2]` |
+| `EntryResume entry` | Entry join/resume: `join_pending`, `joined_seat`, `campaign_resume`, `resume_seats[2]` |
+| `CampaignSession campaign` | `name` (empty = none), `next` screen, `kinotake_team[2]`, `kinotake_next` |
+| `CreditSession credit` | `songs_played`, per-seat `songs[2]`, `seats[2]` that played the credit that just ended, `guest` (every seat is a guest), `reward_shop_from_entry`, `bncoin` |
 
 ## `SessionData`
+
+The result and dan types `SessionData` carries (`Exam`, `DanCourse`, `DanResultData`, `ResultData`, `AIMatchResult`, `BattleTally`) are declared in `libs/session_types.h`, which `global_data.h` includes.
 
 One entry per seat (`static_cast<int>(PlayerNum::P1)` = 1, `P2` = 2); `session_data[0]` is unused. A session is the time between song select and the result screen.
 
@@ -50,14 +51,13 @@ One entry per seat (`static_cast<int>(PlayerNum::P1)` = 1, `P2` = 2); `session_d
 | `std::string selected_collection` | Folder it was picked from, sent with the score |
 | `int selected_difficulty`, `subdiff` | Course key and sub-difficulty |
 | `fs::path selected_dan_folder`, `selected_tutorial` | Dan / tutorial source |
-| `std::vector<DanSongEntry> selected_dan`, `std::vector<Exam> selected_dan_exam` | Dan songs and their exams |
-| `dan_color`, `dan_rank`, `dan_index`, `dan_index_max`, `dan_gaiden`, `dan_gen3` | Dan plate and exam mode |
+| `DanCourse dan` | The course picked on dan select: `songs`, `exams`, plate `color` / `rank` / `index` / `index_max`, `gaiden`, `modern` (a version Hiroba ranks the profile for), `gen3` scoring |
 | `song_title`, `song_subtitle`, `song_subtitle_full_display`, `genre_index`, `genre_label` | What the transition and song info show |
 | `ResultData result_data`, `DanResultData dan_result_data` | Handed from gameplay to result |
-| `ai_sections_won`, `ai_sections_total`, `ai_assigned` | AI battle |
-| `replay_input_log`, `replay_username`, `replay_title`, `replay_chara_*` | Replay playback |
+| `bool ai_assigned` | The AI battle song is the assigned one |
+| `std::shared_ptr<const ReplayData> replay` | A downloaded replay to play back (input log and the replay player's `PlayerData`); null otherwise |
 
-`ResultData` carries `score`, `good`, `ok`, `bad`, `max_combo`, `total_drumroll`, `gauge_length`, `cleared`, `prev_score`, `submitted` and the hit-offset sum/count. `DanResultData` carries the dan plate fields, the per-song `DanResultSong` list, the `Exam` list and the per-exam `DanResultExam` progress; `skipped` means the player skipped out and nothing is recorded.
+`ResultData` carries `score`, `good`, `ok`, `bad`, `max_combo`, `total_drumroll`, `gauge_length`, `cleared`, `prev_score`, `submitted` and the hit-offset sum/count. `DanResultData` is the self-contained record of one dan attempt, handed to the result screen, `save_dan_score()` and `submit_dan()`: a `DanCourse course` copy of the course played (songs, exams, plate, gaiden/modern), `dan_title`, `score`, `gauge_length`, `max_combo`, the per-song `DanResultSong` list, the per-exam `DanResultExam` progress and `odai_result`; `skipped` means the player skipped out and nothing is recorded.
 
 ## `Exam` and `dan_bar_state`
 

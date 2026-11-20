@@ -41,7 +41,7 @@ void draw(double ms, int course, int cursor, bool choosing, bool branching, int 
 | `choosing` | The level submenu is open |
 | `branching` | The hovered course's chart is branching (`SongBox::course_info(course).is_branching`) |
 | `player` | `1` or `2` |
-| `tension` | `ai_condition_tier(global_data.ai_condition)` — the rolled AI strength tier; -1 (Enso battle) hides the badge |
+| `tension` | `ai_condition_tier(ai_condition)` — the rolled AI strength tier; -1 (Enso battle) hides the badge |
 
 ## Hovering
 

@@ -43,11 +43,11 @@ std::optional<Screens> update() override;
 void draw() override;
 ```
 
-`on_screen_start()` calls the base (loads `"title"` textures and sounds), sets the kinotake indicator to the `"attract"` variant, clears the announce, resets the attract objects, rescans the video folders, sets `OP_VIDEO`, builds `hit_taiko_text` from the `hit_taiko_to_start` label and font info, and takes skin animations 13 and 14 as `fade_out` and `text_overlay_fade` (throwing if either is not a `FadeAnimation`). It then starts `text_overlay_fade`, resolves `tournament/caution` if present, undoes card-login access-code overrides from the previous session, clears guest players (`scores_manager.clear_guests()`, `global_data.guest_credit = false`), drops the credit's account song lists (`set_song_list_account("")`), re-reads the configured access codes into `scores_manager.player_1/2`, requests the card reader on a worker thread when online and enabled, and starts `skin_updater` when `general.skin_updater` is on.
+`on_screen_start()` calls the base (loads `"title"` textures and sounds), sets the kinotake indicator to the `"attract"` variant, clears the announce, resets the attract objects, rescans the video folders, sets `OP_VIDEO`, builds `hit_taiko_text` from the `hit_taiko_to_start` label and font info, and takes skin animations 13 and 14 as `fade_out` and `text_overlay_fade` (throwing if either is not a `FadeAnimation`). It then starts `text_overlay_fade`, resolves `tournament/caution` if present, undoes card-login access-code overrides from the previous session, clears guest players (`scores_manager.clear_guests()`, `global_data.credit.guest = false`), drops the credit's account song lists (`set_song_list_account("")`), re-reads the configured access codes into `scores_manager.player_1/2`, requests the card reader on a worker thread when online and enabled, and starts `skin_updater` when `general.skin_updater` is on.
 
 `load_videos()` recursively collects `.mp4` files from `Videos/op_videos/` and `Videos/attract_videos/`, warning when a folder is missing.
 
-`on_screen_end()` resets the attract objects and `global_data.title_state`, stops and resets the card reader, then calls `Screen::on_screen_end()`.
+`on_screen_end()` resets the attract objects, stops and resets the card reader, then calls `Screen::on_screen_end()`.
 
 ### Update
 

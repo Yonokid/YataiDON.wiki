@@ -13,7 +13,7 @@ Inherits from `Screen`. Constructed with `"campaign"`.
 | `event` | `unique_ptr<CampaignEvent>` | The skin-side event, created only when a campaign is active |
 | `allnet_indicator`, `coin_overlay` | objects | HUD |
 
-The screen never chooses its own exit: `next()` reads `global_data.campaign_next`, which the entry screen set to `Screens::ENTRY` when it left.
+The screen never chooses its own exit: `next()` reads `global_data.campaign.next`, which the entry screen set to `Screens::ENTRY` when it left.
 
 ### Lifecycle
 
@@ -25,7 +25,7 @@ std::optional<Screens> update() override;
 void draw() override;
 ```
 
-`on_screen_start()` calls the base, clears the event and, when `global_data.campaign` is not empty, collects the seats from `global_data.entry_resume_seats` and builds `CampaignEvent(campaign, seats)`. A skin without the campaign script (`event->unavailable()`) drops it, and the screen leaves on its first update.
+`on_screen_start()` calls the base, clears the event and, when `global_data.campaign.name` is not empty, collects the seats from `global_data.entry.resume_seats` and builds `CampaignEvent(campaign, seats)`. A skin without the campaign script (`event->unavailable()`) drops it, and the screen leaves on its first update.
 
 `on_screen_end()` clears the event and calls the base.
 
@@ -46,7 +46,7 @@ std::optional<Screens> update() override;
 1. `Screen::update()` and the all-net icon.
 2. With no event, leave through `on_screen_end(next())`.
 3. Update the event and read input.
-4. When the event is done: copy both teams into `global_data.kinotake_team` (`get_team()` per seat), award the reward (`give_reward(event->get_reward())`) when one was chosen, and send each seat's unlock with `network.unlock_campaign_costume()` when the event reports one (`get_unlock(seat)`).
+4. When the event is done: copy both teams into `global_data.campaign.kinotake_team` (`get_team()` per seat), award the reward (`give_reward(event->get_reward())`) when one was chosen, and send each seat's unlock with `network.unlock_campaign_costume()` when the event reports one (`get_unlock(seat)`).
 5. Leave through `on_screen_end(next())`.
 
 ### Rewards

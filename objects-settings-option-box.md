@@ -60,7 +60,7 @@ Subclasses override `confirm()`, `update()`, `move_left()`, `move_right()` and `
 
 **KeybindOptionBox** stores a single key; **KeyBindControllerOptionBox** stores the raw button number and arms capture one frame late, so the press that opened the box is not bound. Both clear `is_highlighted` after capture and play `don`.
 
-**AccountOptionBox** builds its account list from `scores_manager.get_player_ids()`, inserts the current code when missing and skips the other slot's code, so the two seats cannot share one account. Confirming saves the old slot data, writes the new code, reloads `player_1_data` / `player_2_data` and clears `global_data.card_override`. Its preview character and nameplate are loaded on first draw and released when the option is off screen; the access code is drawn as `********` until the mouse hovers over the box.
+**AccountOptionBox** builds its account list from `scores_manager.get_player_ids()`, inserts the current code when missing and skips the other slot's code, so the two seats cannot share one account. Confirming saves the old slot data, writes the new code, reloads `player_1_data` / `player_2_data` and clears `global_data.card.overridden`. Its preview character and nameplate are loaded on first draw and released when the option is off screen; the access code is drawn as `********` until the mouse hovers over the box.
 
 **AudioOffsetOptionBox** has two buttons: the offset value and `Calibrate`. `offset_highlighted` starts on the offset. Confirm while entering does nothing; confirm on the offset writes `general/audio_offset`, confirm on calibrate sets `wants_screen_change` and `pending_screen = Screens::INPUT_CALI`, which the box manager picks up.
 

@@ -51,9 +51,9 @@ std::optional<Screens> update() override;
 void draw() override;
 ```
 
-`on_screen_start()` calls the base, resets the medals, sets the kinotake indicator to the `"entry"` variant, builds a new `BoxManager` (seeded with `global_data.entry_join_pending`), and enters `WAITING`. It resets every popup and the login state, clears the campaign unless this is a resume (`entry_join_pending` / `entry_campaign_resume`), starts the network probe when online, adopts a card scanned on the title, requests the card reader on a worker thread, loads a preview nameplate from the local database, starts the 60 s waiting timer, starts the `entry` Lua script in side-select mode, builds the P1 preview model (playing `DON_ENTRY1P_SELECT` into `DON_ENTRY1P_SELECT_LOOP`) and plays `bgm`. A pending second-player join or campaign resume jumps straight to its state.
+`on_screen_start()` calls the base, resets the medals, sets the kinotake indicator to the `"entry"` variant, builds a new `BoxManager` (seeded with `global_data.entry.join_pending`), and enters `WAITING`. It resets every popup and the login state, clears the campaign unless this is a resume (`entry.join_pending` / `entry.campaign_resume`), starts the network probe when online, adopts a card scanned on the title, requests the card reader on a worker thread, loads a preview nameplate from the local database, starts the 60 s waiting timer, starts the `entry` Lua script in side-select mode, builds the P1 preview model (playing `DON_ENTRY1P_SELECT` into `DON_ENTRY1P_SELECT_LOOP`) and plays `bgm`. A pending second-player join or campaign resume jumps straight to its state.
 
-`on_screen_end()` sets `global_data.guest_credit` (any exit other than `TITLE` with guests only), stops the entry and name-select music, abandons an in-flight login (the future is parked so the screen is not blocked), stops the card reader, then calls `Screen::on_screen_end()`.
+`on_screen_end()` sets `global_data.credit.guest` (any exit other than `TITLE` with guests only), stops the entry and name-select music, abandons an in-flight login (the future is parked so the screen is not blocked), stops the card reader, then calls `Screen::on_screen_end()`.
 
 ### Update
 
@@ -70,7 +70,7 @@ Each frame:
 5. Box manager requests open the costume menu (`SELECT_COSTUME`), the reward shop (`open_reward_shop()`) or the BanaCoin popup.
 6. Popup completion: the BanaCoin popup charges `BNCOIN_PRACTICE_COST` (100) and starts practice; `EntryInfo` continues to the reward shop; `PracticeHelp` starts the selected box.
 7. A costume menu closing returns to `SELECT_MODE`.
-8. When `box_manager->is_finished()`, the screen waits for the mode voice line to finish, then leaves for `box_manager->selected_box()`. For `Screens::REWARD_SHOP` it first records the resume seats (`leave_for_campaign()`) and sets `global_data.reward_shop_from_entry`.
+8. When `box_manager->is_finished()`, the screen waits for the mode voice line to finish, then leaves for `box_manager->selected_box()`. For `Screens::REWARD_SHOP` it first records the resume seats (`leave_for_campaign()`) and sets `global_data.credit.reward_shop_from_entry`.
 9. Once the join cloud animation ends, plays the `select_mode` voice once. If the skin has `waiwai_adv` and does not disable Waiwai, that voice plays first and `select_mode` follows when it ends.
 10. Finally `handle_input()`.
 
@@ -99,7 +99,7 @@ void join_with_card(const std::string& card_hex);
 
 `login_slot()` resolves the seat from the joined players, takes the access code for that seat and decides whether the network is used at all. Offline (or a local join) reads `scores_manager` and finishes immediately. Online it launches `network.register_user()` for cards and placeholder codes, then `fetch_user()` and, when `network.sync_scores` is on, `fetch_scores()` on a worker thread.
 
-`finish_login()` runs on the main thread: it stores a card's new code (remembering the old one in `global_data.card_prev_code` so the title screen can restore it), migrates a replaced placeholder id, overlays the server's username, title, title background, costume, accessory and character colours onto the local `PlayerData`, imports scores when asked, saves it, and asks for a name when the account is fresh and still called `Player…`/`Don-chan…`. It also applies the account's modifier settings over the local row (clamping a neiro index the skin does not have), and on a `guest_mode` cabinet writes the account's favorites and recently played into `song_list_<access_code>.txt` with `write_account_song_lists()`. When a seat is not chosen yet the name request is deferred to `join_player()`.
+`finish_login()` runs on the main thread: it stores a card's new code (remembering the old one in `global_data.card.prev_code` so the title screen can restore it), migrates a replaced placeholder id, overlays the server's username, title, title background, costume, accessory and character colours onto the local `PlayerData`, imports scores when asked, saves it, and asks for a name when the account is fresh and still called `Player…`/`Don-chan…`. It also applies the account's modifier settings over the local row (clamping a neiro index the skin does not have), and on a `guest_mode` cabinet writes the account's favorites and recently played into `song_list_<access_code>.txt` with `write_account_song_lists()`. When a seat is not chosen yet the name request is deferred to `join_player()`.
 
 ### Draw
 

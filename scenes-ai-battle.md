@@ -40,7 +40,7 @@ std::optional<Screens> update() override;
 void draw() override;
 ```
 
-`on_screen_start()` fetches the seat's AI status from the network (or leaves it empty for a guest), runs the base select start, builds the opponent model and rolls `global_data.ai_condition`, then resets the picker and hands the status to its support menu. On a first visit with the `ai_intro` script it creates the intro and silences the select music; otherwise it plays the call voice (`ai_select_vo_kadai` for an assigned song, `ai_select_vo_call` otherwise).
+`on_screen_start()` fetches the seat's AI status from the network (or leaves it empty for a guest), runs the base select start, builds the opponent model and rolls `ai_condition`, then resets the picker and hands the status to its support menu. On a first visit with the `ai_intro` script it creates the intro and silences the select music; otherwise it plays the call voice (`ai_select_vo_kadai` for an assigned song, `ai_select_vo_call` otherwise).
 
 While the intro is up, `update()` handles only the intro (left/right/confirm, then its own update) and does not run the select screen at all; when it finishes it restarts `bgm`, plays the call voice and creates the 100 s browse timer. Otherwise the base update runs and the opponent model is advanced. `draw()` draws only the intro while it is up.
 
@@ -117,7 +117,7 @@ void record_match(const SessionData& session);
 
 `close_finished_sections()` closes every section whose end has passed (plus `Timing::BAD_EASY`): the human wins a section when the margin is not negative and the run was not skipped, the result is stored in `section_won`, the brain is told (`brain.on_section_end(margin)`) and the overlay marks the section. When the last section closes it records the match once.
 
-`record_match()` fills `global_data.ai_match` with the per-section tallies and win flags, `won` (a majority of sections) and `saves` (not auto-play, not a replay, not skipped, no support level). It stores the star count from the chart's level (1–10), resets the pending battle, saves the section wins locally and — when a seat code exists — submits `network.submit_ai_battle()` with a `good:ok:bad:drumroll:won` string per section.
+`record_match()` fills `ai_match` with the per-section tallies and win flags, `won` (a majority of sections) and `saves` (not auto-play, not a replay, not skipped, no support level). It stores the star count from the chart's level (1–10), resets the pending battle, saves the section wins locally and — when a seat code exists — submits `network.submit_ai_battle()` with a `good:ok:bad:drumroll:won` string per section.
 
 ### Update
 
@@ -166,12 +166,12 @@ double reveal_end_ms() override;
 void handle_input(double current_ms) override;
 ```
 
-`on_screen_start()` runs the base and disables retries. It returns to the normal result layout when `global_data.ai_match` has no sections or the skin has no `ai_section_result` script. Otherwise it stops `bgm`, loads the `ai_section_result` sounds, creates the board from the match, drops the background and hides the score panel's stage. A skin without the board falls back to the normal result with `bgm` restored.
+`on_screen_start()` runs the base and disables retries. It returns to the normal result layout when `ai_match` has no sections or the skin has no `ai_section_result` script. Otherwise it stops `bgm`, loads the `ai_section_result` sounds, creates the board from the match, drops the background and hides the score panel's stage. A skin without the board falls back to the normal result with `bgm` restored.
 
 `reveal_end_ms()` returns `0` while the board exists, which keeps the base class from accepting input. `handle_input()` also ignores input once `board_started` is set, because the board consumes the drum itself.
 
 `update()` runs the base first. While the board is up and the screen is not exiting it updates the board and waits for the score reveal; it then starts the board with `board->begin(network.ai_battle_progress())` once the network answer has landed (or 5 s have passed), marks `skipped_time` so the first hit is not read as a reveal skip, and clears the input buffers. From then on don calls `board->decide()`, kat calls `board->toggle()`, and the back key fades out. When the board is done, an answered progress creates `AIRewardFlow`; the screen exits when the flow is done or unavailable.
 
-`on_screen_end()` clears the flow and board, resets `global_data.ai_match` and calls the base.
+`on_screen_end()` clears the flow and board, resets `ai_match` and calls the base.
 
 `draw()` falls back to the normal result when there is no board; otherwise it draws the board's background, the song info, the score panel, the board, the reward flow and the shared overlay.

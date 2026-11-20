@@ -8,12 +8,14 @@ The entry point is not the screen but the free function `begin_total_result()`, 
 Screens begin_total_result(); // total_result.h
 ```
 
-1. Resets `global_data.songs_played` and the pending Don points.
-2. For each seat records `global_data.credit_seats[seat]` (whether that seat played anything) and submits the seat's collected gauge lengths with `network.submit_don_points()` when it has an access code.
-3. Returns `Screens::TOTAL_RESULT` when the `disable_total_result` skin option is off and the skin has a `total_result` script.
-4. Otherwise clears the credit tally (the screen would normally do it on exit — leaving it would pay the same songs again next credit) and returns `after_total_result()`.
+Don points are paid per song, next to the Don medals: `GameScreen::reward_score()` calls `network.submit_don_points()` with the song's gauge and title, and the answers accumulate in `network.don_seat()` (the meter and aim from the first answer, songs, titles and presents appended).
 
-`after_total_result()` returns `Screens::REWARD_SHOP` when the `disable_reward_shop` option is off, the skin has a `reward_shop` script, and a medal answer exists or `network.reward_shop_pending()` is set; it clears `global_data.reward_shop_from_entry` first. Otherwise it resets the medals and returns `Screens::GAME_OVER`.
+1. Resets `global_data.credit.songs_played`.
+2. For each seat records `global_data.credit.seats[seat]` (whether that seat scored any song, from `global_data.credit.songs`).
+3. Returns `Screens::TOTAL_RESULT` when the `disable_total_result` skin option is off and the skin has a `total_result` script.
+4. Otherwise clears the credit tally (the screen would normally do it on exit — leaving it would show the same songs again next credit) and returns `after_total_result()`.
+
+`after_total_result()` returns `Screens::REWARD_SHOP` when the `disable_reward_shop` option is off, the skin has a `reward_shop` script, and a medal answer exists or `network.reward_shop_pending()` is set; it clears `global_data.credit.reward_shop_from_entry` first. Otherwise it resets the medals and returns `Screens::GAME_OVER`.
 
 ## TotalResultScreen
 
@@ -41,7 +43,7 @@ void draw() override;
 
 `on_screen_start()` calls the base, clears the tally and records `wait_since`.
 
-`on_screen_end()` clears the tally, nameplates and models, clears the credit tally (`global_data.credit_gauges` / `credit_titles`), resets the Don points and calls the base.
+`on_screen_end()` clears the tally, nameplates and models, clears the credit tally (`global_data.credit.songs` and the Don point answers) and calls the base.
 
 ### Update
 
@@ -50,7 +52,7 @@ std::optional<Screens> update() override;
 void start();
 ```
 
-While there is no tally it waits up to 5 s (`kAnswerTimeoutMs`) for `network.don_points_pending()`. It then calls `start()`, which builds a nameplate and a looping character model for every seat whose Don points were answered, and creates `TotalResult`. A skin without the screen's Lua goes straight to `after_total_result()` through `end_or_game_over()`.
+While there is no tally it waits up to 5 s (`kAnswerTimeoutMs`) for `network.don_points_pending()` (the last song's answer may still be in flight). It then calls `start()`, which builds a nameplate and a looping character model for every seat whose Don points were answered, and creates `TotalResult`. A skin without the screen's Lua goes straight to `after_total_result()` through `end_or_game_over()`.
 
 Once the tally exists it is updated together with the nameplates and models; a don calls `tally->skip()` (playing `don` when consumed), and `tally->is_done()` ends the screen through `end_or_game_over(after_total_result())`.
 

@@ -48,7 +48,7 @@ void change_song();
 void begin_song_presentation(const DanSongEntry& entry, int song_number);
 ```
 
-`init_dan()` truncates a course longer than three songs (logging a warning), counts the notes of every song into `song_note_counts` and `total_notes`, resets the failure state, and creates the shared `Gauge::dan(selected_dan, total_notes, player_num)`. It parses the first song, builds the single `Player` with `set_is_dan(true)` and its own gauge replaced by `dan_gauge`, initialises the skip row, creates the `"DAN"` background and the `DanGameLua` sequence, and starts the first song presentation.
+`init_dan()` truncates a course longer than three songs (logging a warning), counts the notes of every song into `song_note_counts` and `total_notes`, resets the failure state, and creates the shared `Gauge::dan(dan.songs, total_notes, player_num)`. It parses the first song, builds the single `Player` with `set_is_dan(true)` and its own gauge replaced by `dan_gauge`, initialises the skip row, creates the `"DAN"` background and the `DanGameLua` sequence, and starts the first song presentation.
 
 `change_song()` stops the audio, parses the next entry, reloads the player for its difficulty (`reload_for_dan()`), re-points it at `dan_gauge`, re-initialises the skip row and presents the song.
 

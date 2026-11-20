@@ -30,7 +30,7 @@ For each answered `DonSeat` it builds:
 
 | Key | Contents |
 |---|---|
-| `songs` | `{title, points}` per song, titles from `global_data.credit_titles[seat]` |
+| `songs` | `{title, points}` per song, from the seat's Don point answer (`network.don_seat(i).songs`) |
 | `titles` | `{name, points}` per earned title |
 | `presents` | `{type, id, name, icon, next_aim}` per present, `icon` being the key for `draw_icon` |
 | `current` / `aim` | Progress toward the next reward track |
