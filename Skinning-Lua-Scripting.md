@@ -41,8 +41,8 @@ Every callback is optional: one that is not defined is simply not called. The Lu
 | Script | Class | Constructor | Callbacks |
 |--------|-------|-------------|-----------|
 | `background` | `Background` | `new(player_num, bpm, scene_preset)` | `update(ms, bpm)`, `handle_good/ok/bad(p)`, `handle_drumroll(p)`, `handle_balloon(p, remaining)`, `handle_kusudama(p)` (falls back to `handle_balloon`), `handle_balloon_end(p)`, `handle_gauge(p, progress, is_clear, is_rainbow, clear_progress, flash)`, `handle_song_end(p, good, ok, bad, total)`, `handle_dan(p, state)`, `handle_skip(p, state)`, `handle_score(p, score)`, `handle_ending(p, kind)`, `handle_gogo(p, on)`, `handle_miss_streak(p, on)`, `draw_back`, `draw_fore`, `draw_gauge(p)`, `draw_ending(p)`, `destroy` |
-| `song_select` | `SongSelect` | `new()` | `update`, `restart_text_fade`, `draw_background`, `draw_genre_bg`, `draw_box_bg`, `draw_box`, `draw_selector`, `draw_top`, `draw_footer`, `draw_overlays`, `draw_option_panel`, `draw_sort_window`, `draw_background_diffs`, `draw_song_num`, `draw_search_box` |
-| `entry` | `Entry` | `new()` | `update`, `start_side_select`, `restart_side_select`, `get_side_select_fade`, `draw_background`, `draw_side_select`, `draw_side_select_buttons`, `decide_side_select`, `draw_footer`, `draw_waiting`, `wait_chara_pos`, `draw_player_entry` |
+| `song_select` | `SongSelect` | `new()` | `update`, `restart_text_fade`, `draw_background`, `draw_genre_bg`, `draw_box_bg`, `draw_box`, `draw_selector`, `difficulty_at`, `draw_top`, `draw_footer`, `draw_overlays`, `draw_option_panel`, `draw_sort_window`, `draw_background_diffs`, `draw_song_num`, `draw_search_box` |
+| `entry` | `Entry` | `new()` | `update`, `start_side_select`, `restart_side_select`, `get_side_select_fade`, `draw_background`, `draw_side_select`, `draw_side_select_buttons`, `decide_side_select`, `draw_footer`, `draw_waiting`, `wait_chara_pos`, `draw_player_entry`, `side_at` |
 | `dan_select` | `DanSelect` | `new()` | `draw_back`, `draw_confirm`, `draw_title`, `ribbon` |
 | `gauge` | `Gauge` | `new(total_notes, difficulty, level, player_num)` | `draw` |
 | `score_counter` | `ScoreCounter` | `new(is_2p, player_num)` | `update`, `add_popup`, `draw` |
@@ -84,7 +84,7 @@ Every callback is optional: one that is not defined is simply not called. The Lu
 | `timer` | `Timer` | `new(time, now, confirm_fn, frozen)` | `update`, `draw`, `time` |
 | `practice_timer` | `PracticeTimer` | `new(limit_seconds)` | `draw` |
 | `coin_overlay`, `entry_overlay`, `network_msg`, `allnet_indicator`, `kinotake_indicator`, `toast` | `CoinOverlay`, `EntryOverlay`, `NetworkMsg`, `AllNetIcon`, `KinotakeIndicator`, `Toast` | `new()` (some take a flag or mode) | `update`, `draw` (plus `show`/`hide` on `network_msg`, `show(message)` on `toast`) |
-| `box` | `EntryBox` | `new(text, font_size, mode)` | `draw` |
+| `box` | `EntryBox` | `new(text, font_size, mode)` | `draw`, `contains` |
 | `player` (entry) | `EntryPlayer` | `new(side)` | `start_animations`, `update`, `draw_drum_back`, `draw_drum_front`, `is_cloud_finished`, `get_nameplate_fade`, `finish_cloud`, `nameplate_indicator_pos` |
 | `costume_menu` | `CostumeMenu` | `new(is_2p, text, title_x, title_y, collabo_bonus)` | `update`, `draw_bg`, `draw_fg`, `position`, `is_ready` |
 | `campaign_menu` | `CampaignMenu` | `new(ids)` | `update`, `input`, `draw`, `is_done`, `get_choice` |

@@ -39,7 +39,18 @@ BaseOptionBox(const std::string& name, const std::string& description, const std
 
 Stores the localised name and description, resolves `config_ref`, and loads `background/overlay`, `background/title`, `background/title_highlight`, `option/button_on` and `option/button_off`. The description is word-wrapped at `790 * tex.screen_scale`; `draw_base()` draws the overlay at 0.70 scale, the title (highlighted when `is_highlighted`), the name centred on the title, and the description in black at `(450, 270) * scale`.
 
-Subclasses override `confirm()`, `update()`, `move_left()`, `move_right()` and `draw()`. `needs_text_input()` / `text_input_value()` are only meaningful for free-form strings.
+Subclasses override `confirm()`, `update()`, `move_left()`, `move_right()`, `tap()` and `draw()`.
+
+```cpp
+virtual OptionTap tap(Vec2 world);   // None, Handled, Select
+float value_center_x() const;        // centre of button_on slot 2
+```
+
+```cpp
+virtual bool scroll(float dy);       // touch drag while editing; true when used
+```
+
+`tap()` is the touch hit test. The base returns `Select` (toggle editing, like a confirm press) on `button_on` slot 2, the value button. `texture_hit()` in the header tests a point against one texture slot. `needs_text_input()` / `text_input_value()` are only meaningful for free-form strings.
 
 ## Controls
 
@@ -52,7 +63,11 @@ Subclasses override `confirm()`, `update()`, `move_left()`, `move_right()` and `
 | `KeybindOptionBox` | `int` or `vector<int>` | — | captures the next key |
 | `KeyBindControllerOptionBox` | `int` or `vector<int>` | — | captures the next gamepad button |
 | `AccountOptionBox` | access code | steps through saved accounts | switches the slot's account |
-| `AudioOffsetOptionBox` | `int` ms | left decrements, right moves focus | applies or opens calibration |
+| `AudioOffsetOptionBox` | `int` ms | picks a button; ±1 while editing the offset | edits / applies the offset or opens calibration |
+
+**ValueDropdown** is the touch picker for options with a fixed list. `show()` builds one label per value and opens under the value button: rows are 50 px, as wide as the widest label plus padding (at least the button, clamped to the screen), and as many rows as fit above y = 585 (scaled), with the rest reached by `scroll_by()`. It opens scrolled so the current value is centred, and `reveal()` keeps the current value in view when the drum moves it. It is drawn in the overlay pass: a cream panel, the current row in orange, labels squeezed to fit, clipped with a scissor rectangle and outlined in brown.
+
+Touch: tapping the value button of an **Int** or **Str** with a `values` list, or of an **Account**, opens its dropdown and highlights the option. Tapping a row picks and writes that value; any other tap closes it without a change. Account rows are usernames (the code when empty), leaving out the other seat's account. Confirming from the drum also closes it, since an option that stops being highlighted closes its dropdown. **Bool** writes the tapped side directly (slot 0 = false, slot 1 = true). **AudioOffset** goes straight to editing the value from the offset button (a second tap saves) and opens calibration straight from the `Calibrate` button. **Account** toggles the access code reveal when the code box is tapped. Every other type uses the base value button.
 
 **Bool** shows the false label on the left button and the true label on the right; the active side uses `button_on`. **Int** and free-form **Str** re-read the config while they are not highlighted, so engine-side corrections (for example a rejected refresh rate) are reflected. **Float** has no clamp; it is used for the volume fields.
 
@@ -60,9 +75,9 @@ Subclasses override `confirm()`, `update()`, `move_left()`, `move_right()` and `
 
 **KeybindOptionBox** stores a single key; **KeyBindControllerOptionBox** stores the raw button number and arms capture one frame late, so the press that opened the box is not bound. Both clear `is_highlighted` after capture and play `don`.
 
-**AccountOptionBox** builds its account list from `scores_manager.get_player_ids()`, inserts the current code when missing and skips the other slot's code, so the two seats cannot share one account. Confirming saves the old slot data, writes the new code, reloads `player_1_data` / `player_2_data` and clears `global_data.card.overridden`. Its preview character and nameplate are loaded on first draw and released when the option is off screen; the access code is drawn as `********` until the mouse hovers over the box.
+**AccountOptionBox** builds its account list from `scores_manager.get_player_ids()`, inserts the current code when missing and skips the other slot's code, so the two seats cannot share one account. Confirming saves the old slot data, writes the new code, reloads `player_1_data` / `player_2_data` and clears `global_data.card.overridden`. Its preview character and nameplate are loaded on first draw and released when the option is off screen; the access code is drawn as `********` unless the mouse hovers over the box or a tap revealed it; the reveal resets when the account changes or the option leaves the screen.
 
-**AudioOffsetOptionBox** has two buttons: the offset value and `Calibrate`. `offset_highlighted` starts on the offset. Confirm while entering does nothing; confirm on the offset writes `general/audio_offset`, confirm on calibrate sets `wants_screen_change` and `pending_screen = Screens::INPUT_CALI`, which the box manager picks up.
+**AudioOffsetOptionBox** has two buttons: the offset value and `Calibrate`. Entering the option picks a button with left/right (`offset_highlighted`, flickering). Confirming the offset starts `editing_value`: the button stays lit, left/right change the value by 1 ms, and the next confirm writes `general/audio_offset` and leaves the option. Confirming `Calibrate` sets `wants_screen_change` and `pending_screen = Screens::INPUT_CALI`, which the box manager picks up. `value_center_x()` is the offset button's centre, so taps while editing step around it.
 
 ## Related
 

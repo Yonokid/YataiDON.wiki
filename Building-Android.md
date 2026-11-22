@@ -111,10 +111,9 @@ Output: `platform/android/app/build/outputs/apk/debug/app-debug.apk`.
 | Property | Effect |
 | --- | --- |
 | `-PgfxBackend=bgfx` | Use the bgfx renderer instead of raylib |
-| `-PbundleGameData=false` | Do not bundle `Songs/` in the APK (smaller update APK) |
 | `-PcmakeVersion=<version>` | Override the CMake version requested from the SDK |
 
-The release CI uses `-PgfxBackend=bgfx` and builds a second APK with `-PbundleGameData=false`.
+The release CI uses `-PgfxBackend=bgfx`.
 
 ## Install and run
 

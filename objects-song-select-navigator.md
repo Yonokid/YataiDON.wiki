@@ -89,7 +89,14 @@ void skip_left();   // -10
 void skip_right();  // +10
 ```
 
-All four call `navigate(delta, snap)`, which closes the old box, advances `open_index` with wrap-around, records the new genre for the background cross-fade, calls `set_positions()` and expands the new box.
+```cpp
+void move_by(int delta);                      // navigate(delta, false)
+std::optional<int> offset_at(Vec2 world) const;
+float box_pitch() const;
+bool is_vertical() const;
+```
+
+All four moves, and `move_by()`, call `navigate(delta, snap)`, which closes the old box, advances `open_index` with wrap-around, records the new genre for the background cross-fade, calls `set_positions()` and expands the new box.
 
 ```cpp
 void set_positions(bool init, float duration);
@@ -99,6 +106,8 @@ Positions every box by its offset from `open_index`, wrapping at half the list l
 
 - **wheel** (default): spacing 100·scale, centre at 594·scale, extra gap on the right; boxes further than a screen width away are snapped instead of animated.
 - **vertical gallery** (`vertical_gallery`): a column at 640·scale, pitch from `SONG_SELECT_ROW_PITCH`, horizontal drift from `SONG_SELECT_ROW_CURVE`.
+
+`row_pitch()` reads the gallery's row spacing and open-row gap (120 / 90·scale unless the skin sets them). For touch, `box_pitch()` is the travel per box (100·scale on the wheel, the row spacing in the gallery), and `offset_at()` maps a canvas point to a box offset from the open one. On the wheel it uses the slot layout: the open box spans from `slot_x(-1) + 100·scale` to `slot_x(1)`, closed boxes are 100·scale apart on either side, and only the band of `box/folder_texture_left` counts. In the gallery it measures from the centre row. An offset with no box (a list too short to fill it) returns nothing.
 
 ## Difficulty sort
 

@@ -63,8 +63,9 @@ bool platform_resolve_file_path(const std::filesystem::path& path, std::filesyst
 bool platform_offers_setting(std::string_view path, std::string_view value);
 bool platform_preload_song_previews();
 bool platform_retains_assets();
+bool platform_touch_back_button();
 bool platform_async_text_build();
 bool platform_take_text_replacement();
 ```
 
-Each returns `false` (or an empty result) to mean "use the portable implementation". `platform_file_stamp()` feeds the chart cache in `scores.db`; `platform_list_directory()` and `platform_begin_file_scan()` speed up the library walk; `platform_read_file()` bypasses the portable reader. `platform_offers_setting()` hides settings entries a platform cannot offer. `platform_preload_song_previews()` makes song select decode previews whole on a worker instead of streaming them. `platform_retains_assets()` enables the `AssetCache` budgets (`libs/asset_cache.h`) that keep skin assets between screens. `platform_async_text_build()` and `platform_take_text_replacement()` are for platforms where per-label threads are too expensive and where a native on-screen keyboard returns finished text.
+Each returns `false` (or an empty result) to mean "use the portable implementation". `platform_file_stamp()` feeds the chart cache in `scores.db`; `platform_list_directory()` and `platform_begin_file_scan()` speed up the library walk; `platform_read_file()` bypasses the portable reader. `platform_offers_setting()` hides settings entries a platform cannot offer. `platform_preload_song_previews()` makes song select decode previews whole on a worker instead of streaming them. `platform_retains_assets()` enables the `AssetCache` budgets (`libs/asset_cache.h`) that keep skin assets between screens. `platform_touch_back_button()` is true only on iOS, where the OS has no back gesture; [[libs-input|input]] then draws its touch back button. `platform_async_text_build()` and `platform_take_text_replacement()` are for platforms where per-label threads are too expensive and where a native on-screen keyboard returns finished text.

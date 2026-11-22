@@ -88,6 +88,13 @@ Input is ignored entirely while a login or the network probe is running. Popup s
 - `SELECT_COSTUME`: each open costume menu handles its own input.
 - With exactly one seat joined, Enter while online joins the other seat through a placeholder account.
 
+The screen's touch mode is `SCREEN` (no touch drum), and it reads taps with `handle_touch()` first:
+
+- `WAITING`: a tap anywhere is a don, joining player 1.
+- `SELECT_SIDE`: tapping `side_select/1P`, `cancel` or `2P` picks that side and confirms it. The side the joined player already holds is ignored.
+- `SELECT_MODE`: once the boards are ready, tapping the highlighted board confirms it for the first joined player (`EntryPlayer::confirm()`); tapping another board plays `kat` and steps the selection there (`BoxManager::move_to()`).
+- Every other state: `press_touch_drum()`, so popups and the costume menu take taps as left kat, don or right kat by screen third.
+
 ### Login
 
 ```cpp

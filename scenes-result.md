@@ -71,7 +71,7 @@ virtual void handle_input(double current_ms);
 void update_input_and_timeout(double current_ms);
 ```
 
-Input opens after the fade-in plus `kEnableSkipMs` (or `kFastInputDelayMs`). Before the score panel has revealed, the first confirm press only records `skipped_time` (and plays `don`). After the reveal plus `kWaitEffectEndMs + kWaitNextSceneMs` (or `kFastInputDelayMs`), a confirm calls `begin_exit()`.
+Input opens after the fade-in plus `kEnableSkipMs` (or `kFastInputDelayMs`). The touch mode is `SCREEN` (no touch drum); a tap anywhere on the screen (`take_touch_tap()`) counts as a confirm press. Before the score panel has revealed, the first confirm press only records `skipped_time` (and plays `don`). After the reveal plus `kWaitEffectEndMs + kWaitNextSceneMs` (or `kFastInputDelayMs`), a confirm calls `begin_exit()`.
 
 The back key quits straight to the credit end once the reveal is done. Without input, `begin_exit()` fires automatically `kWaitEffectEndMs + kAutoNextSceneMs` after the reveal.
 

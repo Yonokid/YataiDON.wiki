@@ -71,7 +71,7 @@ tja_path = [ '/path/to/songs' ]
 start_path = '/path/to/start/folder'
 ```
 
-`tja_path` is a list of song roots. `start_path` is the folder song select opens first. The active skin must exist under `Skins/`.
+`tja_path` is a list of song roots. An entry that is a URL is an online song manifest: its charts are mirrored locally and each song downloads when first opened (see [online_songs](libs-online-songs)). `start_path` is the folder song select opens first. The active skin must exist under `Skins/`.
 
 ### Per-account settings
 

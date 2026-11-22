@@ -112,6 +112,10 @@ The leaderboard caches per hash and coalesces concurrent requests, including a q
 
 Card scans are handled by the entry/title screens, not by `NetworkClient`: a scan resolves to an access code, which becomes `config.network.access_code_1` or `_2`. While a scanned card owns a seat, `global_data.card.overridden[slot]` is set so `save_config()` writes the previous configured code back instead of the card's. Seats joined without a card use `guest:<n>` ids (`is_guest_id()`); guest profiles and scores never touch SQLite or the server. See [[libs-optional-card-reader|Card Reader]].
 
-## Android self-update
+## Update check
 
-On Android, `check_and_install_android_update()` and the update branch of `update()` fetch `checksums-android.sha256` and the update APK from the project's GitHub releases, verify the APK's SHA-256 against the checksum, write it to `/sdcard/YataiDON/update.apk`, and ask the activity to install it. `update_apk.sha256` records the installed checksum so an unchanged build is not downloaded again.
+`check_for_client_update()` runs once at startup.
+
+On Android, it and the update branch of `update()` fetch `checksums-android.sha256` and the update APK from the project's GitHub releases, verify the APK's SHA-256 against the checksum, write it to `/sdcard/YataiDON/update.apk`, and ask the activity to install it. `update_apk.sha256` records the installed checksum so an unchanged build is not downloaded again.
+
+On desktop builds configured with `-DYATAIDON_UPDATE_CHECK=ON` (the release workflow sets it), a worker thread fetches `checksums-<linux|windows|macos>.sha256` from the same `updater` release, hashes the running executable from the working directory, and `update()` shows the `Update available` toast if the hashes differ. Local builds leave the option off, so they never compare against release hashes.

@@ -65,6 +65,11 @@ void move_down();
 Start the slide animation with one direction set. Each call clears the other three flags, so the last direction wins.
 
 ```cpp
+bool contains(Vec2 world, bool vertical) const;
+```
+Touch hit test. When the skin's `EntryBox` defines `contains(x, y)` (canvas coordinates, returns a bool) that answers it; otherwise it is `mode_select/box`'s row (or `y_pos` in a vertical layout) and height, from `x` to `x + width` when closed, or from `left_x` to the end of `mode_select/box_highlight_right` while selected.
+
+```cpp
 void draw(float fade, bool has_prev = false, bool has_next = false, bool disabled = false);
 ```
 Calls `EntryBox:draw` with `(x, left_x, right_x, is_selected, move_finished, open_attribute, fade, y_pos, has_prev, has_next, disabled)`. `fade` comes from the manager's fade-out, `has_prev`/`has_next` tell the skin whether arrows should be drawn, and `disabled` greys out the tile.

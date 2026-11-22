@@ -80,14 +80,33 @@ The four `is_*_pressed()` helpers check one side of one player's drum against th
 ```cpp
 extern std::atomic<bool> touch_drum_pressed;
 void set_touch_drum_enabled(bool enabled);
+void set_touch_taps_as_drum(bool enabled); // drum off: each finger press becomes a press_touch_drum()
 std::optional<Vec2> take_touch_tap();     // latest finger press, 0..1 across the window; consumes it
-void draw_touch_drum(Camera2D camera);    // draws the on-screen drum (main screen's camera)
+std::optional<TouchPointer> take_touch_pointer(); // {start, pos, down} of the latest finger
+void clear_touch_pointer();
+Vec2 touch_to_world(Vec2 normalized);                    // a 0..1 window position in canvas coordinates
+std::optional<TouchPointer> take_touch_pointer_world(); // the same, in canvas coordinates
+bool touch_is_tap(const TouchPointer& pointer);         // lifted within 20 px (scaled) of where it went down
+void press_touch_drum(Vec2 world);                      // a tap fed to drum-driven menus
+void draw_touch_drum(Camera2D camera);    // draws the touch back button and the on-screen drum (main screen's camera)
 void push_second_screen_touch(bool down, int id, float x, float y, int w, int h);
 ```
 
+Screens choose between the drum, their own taps and taps fed to the drum through `Screen::touch_input()` ([[libs-screen#touch-input|Screen]]), which sets both flags on every screen start.
+
 Touches on the drum are turned into virtual key codes (`TOUCH_L_KAT`, `TOUCH_R_KAT`, `TOUCH_L_DON`, `TOUCH_R_DON`) so they flow through the same buffers as keys. `draw_touch_drum()` is called by the loop after the screen draws, and `take_touch_tap()` gives raw taps to screens that need them even with the drum hidden.
 
+`take_touch_pointer()` follows the latest finger to go down (each new finger starts a new gesture, so a lift lost while input was locked cannot leave it stuck). It returns the gesture while the finger is down; the first call after the lift returns it with `down == false` and clears it. `clear_touch_pointer()` drops the current gesture so the rest of it is ignored; screens call it on start so the finger that opened them is not read as a tap.
+
+`touch_to_world()` scales a window position by the render size (not the window size, which is smaller on high-density displays) and converts it through the main camera to the skin canvas (`tex.screen_width` × `tex.screen_height`), so screens can hit-test textures directly. `take_touch_pointer_world()` applies it to both points of a gesture; settings and onboarding use the same conversion. `press_touch_drum()` pushes a player 1 drum press for a canvas position: the left third is a left kat, the right third a right kat and the middle a don. Screens with the drum hidden use it for menus they do not hit-test themselves (popups, the costume menu, the sort window).
+
+### Back button
+
+Where `platform_touch_back_button()` is true (iOS, which has no system back), `draw_touch_drum()` first draws a **Back** pill in the top right corner of the canvas: 150×52 px at a 20 px margin (scaled), black at 70% with a white outline and white outlined text in the skin font, like the indicator bar. It is drawn on every screen, with or without the drum. Its window rectangle (render pixels over the render size) is stored each frame; a finger that lands in it pushes `keys.back_key` and is not passed on as a tap, a gesture or a drum hit.
+
 ### Second screen (dual-screen handhelds)
+
+While the drum is on a second screen, the main window's touches are ignored entirely (no taps, gestures or tap-as-drum presses) and the drum stays on whatever the screen's touch mode says: the second screen is only ever the drum.
 
 On Android with the bgfx backend, the drum moves to a second display when the device has one. `YataiDONActivity` shows an `android.app.Presentation` with a `SurfaceView` on the first display that is not its own, and hands the surface to native code (`nativeDrumSurface`) and its touches to `push_second_screen_touch()` (`nativeDrumTouch`). The platform exposes the window through `platform_second_screen()` / `platform_hold_second_screen()`.
 

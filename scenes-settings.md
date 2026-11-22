@@ -47,6 +47,7 @@ std::optional<Screens> handle_input();
 | left kat, or menu-left while not typing | `box_manager->move_left()` |
 | right kat, or menu-right while not typing | `box_manager->move_right()` |
 | don, or confirm while not typing | `box_manager->select_box()`; a `true` result leaves to `Screens::ENTRY` |
+| touch (touch mode `SCREEN`), while not typing | `take_touch_pointer()` converted to world space and passed to `box_manager->touch()`; a `true` result leaves to `Screens::ENTRY` |
 
 ### Update
 

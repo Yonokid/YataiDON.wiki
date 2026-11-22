@@ -55,6 +55,15 @@ void set_box_count(int box_count);
 bool can_move() const;
 ```
 
+```cpp
+bool contains(Vec2 world) const;   // the tile's rectangle
+float right() const;               // right edge of the tile, the list column's edge
+float top() const;
+void scroll_by(float dy);
+```
+
+`scroll_by()` moves the tile and wraps it into `[wrap_top - step, wrap_bottom - step)`, so a tile only jumps once it is fully off screen, and sets the target to the new position so `can_move()` stays true.
+
 `set_y()` sets the position and clears the target. `set_box_count()` sets `wrap_bottom = wrap_top + count * step`, so the carousel loops over exactly the visible categories. `can_move()` is true when idle.
 
 ```cpp
@@ -74,6 +83,13 @@ void select_option();
 If the highlighted option wants the input (it is `is_highlighted`), left/right are forwarded to it. Otherwise the option index steps; stepping left from the first option clears `in_box` and returns false, which tells the manager to leave the box. The right index is clamped, not wrapped.
 
 `select_option()` toggles `is_highlighted` on the current option, shows or hides the on-screen keyboard when the option needs text input, then calls `confirm()`.
+
+```cpp
+BoxTap tap(Vec2 world);   // None, Left, Right
+bool scroll_option(float dy);   // forwards a drag to the highlighted option's scroll()
+```
+
+Touch inside the open box. The current option's `tap()` goes first: `Select` runs `select_option()`, `Handled` stops. Otherwise, while the option is highlighted, a tap left of `value_center_x()` runs its `move_left()` and a tap right of it `move_right()`. When not highlighted, the blue arrows (grown by 20 px on each side) return `Left` / `Right` for the manager; the right arrow only counts when it is drawn.
 
 ```cpp
 bool editing_text() const;   // free-form text field is active

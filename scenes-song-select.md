@@ -85,7 +85,14 @@ void handle_input_diff_sorting();
 void handle_input_search();
 ```
 
-Input is dropped while the navigator is loading and while the difficulty panel is still expanding. Each state forwards to the player: browsing navigation, the difficulty cursor, the sort window or the search box. A confirmed sort applies `navigator.apply_diff_sort()`; a confirmed search stores the query on the navigator (a blank query just closes the box).
+Input is dropped while the navigator is loading and while the difficulty panel is still expanding (a finger gesture then is dropped too). Each state forwards to the player: browsing navigation, the difficulty cursor, the sort window or the search box. A confirmed sort applies `navigator.apply_diff_sort()`; a confirmed search stores the query on the navigator (a blank query just closes the box).
+
+The touch mode is `SCREEN` (no touch drum), and `handle_touch()` runs before the state handlers:
+
+- **Browsing**: dragging along the wheel (horizontal, or vertical in a vertical gallery) moves it one box per `navigator.box_pitch()` of travel, with `kat`; dragging left or up brings the next boxes in. Lifting the finger while it still moves (within 80 ms of its last movement) flicks the wheel: `fling_wheel()` keeps stepping it at the finger's speed, decaying to 1/e every 325 ms until it drops under 0.15 px/ms (scaled). A new touch, or leaving browsing, stops it. A tap on a side box (`navigator.offset_at()`) plays `kat` and moves the wheel to it. A tap on the open box plays `don` and sets `player->touch_select`, so it opens like a deferred don once the wheel settles.
+- **Difficulty select** (no panel open): a tap sets `player->touch_difficulty` from `difficulty_at()`. A sideways swipe (over 80 px scaled, more horizontal than vertical) sets `player->touch_ura_swipe`.
+- **Search**: taps are ignored; the keyboard owns input.
+- Anything else (modifier or neiro panel, sort window): `press_touch_drum()`.
 
 Timeouts: `on_select_timeout()` opens the highlighted song after 100 s of browsing, and `on_diff_select_timeout()` picks the first available difficulty after 60 s so the credit keeps moving.
 

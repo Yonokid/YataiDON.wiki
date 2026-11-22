@@ -116,6 +116,7 @@ These names are read by C++. **Required** keys are always present: a skin (or it
 | `song_select_genre_bg_boundary` | | `x` / `width` — left / right edge of the closed genre frame (around the centre box); the sides open from here |
 | `song_select_row_pitch` | yes | `x` — row spacing, `y` — gap around the selected row (vertical gallery) |
 | `song_select_row_curve` | yes | `x` — cross-axis spacing of the curved rows |
+| `song_select_diff_pitch` | yes | Touch taps in the difficulty select: `x` — distance between course columns (default 115), `y` — distance between the back / option / neiro slots (default 70). Match the skin's selector script; a skin that defines `SongSelect:difficulty_at` does not need it |
 | `mod_badge_grid` | yes | `x`, `y` origin, `width`/`height` cell pitch, `font_size` columns (default 3) |
 
 ### Entry

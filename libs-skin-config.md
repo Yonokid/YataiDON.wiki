@@ -25,7 +25,7 @@ Everything before `OPTIONAL_KEYS` is **required**: after loading, `skin_info` is
 | `song_select_box_name`, `song_select_box_subtitle`, `song_select_box_bg`, `song_select_box_bpm` | `SC::SONG_SELECT_BOX_*` |
 | `transition_title`, `transition_subtitle`, `transition_offset` | `SC::TRANSITION_*` |
 | `screen_fade_ms` | `SC::SCREEN_FADE_MS` |
-| `lyric`, `mod_badge_grid`, `song_select_row_pitch`, `song_select_row_curve`, `ai_game_song_info` | the matching optional `SC` |
+| `lyric`, `mod_badge_grid`, `song_select_row_pitch`, `song_select_row_curve`, `song_select_diff_pitch`, `ai_game_song_info` | the matching optional `SC` |
 | ... | one entry per `SC`, see the header |
 
 `std::hash<SC>` is specialised, so `SC` works as an `unordered_map` key.

@@ -48,6 +48,13 @@ void move_right();
 Ignored while the current tile is still sliding. In a horizontal carousel the selection moves by one tile (clamped) and the neighbours slide; in a vertical one the neighbours move up/down. Selecting a tile by moving is purely visual — the tile is highlighted because its index matches.
 
 ```cpp
+std::optional<int> box_at(Vec2 world) const;
+void move_to(int index);
+int selected_index() const;
+```
+`box_at()` returns the tile under a canvas point (`Box::contains()`). `move_to()` sets `target_box_index`; each `update()` then calls `move_left()` / `move_right()` towards it, so a tapped tile is reached one slide at a time with the usual animation. The target clears once reached, when the fade-out starts, or when the board list is rebuilt.
+
+```cpp
 void select_box();
 ```
 Practice sets `bncoin_request` (the screen opens the BanaCoin popup) and the reward shop sets `shop_request`. Otherwise an unusable tile (`!selection_allowed()`) just plays `kat`. Game and AI battle play the `mode_game` / `mode_ai` voice, then the fade-out starts.

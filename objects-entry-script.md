@@ -24,6 +24,7 @@ Loads the `Entry` class from `entry.lua`. A skin without that script leaves ever
 | `draw_waiting(idle_ms)` | `draw_waiting` | ms since last input | Idle/AFK waiting art |
 | `wait_chara_pos(p2)` | `wait_chara_pos` | bool | Character position on the waiting panel |
 | `draw_player_entry()` | `draw_player_entry` | — | Player-entry banner (skipped while the name picker is open) |
+| `side_at(world)` | `side_at` (optional) | canvas `x`, `y` | Touch: side code of the button there, or `nil`. `has_side_at()` tells whether the skin defines it; without it the screen hit-tests `side_select/1P`, `cancel` and `2P` |
 
 ```cpp
 std::optional<std::pair<float, float>> wait_chara_pos(bool p2);

@@ -22,6 +22,9 @@ Loads the saved `PlayerData` for that seat's access code, builds the `Nameplate`
 | `last_moved` | `double` | Last navigation timestamp |
 | `hold_start`, `next_repeat`, `hold_dir` | | Kat auto-repeat (350 ms, then every 70 ms) |
 | `pending_select_ms` | `double` | A don pressed while the wheel still scrolls, taken once it settles |
+| `touch_select` | `bool` | A tap on the open box; browsing treats it as that deferred don |
+| `touch_difficulty` | `optional<Difficulty>` | A tapped difficulty slot, handled on the next selecting frame |
+| `touch_ura_swipe` | `bool` | A sideways swipe in the difficulty select, handled on the next selecting frame |
 | `open_frames` | `int` | Frames the current box has been drawn open |
 | `selected_song` / `is_ready` | `bool` | A song is open / the choice is final |
 | `is_ura` / `ura_toggle` | `bool` / `int` | Ura mode and the 10-step Oni↔Ura toggle |
@@ -59,6 +62,8 @@ std::optional<std::string> handle_input_search();
 **Browsing** — kat left/right (or arrow keys, or the mouse wheel) move the wheel; a second kat within 50 ms, or Ctrl, skips ten; holding a kat repeats. Space toggles favourite on a song, F5 reloads the directory. Don is deferred until the box under the cursor has been drawn open for two frames (or 500 ms), which avoids opening a box the skin has not drawn yet; then it calls `select_song()`. Confirming the search collection returns `SEARCHING`.
 
 **Selecting** — kat moves between wheel slots (or inside an open panel), don confirms. Confirming `MODIFIER` opens [[objects-song-select-modifier|ModifierSelector]], `NEIRO` opens [[objects-song-select-neiro|NeiroSelector]] unless the neiro row lives in the modifier panel (skin option `option_neiro_row`, or always on the battle select, whose screen takes don on that slot for its [[scenes-enso-battle#skill-picker|skill picker]]), an actual difficulty sets `voice_played`, plays `DON_SELECT1P_OUT`, starts the background banners and plays `voice_start_song_<n>p` (unless a shared waiwai voice is set), and `BACK` sets `is_ready`. While `voice_played` is true the function returns immediately, so the wheel is locked.
+
+**Touch** — `difficulty_at()` maps a canvas point to a slot. A skin whose `SongSelect` defines `difficulty_at(player, x, y)` answers it from Lua; otherwise the course columns are `diff_select/<n>p_outline` shifted by the course pitch per difficulty (the Oni column is Ura while `is_ura`), and the back / option / neiro slots are `<n>p_outline_back` shifted by the option pitch, both from `song_select_diff_pitch` (115 / 70·scale by default). With no panel open, `handle_input_selecting()` walks the cursor to a tapped slot with `walk_difficulty_to()`, which uses the normal left/right moves and stops at the last available course, so the hidden-Oni command is never counted. It then plays `kat` and bounces the new course. A course needs a second tap to start; back, option and neiro act as a don on the first tap. A swipe, when the song has both Oni and Ura, walks to that column and calls `toggle_ura_mode()` straight away instead of the ten right presses the drum needs.
 
 **Diff sort** — forwards kat/don to the [[objects-song-select-diff-sort|sort window]] and returns the chosen `{course, level}`.
 

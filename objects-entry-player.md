@@ -53,7 +53,7 @@ Creates the menu for this seat. The first time per screen, if the server has the
 
 `handle_input()` forwards every press to the costume menu while it is open. As the selection changes it rebuilds `chara` so the drum previews the highlighted costume, head/body or preset. When `confirmed` is set it parses the costume name into `chara_head_index` / `chara_body_index` or `chara_cos_index` (`chara_is_costume` true for whole costumes), saves it with `save_player_costume()` and plays `costume_select_<n>p` plus `DON_ENTRY1P_COSCH_OUT`. Opening the menu plays `DON_ENTRY1P_COSCH_IN`. An unparsable name is logged and the menu closes without saving.
 
-Otherwise `handle_input()` drives the carousel: confirm opens the costume menu when the costume tile is highlighted, and calls `BoxManager::select_box()` for every other tile, playing `DON_ENTRY1P_OUT`; left/right call `move_left()` / `move_right()`.
+Otherwise `handle_input()` drives the carousel: confirm calls `confirm()`, and left/right call `move_left()` / `move_right()`. `confirm()` plays `don`, then opens the costume menu when the costume tile is highlighted, or calls `BoxManager::select_box()` for every other tile, playing `DON_ENTRY1P_OUT`. The entry screen also calls it for a tap on the highlighted tile.
 
 ## Drawing
 

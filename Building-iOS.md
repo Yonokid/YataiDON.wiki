@@ -59,7 +59,7 @@ Skins are not bundled. On first launch the app opens onboarding and downloads th
 
 Add songs under `Songs/` (TJA and its audio files must stay together) and skins under `Skins/`. Restart the app to rescan. `config.toml`, score databases, caches, and `latest.log` also live there. Existing files survive app upgrades; uninstalling deletes the data container.
 
-Touch input is enabled in the bundled config: tap inside the drum for Don and outside for Kat, with the left/right halves matching Android. **Back** replaces the system back button and **Pause** toggles pause. SDL handles supported controllers.
+Touch input is enabled in the bundled config: tap inside the drum for Don and outside for Kat, with the left/right halves matching Android. A **Back** button in the top right corner stands in for the system back button (it pauses during a song). Entry, song select and result hide the drum and take direct taps instead. SDL handles supported controllers.
 
 `-DIOS_SONGS_DIR=/absolute/path/to/Songs` changes the bundled song library.
 

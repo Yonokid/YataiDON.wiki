@@ -50,6 +50,23 @@ virtual void draw();
 - `update()` returns `std::optional<Screens>`: `std::nullopt` stays, a value requests a switch. The base implementation calls `_do_screen_start()` first, which is what runs `on_screen_start()` lazily and clears buffered input afterwards. If `on_screen_start()` throws, the base logs it, unloads the assets and returns `Screens::SONG_SELECT`.
 - `draw()` is the drawing half; the base does nothing.
 
+### Touch input
+
+```cpp
+enum class TouchInput { DRUM, SCREEN, TAPS_AS_DRUM };
+virtual TouchInput touch_input() const; // TAPS_AS_DRUM unless overridden
+```
+
+`_do_screen_start()` applies the screen's mode before `on_screen_start()`, and drops any finger gesture and tap left from the previous screen:
+
+| Mode | Screens | Touch drum | Taps |
+|---|---|---|---|
+| `DRUM` | gameplay: `GameScreen` and every screen built on it (2P, dan, practice, AI, enso battle, waiwai, tutorial, input calibration), the retry mini-games, input test, waiwai tutorial | shown and played | not used |
+| `SCREEN` | settings, entry, every song select, every result, onboarding | hidden | read by the screen (`take_touch_pointer()`, `take_touch_tap()`) |
+| `TAPS_AS_DRUM` | everything else (title, dan select, total result, ...) | hidden | each finger press is a left kat, don or right kat by screen third |
+
+A screen may still switch the drum itself afterwards; practice turns it off while paused. On a dual-screen device the drum on the second screen ignores these modes, see [[libs-input#touch|input]].
+
 The loop never calls `on_screen_start()`/`draw()` directly:
 
 ```cpp

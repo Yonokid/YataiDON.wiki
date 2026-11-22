@@ -20,6 +20,7 @@ Loads the `SongSelect` object from the `song_select` script and caches these hoo
 | `draw_background(navigator)` | the scrolling genre background |
 | `draw_genre_bg(genre_bg)` | the [[objects-song-select-genre-bg|genre frame]] |
 | `draw_selector(player, is_half, fade_in, pass)` | the difficulty wheel |
+| `difficulty_at(player, x, y)` | optional; touch: the `Difficulty` value of the slot at a canvas point, or `nil`. Without it [[objects-song-select-player|SongSelectPlayer]] uses the outline textures and `song_select_diff_pitch` |
 | `draw_option_panel(player, kind)` | neiro / modifier panel |
 | `draw_sort_window(window)` | [[objects-song-select-diff-sort]] |
 | `draw_background_diffs(player)` | difficulty banners behind the wheel |

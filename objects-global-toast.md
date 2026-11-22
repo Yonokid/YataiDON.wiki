@@ -15,6 +15,7 @@ Current senders:
 | `Song list refreshed` | `SongSelectPlayer`, every time F5 reloads the current folder |
 | `Skin updates installed` | Main loop, when a `SkinUpdater` pass that wrote files ends without failures |
 | `Update available, downloading` | `NetworkClient::update`, Android build only, when a newer APK is found |
+| `Update available` | `NetworkClient::update`, once per session, when the server's `min_client_version` is newer than this build or (release desktop builds) the published binary checksum differs |
 
 ## Toast
 
