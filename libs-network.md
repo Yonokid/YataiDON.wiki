@@ -67,6 +67,8 @@ std::vector<std::string> active_campaigns() const;
 | `/submit_dan` | POST | One dan attempt with its per-song rows |
 | `/song_ranking` | GET | Top three for a chart hash |
 | `/most_played_songs` | GET | Ten most played songs (all time); fetched once per session by `popular_rank(hash)` (1-10, 0 when unranked or offline, -1 while loading) or `popular_songs()` (title in the configured language + genre, nullptr while loading; Lua `network.popular_songs()`) |
+| `/leaderboard` | GET | Players by rating; fetched once per session by `top_players()` (the first 20 rated players as `{name, rating}`, nullptr while loading or offline; Lua `network.top_players()`) |
+| `/new_songs` | GET | The newest songs by the commit that added their chart (`limit`, 2 here); fetched once per session by `new_songs()` (title in the configured language + genre, nullptr while loading or offline; Lua `network.new_songs()`) |
 | `/replay` | GET | Replay input log and player data by score id |
 | `/poll_jump` | GET | Operator-requested song jump and replay jump |
 | `/gacha` | POST | Puchichara gacha |
