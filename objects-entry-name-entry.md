@@ -30,7 +30,15 @@ Unlike the other entry popups, `input()` ignores Lua's return value; the screen 
 
 ## Flow in the entry screen
 
-`begin_name_entry()` is called when a login produced a fresh account whose name still starts with `Player` or `Don-chan`. It:
+`complete_login()` ends every non-guest login, online or offline, and asks for a name when the account is new:
+
+- it was just registered (card or placeholder code), or is a local placeholder code (`0` / `1`),
+- its name still starts with `Player`, `Don-chan` or `Kat-chan`,
+- and it has no rows in `scores` or `dan_scores`.
+
+A local profile that is migrated to an online account keeps its name and scores, so it is not asked. Names of placeholder codes stay in `scores.db` and are not sent to the server.
+
+`begin_name_entry()`:
 
 - Creates the picker and stores the slot plus a continuation callback.
 - Remembers the previous state, switches to `EntryState::NAME_ENTRY`, stops the entry `bgm` and plays `name_select_bgm` and `name_entry_vo`.

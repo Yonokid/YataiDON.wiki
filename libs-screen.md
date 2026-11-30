@@ -46,7 +46,8 @@ virtual void draw();
 ```
 
 - `on_screen_start()` runs once per entry into the screen. The base implementation sets `audio.set_two_player_mode(two_player_audio())`, then loads the screen's textures and sounds. Overrides normally call `Screen::on_screen_start()` first and then grab texture pointers and build objects.
-- `on_screen_end(next_screen)` runs before the switch: it clears `screen_init`, resets the game-over overlay, unloads all sounds, music and textures, and returns `next_screen`.
+- `skipped_texture_subsets()` returns the subfolders of the screen's graphic folder that the screen never uses. The base implementation passes it to `load_screen_textures()`, so shared gameplay folders can omit mode-specific subsets; the mode that needs one loads it with `tex.load_folders()`.
+- `on_screen_end(next_screen)` runs before the switch: it clears `screen_init`, resets the game-over overlay, unloads all sounds, music and textures, returns free allocator pages to the OS (`platform_trim_heap()`) and returns `next_screen`.
 - `update()` returns `std::optional<Screens>`: `std::nullopt` stays, a value requests a switch. The base implementation calls `_do_screen_start()` first, which is what runs `on_screen_start()` lazily and clears buffered input afterwards. If `on_screen_start()` throws, the base logs it, unloads the assets and returns `Screens::SONG_SELECT`.
 - `draw()` is the drawing half; the base does nothing.
 

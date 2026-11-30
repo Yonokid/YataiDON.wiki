@@ -65,7 +65,7 @@ virtual void release_chart_resources();
 
 `reset_song_clock()` puts the clock at the chart offset plus `audio_offset`, optionally minus an opening delay.
 
-`create_players()` builds one `Player` for `global_data.player_num` with `get_player_modifiers()`, enables papamama and, when the session carries a replay, loads the input log and the replay player's appearance.
+`create_players()` builds one `Player` for `global_data.player_num` with `get_player_modifiers()`, enables papamama and, when the session carries a replay, loads the input log and the replay player's appearance. `apply_personal_best(player)` then hands the saved best score for the chart to the score counter (`GameScreen` and `Game2PScreen`).
 
 `get_player_modifiers(pn)` converts the seat's `PlayerData` into `Modifiers`, forces auto-play for `--auto` and seeds random when the random modifier is on.
 

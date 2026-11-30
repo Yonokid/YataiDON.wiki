@@ -19,8 +19,8 @@ void ScoreCounter::add_popup(int value, bool limited = false);
 | ----------------------------------------------------- | ------- | --------- |
 | `JudgeCore::note_correct()` — GOOD / OK note score     | base score | `true` |
 | `JudgeCore::check_drumroll()` — every drumroll hit     | `100`   | `true`  |
-| `JudgeCore::check_balloon()` — every balloon hit       | `100`   | `false` |
-| `JudgeCore::check_kusudama()` — every kusudama hit     | `100`   | `false` |
+| `JudgeCore::check_balloon()` — every balloon hit       | `100`   | `true`  |
+| `JudgeCore::check_kusudama()` — every kusudama hit     | `100`   | `true`  |
 | `JudgeCore::note_correct()` — GEN3 100-combo bonus     | `10000` | `false` |
 | `Player::balloon_counter_manager()` — GEN3 balloon clear | `5000` | `false` |
 

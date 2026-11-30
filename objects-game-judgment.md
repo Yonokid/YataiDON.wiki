@@ -70,6 +70,10 @@ Drawing is split so the layers land on the right side of the notes:
 | `draw_ray_effect`    | additive   | Centred, two rays for a GOOD when 73/74 exist |
 | `draw_text`          | normal     | `judge_y + move_animation`, frame from 30   |
 
+The additive calls do not switch blend mode themselves: `Player::draw` wraps the outer/ray loop for the whole
+`draw_judge_list` in one additive pass (when any entry has an outer texture) and then draws the texts normally, so a
+busy lane does not toggle the blend and flush the render batch twice per ring.
+
 `is_finished()` is true once the text fade (28) and, when present, the effect fade (77) have both finished.
 
 ### Lifetime

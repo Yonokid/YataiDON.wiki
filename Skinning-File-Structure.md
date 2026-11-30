@@ -70,6 +70,50 @@ A skin can inherit from another by naming it under `screen` in `Graphics/skin_co
 
 The parent must be a folder under `Skins/`; the chain may be up to 8 deep, and cycles are rejected. Ancestor values are scaled by `screen.width / ancestor.width`, so a 1920-wide parent works on a 1280-wide child.
 
+## Portrait Skins
+
+`screen.canvas_height` makes the drawable canvas taller than the layout. Every screen still lays out in `width` × `height` at the top of the canvas; the rest is free for the touch drum. The window, letterboxing and touch mapping use the full canvas, and phones and tablets lock to portrait while such a skin is loaded.
+
+```json
+{
+  "screen": {
+    "parent": "YataiDONNijiiro",
+    "width": 1920,
+    "height": 1080,
+    "canvas_height": 3413
+  }
+}
+```
+
+Keep `width` / `height` at the parent's own size: its layout then loads unscaled, including pixel values written straight into its Lua.
+
+`canvas_height` is the design height. On a taller window the canvas grows to the window's shape, adding rows at the bottom, so phones get no bars; the touch drum stays on the bottom edge.
+
+Screens named in `screen.full_canvas_screens` (screen ids such as `"GAME"`) are laid out over the whole canvas. Every other screen keeps the 16:9 layout on top, and whatever it draws below `height` is hidden. On song select, `song_select_row_center` places the list and `song_select_diff_offset` moves the difficulty select; the list keeps drawing rows down to the canvas bottom. `screen.song_list_scale` draws the list and the difficulty select larger around the selected row, and taps are mapped back through the same scale. For the game screens, `game_p1_y` places the 1P lane and `game_lane_panel_offset` lifts the drum panel off it. `screen.lane_scale` draws the players larger around the 1P lane's top left (lane, notes, judgments, drum panel, character); the gauge, and the note arcs and hit effects flying into it, stay at canvas size so the gauge still spans the screen.
+
+`screen.background_bands` draws the song background into stacked parts of the canvas. Each band maps background rows `src_y` .. `src_y + src_height` onto canvas rows `y` .. `y + height` (`height` `0` runs to the canvas bottom), scaled to cover and centred horizontally:
+
+```json
+"background_bands": [
+  {"src_y": 0, "src_height": 274, "y": 0, "height": 712},
+  {"src_y": 540, "src_height": 540, "y": 976, "height": 0}
+]
+``` Move the drum with a position-only `touch_drum` entry in `Graphics/global/overlay/texture.json` (`x`, `y`, `x2`, `y2`; give all four, since `x2` / `y2` otherwise default to the PNG's own size). The don face that takes touches follows the drum's drawn rectangle.
+
+A child skin can also wrap an ancestor's script: load the ancestor's copy, then replace methods on the table it defines. `package.path` lists the skin's own `Scripts` first, so dropping its first two entries leaves the ancestors:
+
+```lua
+local ancestors = package.path:gsub("^[^;]*;[^;]*;", "", 1)
+dofile(assert(package.searchpath("song_select/song_select", ancestors)))
+
+local draw_overlays = SongSelect.draw_overlays
+function SongSelect:draw_overlays(state)
+    tex.push_view(0, 1900)
+    draw_overlays(self, state)
+    tex.pop_view()
+end
+```
+
 ## Resolution Order
 
 The child always wins, then the nearest ancestor.

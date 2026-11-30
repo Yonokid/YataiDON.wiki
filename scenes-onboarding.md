@@ -62,7 +62,7 @@ void begin_download(); // private
 bool apply();          // private
 ```
 
-`begin_download()` requires at least one selected skin. When `SkinUpdater::available()` is false, every selected skin must already be installed or the screen reports where to put them. Otherwise it enters the download phase.
+`begin_download()` requires at least one selected skin. When `Updater::available()` is false, every selected skin must already be installed or the screen reports where to put them. Otherwise it enters the download phase.
 
 In the download phase `update()` waits for any updater pass started by the loading screen, sends one `skin_updater.download()` request per selected-but-missing skin, then polls `skin_updater.snapshot()` for the current file, the file count and failures. A failure shows the first failed skin and stays on the screen.
 
@@ -85,4 +85,4 @@ void draw() override;
 void draw_line(const std::string& text, float y, int size, Color color); // private
 ```
 
-Draws a dark background and centred lines scaled by `screen_height / 720`: the welcome title, the skin checklist with `[x]`/`[ ]`, `(installed)` and `(needed by …)` markers, the language, online mode, the online songs row while online is on, Continue, the error line and an input hint that depends on touch, gamepad layout or drum-only input. During the download it shows the current skin, file and download count instead of the list.
+Draws a dark background and centred lines scaled by `screen_height / 720`: the welcome title, the skin checklist with `[x]`/`[ ]`, `(installed)` and `(needed by …)` markers, the language, online mode, the online songs row while online is on, Continue, the error line and an input hint that depends on touch, gamepad layout or drum-only input. While online mode is on, a bottom line points to the [[Privacy]] notice. During the download it shows the current skin, file and download count instead of the list.

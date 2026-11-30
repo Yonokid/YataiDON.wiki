@@ -56,7 +56,7 @@ protected:
 };
 ```
 
-`load()` is lazy and per script file: the first object that asks for `timer` runs `timer.lua` once, later objects reuse the loaded globals. It then requires a global class table named `class_name` with a `new` function and calls `new(args...)`; the returned table becomes `lua_object`. It returns `false` without an error when the skin simply has no script of that name, and logs an error when the file or class is broken. `refresh_method_cache()` runs after each successful load.
+`load()` is lazy and per script file: the first object that asks for `timer` runs `timer.lua` once, later objects reuse the loaded globals. It then requires a global class table named `class_name` with a `new` function and calls `new(args...)`; the returned table becomes `lua_object`. It returns `false` without an error when the skin simply has no script of that name, and logs an error when the file or class is broken. `refresh_method_cache()` runs after the first load of a script file, not on every object created from it; the main loop also refreshes it once a second.
 
 Objects pass the class and script name, for example:
 
@@ -93,12 +93,16 @@ Animation usertypes (`BaseAnimation`, `FadeAnimation`, `MoveAnimation`, `Texture
 | `get_texture_info(subset, name)` | `{name, x, y, x2, y2, width, height, frame_count}` or `nil` |
 | `get_animation(id, copy?)` | Animation by id; `true` returns a private copy |
 | `load_folder` / `unload_folder` | Load or unload one screen/subset |
+| `load_folders` | Load a list of screen/subsets together (decode overlaps the uploads) |
 | `get_skin_config(key)` | `{x, y, font_size, width, height, outline}` or `nil` |
 | `get_option(name)` | Whether the current screen's option is on |
 | `skin_text(key, lang?)` | Localised label from the skin's text config |
 | `language()` | Active language code |
 | `current_screen()`, `in_transition()` | Current screen id and transition flag |
 | `get_screen_width()`, `get_screen_height()`, `get_screen_scale()` | Screen metrics |
+| `get_canvas_height()` | Full drawable height; larger than `get_screen_height()` on a portrait skin |
+| `push_view(x, y, scale?)`, `pop_view()` | Until `pop_view`, draws (textures, text, 3D characters) are scaled by `scale` and placed at `(x, y)` of the current view, so a child skin can move or resize what an ancestor's script draws. Views nest and are dropped at the end of each frame |
+| `song_select_view()` | `x, y, scale` for `push_view` that match how song select draws its difficulty select, for skin parts drawn outside it |
 | `get_draw_offset()` | `x, y` draw offset |
 | `draw_rect`, `draw_rounded_rect` | Immediate-mode rectangles |
 | `begin_scissor` / `end_scissor` | Clip rectangle |

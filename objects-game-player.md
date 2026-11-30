@@ -167,7 +167,9 @@ circle, go-go flame, lane hit effect, fireworks, lane cover, the judgment effect
 playfield), then `draw_overlays()`. `x` is unused; horizontal positions come from the skin config. `draw_practice()`
 skips the gauge, the drum and the song timer and can hide the notes. `draw_overlays()` draws the drum, ending
 animation, hit effects, arcs, score counter, combo, combo announce, player icon, difficulty mark and course name,
-modifier badges, judge counter, nameplate or auto icon, the balloon Don, the counters and the lyric.
+modifier badges, judge counter, nameplate or auto icon, the balloon Don (shown from the first hit until the success or failure animation ends), the counters and the lyric.
+The drum and its hit flashes, score counter, combo, icons, difficulty mark, course name, modifiers, auto icon and
+nameplate are drawn at `y` plus `game_lane_panel_offset.y`, so a skin can lift that panel off the lane.
 
 ```cpp
 ResultData get_result_score();

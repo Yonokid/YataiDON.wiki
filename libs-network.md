@@ -7,7 +7,7 @@
 - `NetworkClient` compiles to no-op stubs: every submit and fetch returns an empty result, `is_online()` is always `false`, and `update()` does nothing.
 - Online play, card login, score sync and Hiroba cosmetics are unavailable; local profiles and scores still work.
 
-The HTTP library itself is gated separately by `YATAIDON_HAS_HTTP`, which CMake defines for non-Emscripten builds that link cpr (the PS5 build does not). The [[libs-skin-updater|skin updater]] needs only that macro, so skins can still update on a build without Hiroba credentials.
+The HTTP library itself is gated separately by `YATAIDON_HAS_HTTP`, which CMake defines for non-Emscripten builds that link cpr (the PS5 build does not). The [[libs-updater|updater]] needs only that macro, so skins can still update on a build without Hiroba credentials.
 
 `NETWORK_URL` is the base URL with trailing slashes stripped. `NETWORK_AUTH_KEY` is embedded at build time, lightly obfuscated, and used to sign requests.
 
@@ -100,7 +100,7 @@ void update_song_list(const std::string& access_code, const std::string& kind,
                       const std::vector<std::string>& hashes);
 ```
 
-`fetch_user()` is one blocking `GET /user` for username, title, colours, costume, makeup (`chara_paint`, null = none), the account's `settings` map (`skin`, `language`, `modifier_*`, `neiro_index`) and its `favorites` / `recent` song hashes; `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
+`fetch_user()` is one blocking `GET /user` for username, title, colours, costume, makeup (`chara_paint`, null = none), the account's `settings` map (`skin`, `language`, `modifier_*`, `neiro_index`) its `favorites` / `recent` song hashes, and its dan badge (`dan`, `gold`, `rainbow`) with the best result of every dan course played (`dan_clears`); `RemoteUser` has optional fields and an `import_requested` flag. The older single-field helpers (`fetch_username`, `fetch_title`, `fetch_chara_colors`, `fetch_costume`, `fetch_title_bg`) still exist and read the same endpoint.
 
 `push_modifiers()` posts the six modifier rows and `neiro_index` through `update_settings()` when the panel closes; both are blocking, so callers run them on a detached thread. `update_song_list()` posts the whole list as a JSON array of the client's song hashes (`get_single_hash`), sent whenever a favorite or a recent song changes on a guest_mode cabinet.
 
@@ -114,10 +114,6 @@ The leaderboard caches per hash and coalesces concurrent requests, including a q
 
 Card scans are handled by the entry/title screens, not by `NetworkClient`: a scan resolves to an access code, which becomes `config.network.access_code_1` or `_2`. While a scanned card owns a seat, `global_data.card.overridden[slot]` is set so `save_config()` writes the previous configured code back instead of the card's. Seats joined without a card use `guest:<n>` ids (`is_guest_id()`); guest profiles and scores never touch SQLite or the server. See [[libs-optional-card-reader|Card Reader]].
 
-## Update check
+## Update notice
 
-`check_for_client_update()` runs once at startup.
-
-On Android, it and the update branch of `update()` fetch `checksums-android.sha256` and the update APK from the project's GitHub releases, verify the APK's SHA-256 against the checksum, write it to `/sdcard/YataiDON/update.apk`, and ask the activity to install it. `update_apk.sha256` records the installed checksum so an unchanged build is not downloaded again.
-
-On desktop builds configured with `-DYATAIDON_UPDATE_CHECK=ON` (the release workflow sets it), a worker thread fetches `checksums-<linux|windows|macos>.sha256` from the same `updater` release, hashes the running executable from the working directory, and `update()` shows the `Update available` toast if the hashes differ. Local builds leave the option off, so they never compare against release hashes.
+The heartbeat reads `min_client_version` from `/health`; an older client shows the `Update available` toast. Downloading and installing updates is the [[libs-updater|updater]]'s job.

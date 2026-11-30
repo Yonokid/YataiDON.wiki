@@ -72,7 +72,6 @@ If audio latency is high, change `[audio] device_type` in `config.toml` to `7` (
 - **Static runtime:** the executable is linked with `-static -static-libgcc -static-libstdc++`. Only FFmpeg and a few MinGW runtime DLLs ship beside it.
 - **Sanitizers:** Debug builds do not enable sanitizers on Windows.
 - **Dependency cache:** FetchContent downloads are cached in `.cmake-deps/`. Delete it to force a clean dependency fetch.
-- **Updater:** release packages include `update.ps1` and `update.bat`.
 
 ## Developing with Zed
 

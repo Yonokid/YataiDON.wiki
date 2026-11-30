@@ -20,7 +20,7 @@ Boolean toggles live in `screen.options` in `Graphics/skin_config.json`. Only th
 | `horizontal_song_select` | The song list uses the horizontal gallery layout instead of the vertical one |
 | `one_menu_sort` | Difficulty sort uses one menu instead of the separate sort window (needs a `song_select` script with `has_sort_window`) |
 | `option_skip_row` | Adds a Skip row to the song select modifier list and enables the in-game skip counter |
-| `option_neiro_row` | Adds a hit-sound row to the modifier list, read from `neiro_list.txt` |
+| `option_neiro_row` | Adds a hit-sound row to the modifier list, read from `neiro_list.txt`; also adds a visual offset row (1 ms steps, -300 to 300, saved to `general/visual_offset`; text key `modifier_name_offset`, icon `mod_offset`) |
 | `dan_title_horizontal` | Dan chip title is drawn horizontally instead of vertically |
 | `dan_chip_name_black` | Dan chip name is drawn black with no outline |
 | `disable_chara_3d` | No 3D characters are drawn (entry and song select fall back to their flat layout) |

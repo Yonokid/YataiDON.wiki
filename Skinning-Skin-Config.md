@@ -21,6 +21,16 @@
 | `parent` | Optional parent skin folder under `Skins/`; see [[Skinning-File-Structure\|File Structure]] |
 | `options` | Boolean screen options; see [[Skinning-Skin-Options\|Skin Options]] |
 
+## Texture scale
+
+Some skins ship sheets baked smaller than the size they are drawn at, to keep texture memory (and the song-start decode) down on memory-tight devices:
+
+```json
+"texture_scale": { "t14_mascot_don": 0.5 }
+```
+
+The key is the subset folder name under `Graphics/<screen>/` (`0 < scale <= 1`; `1` clears a scale inherited from a parent skin). `x`, `y`, `x2`, `y2` and the sprite's reported width/height stay in native-resolution pixels, so positions and drawn sizes do not change; only the PNG is smaller, and the atlas `crop` rects are read as pixels of the smaller image. A skin that inherits an ancestor's baked art inherits the scale as well, so it does not need its own entry. See [[libs-gfx-texture|Graphics / Textures]].
+
 ## Entry Format
 
 Every named entry is an object. All fields are optional:
@@ -115,6 +125,8 @@ These names are read by C++. **Required** keys are always present: a skin (or it
 | `song_select_box_bpm` | | `font_size` — BPM label |
 | `song_select_genre_bg_boundary` | | `x` / `width` — left / right edge of the closed genre frame (around the centre box); the sides open from here |
 | `song_select_row_pitch` | yes | `x` — row spacing, `y` — gap around the selected row (vertical gallery) |
+| `song_select_row_center` | yes | `x`, `y` — the selected row's position (vertical gallery); default the 1280×720 point (640, 360), scaled |
+| `song_select_diff_offset` | yes | `x`, `y` — moves the difficulty select (panel, cursor, option panels, ura switch, course guide) while a song is open |
 | `song_select_row_curve` | yes | `x` — cross-axis spacing of the curved rows |
 | `song_select_diff_pitch` | yes | Touch taps in the difficulty select: `x` — distance between course columns (default 115), `y` — distance between the back / option / neiro slots (default 70). Match the skin's selector script; a skin that defines `SongSelect:difficulty_at` does not need it |
 | `mod_badge_grid` | yes | `x`, `y` origin, `width`/`height` cell pitch, `font_size` columns (default 3) |
@@ -156,6 +168,8 @@ These names are read by C++. **Required** keys are always present: a skin (or it
 | `game_notes` | | `y` — note lane offset |
 | `game_moji` | | `y` — judgement text offset |
 | `game_judge_pos` | | `x`, `y` — judgement text position |
+| `game_p1_y` | | `y` — 1P lane position; default `184` (scaled) |
+| `game_lane_panel_offset` | | `y` — moves the lane's left panel (drum and its hit flashes, score, combo, difficulty, course name, icons, modifiers, nameplate) away from the lane; default `0` |
 | `game_moji_drumroll` | | `x`, `y` — drumroll counter offset |
 | `game_drumroll_counter_margin` | | `x` — drumroll digit spacing |
 | `game_drumroll_width_offset` | | `width` — added to the drumroll bar width |

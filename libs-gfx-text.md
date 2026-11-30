@@ -16,6 +16,7 @@ void load_text_config(const fs::path& skin_root);
 std::string get_text_label(const std::string& key);
 const SkinInfo* get_text_info(const std::string& key);
 SkinInfo* get_text_info_mut(const std::string& key);
+const SkinInfo* get_skin_config(SC key) const;
 ```
 
 One font file is active at a time. It cannot hold every Japanese and English glyph at every size, so `get_font(text, size)` registers only the codepoints in `text` and rasterises the missing ones:
@@ -28,7 +29,7 @@ One font file is active at a time. It cannot hold every Japanese and English gly
 
 `init()` loads the skin's `.ttf`; before that, `font_bytes()` falls back to the embedded `default_font_ttf()`. `named_font_manager(name)` gives a separate manager for `Fonts/<name>[.ttf]` (empty name returns the default manager); a font that fails to load logs a warning and falls back to the default. `unload_named_fonts()` releases them.
 
-`load_text_config(skin_root)` reads every entry that has a `text` object from the skin and its ancestors' `Graphics/skin_config.json` and `text_config.json`, farthest skin first and scaled like the rest of the config. `get_text_label(key)` returns the string for the configured language; `get_text_info()` / `get_text_info_mut()` expose the entry's `x`, `y`, `font_size`, `outline` and `text`; `save_text_position(key)` writes an edited position back to the JSON it came from.
+`load_text_config(skin_root)` reads every object entry from the skin and its ancestors' `Graphics/skin_config.json` and `text_config.json`, farthest skin first and scaled like the rest of the config, and indexes the `SC`-mapped ones. `get_text_label(key)` returns the string for the configured language; `get_text_info()` / `get_text_info_mut()` expose the entry's `x`, `y`, `font_size`, `outline` and `text`; `get_skin_config(SC)` is the typed lookup used by the game; `save_text_position(key)` writes an edited position back to the JSON it came from.
 
 ## `OutlinedText`
 

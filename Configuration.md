@@ -36,6 +36,7 @@ The file is split into tables:
 | `display_bpm` | Show the current BPM |
 | `practice_mode_bar_delay` | Delay before practice playback starts |
 | `skin_updater` | Check skin repositories for updates |
+| `auto_update` | Release builds download and install game updates at startup; restart to apply. On Android, download the new APK and prompt to install it |
 | `fast_transitions` | Shorten screen transitions |
 | `ignore_account_appearance` | Keep this cabinet's skin and language even for accounts that picked their own (`false` by default) |
 | `touch_input` | Enable touch drum input (Android/iOS) |
@@ -93,7 +94,7 @@ Favorites and recently played stay local (`Songs/14 Favorites/song_list.txt` and
 | --- | --- |
 | `access_code_1`, `access_code_2` | Arcade access codes for the two seats; leave empty to register |
 | `online_play` | Send requests to the backend at runtime |
-| `sync_scores` | Download scores at startup |
+| `sync_scores` | Download scores and dan results at login |
 | `auto_login` | Log in automatically on launch |
 | `guest_mode` | Seats joined without a card play as guests and save nothing. A carded account here keeps its favorites and recently played on the server (`song_list_<access_code>.txt`) and syncs them both ways; guests still see no collection folders |
 

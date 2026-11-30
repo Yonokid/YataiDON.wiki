@@ -13,7 +13,7 @@ enum class SC : unsigned int {
 };
 ```
 
-Everything before `OPTIONAL_KEYS` is **required**: after loading, `skin_info` is filled with a zeroed `SkinInfo` for each of them, so `tex.get_skin_config(SC::GAME_NOTES)` always returns a pointer — a skin that omits the key reads as `x = y = width = height = 0`. Everything after `OPTIONAL_KEYS` is only inserted when the skin (or an ancestor) defines it, so the pointer is null otherwise. `SCREEN_FADE_MS`, `LOADING_FADE_MS` and the other optional keys are read exactly this way; code checks the pointer before using the value.
+Everything before `OPTIONAL_KEYS` is **required**: after loading, `FontManager` fills a zeroed `SkinInfo` for each of them, so `tex.get_skin_config(SC::GAME_NOTES)` always returns a pointer — a skin that omits the key reads as `x = y = width = height = 0`. Everything after `OPTIONAL_KEYS` is only inserted when the skin (or an ancestor) defines it, so the pointer is null otherwise. `SCREEN_FADE_MS`, `LOADING_FADE_MS` and the other optional keys are read exactly this way; code checks the pointer before using the value.
 
 `skin_config_map` maps the JSON name to the enum:
 
@@ -21,11 +21,13 @@ Everything before `OPTIONAL_KEYS` is **required**: after loading, `skin_info` is
 |----------|------|
 | `game_notes` | `SC::GAME_NOTES` |
 | `game_judge_pos` | `SC::GAME_JUDGE_POS` |
+| `game_p1_y` | `SC::GAME_P1_Y` (optional) |
+| `game_lane_panel_offset` | `SC::GAME_LANE_PANEL_OFFSET` |
 | `game_moji`, `game_moji_drumroll` | `SC::GAME_MOJI`, `SC::GAME_MOJI_DRUMROLL` |
 | `song_select_box_name`, `song_select_box_subtitle`, `song_select_box_bg`, `song_select_box_bpm` | `SC::SONG_SELECT_BOX_*` |
 | `transition_title`, `transition_subtitle`, `transition_offset` | `SC::TRANSITION_*` |
 | `screen_fade_ms` | `SC::SCREEN_FADE_MS` |
-| `lyric`, `mod_badge_grid`, `song_select_row_pitch`, `song_select_row_curve`, `song_select_diff_pitch`, `ai_game_song_info` | the matching optional `SC` |
+| `lyric`, `mod_badge_grid`, `song_select_row_pitch`, `song_select_row_curve`, `song_select_diff_pitch`, `ai_game_song_info`, `game_p1_y`, `song_select_row_center`, `song_select_diff_offset` | the matching optional `SC` |
 | ... | one entry per `SC`, see the header |
 
 `std::hash<SC>` is specialised, so `SC` works as an `unordered_map` key.
@@ -66,9 +68,6 @@ Only values that are JSON booleans and whose names are in the map are stored. Re
 `TextureWrapper::init()` (`libs/gfx/texture.cpp`) parses the file:
 
 - `screen.width` and `screen.height` set `tex.screen_width`, `screen_height` and `screen_scale = width / 1280`. Defaults are 1280 × 720.
-- Every object entry becomes a `SkinInfo` with `x`, `y`, `font_size`, `width`, `height`, `text` (a `language → string` map) and `outline` (default `-1`, meaning "not set"). Numbers are optional and default to 0.
-- Entries are scaled: the skin itself by 1, each ancestor by `screen_width / ancestor_width`. Ancestors load farthest-first, so the nearest definition wins and the skin overrides them all.
-- `skin_config_by_name[name]` keeps every entry under its JSON name; `skin_info[SC]` holds the ones in `skin_config_map`.
 - `screen.options` is read into `options[SCO]` as above.
 
 Two objects are not `SkinInfo`s:
@@ -76,7 +75,7 @@ Two objects are not `SkinInfo`s:
 - `nameplate`: `{ "place": [x, y], ... }` → `nameplate_positions`, scaled like the other values.
 - `chara_3d`: numbers `scale`, `rot_x`, `rot_y`, `rot_z` → `chara_3d_config`; `[x, y]` arrays per place (`"entry"`, `"song_select_1p"`, ...) → `chara_positions`.
 
-Text entries (anything with a `text` object, in `skin_config.json` or `text_config.json`) are also collected by `FontManager::load_text_config()`; see [[libs-gfx-text|libs-gfx-text]].
+`FontManager::load_text_config()` (`libs/gfx/text.cpp`) reads every other object entry, from `skin_config.json` and `text_config.json`, into a `SkinInfo` with `x`, `y`, `font_size`, `width`, `height`, `text` (a `language → string` map) and `outline` (default `-1`, meaning "not set"). Numbers are optional and default to 0. Entries are scaled: the skin itself by 1, each ancestor by `screen_width / ancestor_width`. Ancestors load farthest-first, so the nearest definition wins and the skin overrides them all. The result is indexed by JSON name (`get_text_info`, used by Lua and text rendering) and by `SC` (`skin_config[SC]`, the ones in `skin_config_map`); see [[libs-gfx-text|libs-gfx-text]].
 
 ## Reading from code
 

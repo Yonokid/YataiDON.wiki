@@ -46,11 +46,12 @@ std::unordered_map<std::string, int> get_play_counts(const std::string& player_i
 
 ```cpp
 int apply_remote_scores(const std::vector<RemoteScore>& scores, const std::string& player_id);
+void apply_remote_dans(const std::vector<RemoteDan>& dans, const std::string& player_id);
 void export_to_hiroba(const std::string& access_code, const std::string& player_id);
 void py_taiko_import(const fs::path& old_db_path);
 ```
 
-`apply_remote_scores()` writes a remote score only when it beats the local one (crown first, then score). `export_to_hiroba()` submits every stored score through `network.submit_score()` with an empty input log; the entry screen calls it when a card account is imported. `py_taiko_import()` imports a PyTaiko database by matching its song names to locally parsed charts; it has no automatic call site in the current tree.
+`apply_remote_scores()` writes a remote score only when it beats the local one (crown first, then score). `apply_remote_dans()` adds a `dan_scores` row for a course when the server's best result, score or arrival beats the local one. `export_to_hiroba()` submits every stored score through `network.submit_score()` with an empty input log; the entry screen calls it when a card account is imported. `py_taiko_import()` imports a PyTaiko database by matching its song names to locally parsed charts; it has no automatic call site in the current tree.
 
 ## Hashes and paths
 
@@ -75,11 +76,12 @@ std::optional<PlayerData> get_player_data(const std::string& player_id);
 void save_player_data(const PlayerData& player);
 std::vector<std::string> get_player_ids();
 void migrate_player_id(const std::string& old_id, const std::string& new_id);
+bool has_scores(const std::string& player_id);
 bool first_visit(const std::string& player_id, const char* seen_column);
 void clear_guests();
 ```
 
-`get_player_data()` creates a default row if the id is unknown. `migrate_player_id()` moves a player and its scores, dan rows and guest state to a new id. `first_visit()` returns `true` once per player and column (`practice_help_seen`, `reward_info_seen`, `ai_intro_seen`) and marks it seen.
+`get_player_data()` creates a default row if the id is unknown. `migrate_player_id()` moves a player and its scores, dan rows and guest state to a new id. `has_scores()` is true when the player has any `scores` or `dan_scores` row. `first_visit()` returns `true` once per player and column (`practice_help_seen`, `reward_info_seen`, `ai_intro_seen`) and marks it seen.
 
 Guest seats (`guest_id(slot)` / `is_guest_id()`) never touch SQLite: `get_player_data()` synthesises a `Guest` profile in `guest_data`, `save_score()` and the dan/ai/first-visit writes return early, and `clear_guests()` drops the state at the end of a credit.
 

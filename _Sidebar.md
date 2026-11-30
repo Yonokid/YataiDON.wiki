@@ -48,7 +48,7 @@
 - [math/hashing](libs-math-hashing)
 - [network](libs-network)
 - [online_songs](libs-online-songs)
-- [skin_updater](libs-skin-updater)
+- [updater](libs-updater)
 - [screen](libs-screen)
 - [skin_config](libs-skin-config)
 - [song_library](libs-song-library)

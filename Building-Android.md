@@ -62,7 +62,7 @@ ndk.dir=/home/yourname/Android/Sdk/ndk/30.0.16248370
 cmake.dir=/home/yourname/Android/Sdk/cmake/3.31.6
 ```
 
-`cmake.dir` points to the CMake **root** (the directory containing `bin/`), not to `bin/` itself. A system CMake 3.31.6 or newer can also be used by pointing `cmake.dir` at its prefix and passing `-PcmakeVersion=<version>`.
+`cmake.dir` points to the CMake **root** (the directory containing `bin/`), not to `bin/` itself. Gradle expects CMake 4.3.0 unless `-PcmakeVersion=<version>` names another, so with the SDK's 3.31.6 build with `-PcmakeVersion=3.31.6`. A system CMake 4.3.0 works by pointing `cmake.dir` at its prefix (`/usr`).
 
 ## Build
 

@@ -100,6 +100,8 @@ Graphics/game/combo/combo.png        used otherwise
 
 This applies to lookups by name (`tex.get_texture`, C++ `get_texture`), not to atlas keys.
 
+The note captions (`notes/moji`, the don/ka text under notes) are looked up with the language suffix, so a skin can ship `moji_en`, `moji_ko`, `moji_zh` sheets with the same 12 frames as `moji`.
+
 ## Background Layout
 
 The `background` screen is the most structured one:

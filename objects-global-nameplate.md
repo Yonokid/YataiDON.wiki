@@ -31,7 +31,7 @@ Forwards `current_ms`; the script advances the rainbow and shimmer animations.
 ```cpp
 void draw(float x, float y, float fade = 1.0f);
 ```
-Forwards the position and opacity. The script draws the title frame (rainbow variant when `is_rainbow`), the dan emblem background and emblem (gold variant when `is_gold`), the player badge, the team art when a team is set, the name and the title, clipped to the plate.
+Forwards the position and opacity. The script draws the title frame (rainbow variant when `is_rainbow`), the dan emblem background and emblem (gold variant when `is_gold`), the player badge, the team art when a team is set, the name and the title, scaling long text down to fit the plate.
 
 ## Usage
 

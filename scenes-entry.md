@@ -10,7 +10,7 @@ It is constructed with the name `"entry"`, which the base `Screen` class uses to
 | `SELECT_MODE` | Browsing the mode carousel |
 | `SELECT_COSTUME` | A seat has a costume menu open |
 | `WAITING` | Idle attract state before anyone joins; the initial state |
-| `NAME_ENTRY` | The name picker is up for a freshly registered account |
+| `NAME_ENTRY` | The name picker is up for a new account |
 | `CAMPAIGN` | The campaign menu is up |
 | `BNCOIN` | The BanaCoin popup is up (practice cost or shop refusal) |
 | `PRACTICE_HELP` | The one-time practice explanation is up |
@@ -82,11 +82,11 @@ std::optional<Screens> handle_input();
 
 Input is ignored entirely while a login or the network probe is running. Popup states (`NAME_ENTRY`, `BNCOIN`, `PRACTICE_HELP`, `ENTRY_INFO`, `CAMPAIGN`) forward kat left/right and don confirm to their object.
 
-- `WAITING`: Enter starts an online login and then side select; a don on a free seat joins it (`join_by_drum()`), which is a local-only login when guest mode is on or auto-login is off.
+- `WAITING`: Insert starts an online login and then side select; a don on a free seat joins it (`join_by_drum()`), which is a local-only login when guest mode is on or auto-login is off.
 - `SELECT_SIDE`: don confirms. With a joined player it just moves to `SELECT_MODE`; with no player it returns to `TITLE`. Kat moves the highlight between the two sides and cancel.
 - `SELECT_MODE`: a don on the free seat's drum joins that seat; otherwise each `EntryPlayer` forwards its input to the box manager.
 - `SELECT_COSTUME`: each open costume menu handles its own input.
-- With exactly one seat joined, Enter while online joins the other seat through a placeholder account.
+- With exactly one seat joined, Insert while online joins the other seat through a placeholder account.
 
 The screen's touch mode is `SCREEN` (no touch drum), and it reads taps with `handle_touch()` first:
 
@@ -106,7 +106,7 @@ void join_with_card(const std::string& card_hex);
 
 `login_slot()` resolves the seat from the joined players, takes the access code for that seat and decides whether the network is used at all. Offline (or a local join) reads `scores_manager` and finishes immediately. Online it launches `network.register_user()` for cards and placeholder codes, then `fetch_user()` and, when `network.sync_scores` is on, `fetch_scores()` on a worker thread.
 
-`finish_login()` runs on the main thread: it stores a card's new code (remembering the old one in `global_data.card.prev_code` so the title screen can restore it), migrates a replaced placeholder id, overlays the server's username, title, title background, costume, accessory and character colours onto the local `PlayerData`, imports scores when asked, saves it, and asks for a name when the account is fresh and still called `Player…`/`Don-chan…`. It also applies the account's modifier settings over the local row (clamping a neiro index the skin does not have), and on a `guest_mode` cabinet writes the account's favorites and recently played into `song_list_<access_code>.txt` with `write_account_song_lists()`. When a seat is not chosen yet the name request is deferred to `join_player()`.
+`finish_login()` runs on the main thread: it stores a card's new code (remembering the old one in `global_data.card.prev_code` so the title screen can restore it), migrates a replaced placeholder id, overlays the server's username, title, title background, costume, accessory and character colours onto the local `PlayerData`, takes the server's dan badge when it is higher than the local one, imports scores and dan results when `network.sync_scores` is on, saves it, and asks for a name when the account is fresh and still called `Player…`/`Don-chan…`. It also applies the account's modifier settings over the local row (clamping a neiro index the skin does not have), and on a `guest_mode` cabinet writes the account's favorites and recently played into `song_list_<access_code>.txt` with `write_account_song_lists()`. When a seat is not chosen yet the name request is deferred to `join_player()`.
 
 ### Draw
 

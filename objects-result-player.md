@@ -62,13 +62,17 @@ double reveal_end_ms();
 ```
 Returns the Lua `reveal_end_ms` when it is positive, otherwise `rows_done_ms`. The result screen uses it to enable skipping and auto-advance.
 
+## Medals
+
+When the score was submitted and the player is logged in, the constructor records `network.medal_seat(seat).submitted`. `update_medals()` waits until that many claims have resolved; if the latest answered claim is this song's and paid something, it sets the Lua table `medals = { add, daily, weekly, monthly, month, total }` once (`daily`/`weekly`/`monthly` say which bonus was included; `month` is the local calendar month, 1-12; `total` is the balance after this claim). A failed or offline claim sets nothing. Once the crown has shown, the Nijiiro skin opens the Don medal counter from it: a panel in the current season's colour that counts from `total - add` to `total`, shows `+add`, and closes about a second later.
+
 ## Ranking
 
-When the score was submitted and the player has a name, `update_ranking()` fetches `network.song_leaderboard(song_hash)` once, inserts or updates the player's own entry, sorts by score and exposes the top three to Lua as `ranking = { entries = {...}, rank_in = n }` (`rank_in` is `-1` when the player is not in the top three). Lua decides how to draw it.
+When the score was submitted and the player has a name, `update_ranking()` fetches `network.song_leaderboard(song_hash)` once, inserts or updates the player's own entry, sorts by score and exposes the top three to Lua as `ranking = { entries = {...}, rank_in = n }` (`rank_in` is `-1` when the player is not in the top three). Lua decides how to draw it. PyTaikoGreen fades its ranking panel out after 5 s.
 
 ## Character and nameplate
 
-`update()` plays the outcome once Lua sets `chara_reveal` (when the crown or the fail message appears): `DON_RESULT_FULL` for a full combo, `DON_RESULT_CLEAR` for a clear, `DON_RESULT_PERCIOUS` for a near miss (failed with at least half the gauge) and `DON_RESULT_FAILURE` otherwise (`DON_RESULT2P_FAILURE` on the 2P panel), each followed by its `_LOOP`. Once the score sequence has ended and the screen's effect wait (500 frames at 120 fps) has passed, the matching `_KOSHIBAI` skit plays once and returns to that loop. `hide_stage()` sets `hide_stage = true` in Lua, which the AI result screen uses to clear the stage for its own board.
+`update()` plays the outcome once Lua sets `chara_reveal` (when the crown or the fail message appears): `DON_RESULT_FULL` for a full combo, `DON_RESULT_CLEAR` for a clear, `DON_RESULT_PERCIOUS` for a near miss (failed with at least half the gauge) and `DON_RESULT_FAILURE` otherwise (`DON_RESULT2P_FAILURE` on the 2P panel), each followed by its `_LOOP`. `hide_stage()` sets `hide_stage = true` in Lua, which the AI result screen uses to clear the stage for its own board.
 
 `draw()` calls the Lua `draw` first, then draws the character at `tex.chara_xy("result")` — offset down by half the screen height on the 2P panel — overridden by `chara_pos` when present. PyTaikoGreen uses it to fly the Don in from the left during `DON_RESULT_IN`, on the same arc as the reward shop. It then calls `draw_front`, `draw_gauge`, and finally draws the nameplate at `tex.nameplate_xy(is_2p ? "result_2p" : "result", "result")`, overridden by `nameplate_pos`.
 

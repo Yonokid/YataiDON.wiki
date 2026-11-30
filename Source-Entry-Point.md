@@ -32,11 +32,11 @@ Anything starting with `-` that is not a known flag, an unparsable difficulty, a
 4. Window flags: `platform_window_flags(0)` plus `window_flag::VSYNC` when enabled, `set_window_flags()`, `quiet_raylib_log()`, `setup_logging()`.
 5. `platform_init_window()`, then `load_skin()`. If the skin cannot load, the game sets `global_data.skinless`, forces onboarding and starts on `Screens::ONBOARDING`.
 6. `apply_queued_window_resize()` (the skin may have requested a window size), access-code defaults, `scores_manager` player ids and cached player data.
-7. Android update check, optional `skin_updater.start()`, `platform_initialize_after_window()`, `platform_apply_target_fps()`.
+7. Optional `game_updater.start_game()` and `skin_updater.start()`, `platform_initialize_after_window()`, `platform_apply_target_fps()`.
 8. Allocate `LoopState`, set `current_screen`, `populate_screens()`, compute the camera, apply borderless/fullscreen, `set_separate_alpha_blend()`, `disable_exit_key()`, `hide_cursor()`.
 9. Start the input thread (`YATAIDON_INPUT_THREAD` builds only), `start_midi_input()`, then loop while `!window_should_close()`.
 
-Teardown joins the input thread, shuts down networking, the skin updater and joysticks, deletes `LoopState`, stops the song library loader, closes the webcam, calls `unload_skin()`, deletes the config and closes the window. Assets must be released before `platform_close_window()` because they need a live graphics context.
+Teardown joins the input thread, shuts down networking, both updaters and joysticks, deletes `LoopState`, stops the song library loader, closes the webcam, calls `unload_skin()`, deletes the config and closes the window. Assets must be released before `platform_close_window()` because they need a live graphics context.
 
 Web (`emscripten_run_main_loop`) and iOS (`ios_run_main_loop`) hand `run_frame` to the platform instead of looping here.
 
