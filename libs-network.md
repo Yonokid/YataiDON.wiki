@@ -62,10 +62,10 @@ std::vector<std::string> active_campaigns() const;
 | `/update_settings` | POST | One per-account preference: `skin`, `language`, `modifier_*`, `neiro_index` |
 | `/update_song_list` | POST | Replace the account's whole `favorites` or `recent` list |
 | `/update_costume` | POST | Save character/costume selection |
-| `/update_paint` | POST | Save makeup (site only, needs the unlock-all checkmark) |
+| `/update_paint` | POST | Save makeup (site only; owned makeup, or any with the unlock-all checkmark) |
 | `/submit_score` | POST | One play: score fields, input log, modifiers, gauge, judge params |
 | `/submit_dan` | POST | One dan attempt with its per-song rows |
-| `/song_ranking` | GET | Top three for a chart hash |
+| `/song_ranking` | GET | Top three (name, score, crown) for a chart hash |
 | `/most_played_songs` | GET | Ten most played songs (all time); fetched once per session by `popular_rank(hash)` (1-10, 0 when unranked or offline, -1 while loading) or `popular_songs()` (title in the configured language + genre, nullptr while loading; Lua `network.popular_songs()`) |
 | `/leaderboard` | GET | Players by rating; fetched once per session by `top_players()` (the first 20 rated players as `{name, rating}`, nullptr while loading or offline; Lua `network.top_players()`) |
 | `/new_songs` | GET | The newest songs by the commit that added their chart (`limit`, 2 here); fetched once per session by `new_songs()` (title in the configured language + genre, nullptr while loading or offline; Lua `network.new_songs()`) |

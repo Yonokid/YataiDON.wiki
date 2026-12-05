@@ -13,7 +13,7 @@ RewardShop(bool from_time, const bool joined[2], Hooks hooks);
 
 `from_time` is true when the shop was reached from the tally (medal award time) rather than from entry. `joined[seat]` says whether that seat is present.
 
-Both seats get the same lineup — taken from the first answered `ShopSeat` — while ownership is per seat. For every good it resolves `reward_art(type, id)` and loads the icon (a puchichara sheet is two frames stacked; only the top one is shown). The Lua table it builds:
+Both seats get the same lineup — taken from the first answered `ShopSeat` — while ownership is per seat. For every good it resolves `reward_art(type, id)` and loads the icon (puchichara and makeup sheets stack several frames; only the top one is shown). The Lua table it builds:
 
 | Key | Contents |
 |---|---|

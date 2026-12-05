@@ -6,7 +6,7 @@
 struct RewardArt {
     std::string name;    // from Models/costume_names.json
     fs::path icon;       // Models/<dir>/<id>.png
-    bool two_frames;     // puchichara sheets: two frames stacked, icon is the top one
+    int frames;          // frames stacked in the sheet, icon is the top one
 };
 RewardArt reward_art(int type, int id);
 ```
@@ -17,8 +17,9 @@ RewardArt reward_art(int type, int id);
 | 3 | `Models/costume_head_icon` | `head` |
 | 4 | `Models/costume_body_icon` | `body` |
 | 5 | `Models/acce` (two frames) | `puchichara` |
+| 7 | `Models/paint` (twelve frames) | `paint` |
 
-Anything else returns an empty `RewardArt`. The name comes from the `costume` / `head` / `body` / `puchichara` object in `costume_names.json`, keyed by the id; a missing or malformed file only logs a warning. This helper is shared with [[objects-reward-shop]].
+Anything else returns an empty `RewardArt`. The name comes from the `costume` / `head` / `body` / `puchichara` / `paint` object in `costume_names.json`, keyed by the id; a missing or malformed file only logs a warning. This helper is shared with [[objects-reward-shop]].
 
 ## Construction
 

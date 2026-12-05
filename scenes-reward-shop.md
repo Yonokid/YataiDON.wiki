@@ -1,4 +1,4 @@
-The reward shop spends medals on costumes, heads, bodies and accessories after a credit — or, when opened from the entry screen, as a standalone visit. The shop itself is [[objects-reward-shop|RewardShop]]; this screen owns the server exchange, the seats, the 60 s timer and the exit.
+The reward shop spends medals on costumes, heads, bodies, accessories and makeup after a credit — or, when opened from the entry screen, as a standalone visit. The shop itself is [[objects-reward-shop|RewardShop]]; this screen owns the server exchange, the seats, the 60 s timer and the exit.
 
 It uses the skin name `"reward_shop"`.
 
