@@ -38,6 +38,7 @@ bool probe_online();
 void start_probe();
 bool probing() const;
 std::vector<std::string> active_campaigns() const;
+const std::string& news() const;
 ```
 
 `update()` is called every frame. It polls a `/health` heartbeat at most every 120 seconds, and on each response updates:
@@ -45,6 +46,7 @@ std::vector<std::string> active_campaigns() const;
 - `online` (HTTP 200),
 - `outdated` (`min_client_version` above `CLIENT_VERSION`),
 - `tournament` and the campaign list,
+- the news ticker message (`news()`, empty when offline; Lua `network.news()`),
 - the current Kinotake team leader.
 
 `probe_online()` is the blocking startup check (1.5 s timeout); `start_probe()` is the non-blocking version and reports through `probing()` / `is_online()`. Everything is disabled when `[network] online_play` is false, even in a network-enabled build.
@@ -55,7 +57,7 @@ std::vector<std::string> active_campaigns() const;
 
 | Endpoint | Method | Used for |
 | --- | --- | --- |
-| `/health` | GET | Heartbeat, minimum version, tournaments, campaigns, Kinotake totals |
+| `/health` | GET | Heartbeat, minimum version, tournaments, campaigns, news ticker, Kinotake totals |
 | `/user` | GET | Whole profile (`fetch_user`, including per-account `settings`, `favorites` and `recent`), scores (`fetch_scores`), import flag |
 | `/register_user` | POST | Create an account from a username (and optional card idm) |
 | `/update_username` | POST | Rename |
