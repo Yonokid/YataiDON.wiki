@@ -25,7 +25,7 @@ Calls the Lua `draw` with the position. The skin picks the frame: online, offlin
 
 ## News Ticker
 
-`Scripts/global/news_telop.lua` draws a bar with the message from `network.news()` scrolling right to left along the bottom of the title and entry screens. The `allnet_indicator.lua` scripts call `NewsTelop.draw()` before the icon. The message is set on the News tab of the website's admin page (200 characters at most; line breaks show as wide spaces; empty hides the bar). Bar position, size and scroll speed are the constants at the top of the script.
+`Scripts/global/news_telop.lua` draws a bar with the message from `network.news()` scrolling right to left along the bottom of the title screen. The `allnet_indicator.lua` scripts call `NewsTelop.draw()` before the icon. The message is set per API key, in the News ticker column of the API keys tab on the website's admin page (200 characters at most; empty hides the bar). Bar position, size and scroll speed are the constants at the top of the script.
 
 ## Usage
 
