@@ -1,7 +1,12 @@
-The `PauseMenu` is the pause overlay of the normal game screens (1P, 2P, tutorial). The back key opens it; C++ keeps the state and the skin's `game/pause_menu.lua` draws it.
+The `PauseMenu` is the pause overlay of the normal game screens (1P, 2P, tutorial) and of practice. The back key opens it; C++ keeps the state and the skin's `game/pause_menu.lua` draws it.
 
-- Rows: Resume, Restart, Quit (to `select_screen()`). Kat steps, don confirms, the back key resumes.
+- Rows: Resume, Restart, Change Mode, Quit (to `select_screen()`). Kat steps, don confirms, the back key resumes (or leaves the mode list).
+- Change Mode opens a list of the entry modes: Normal, Enso Battle, AI Battle, Practice (`GameScreen::switchable_modes()`). Confirming one restarts the same song in that mode's game screen (`GAME`, `BATTLE_GAME`, `AI_GAME`, `GAME_PRACTICE`), skipping its song select. `global_data.mode_switch` is set for that jump so Enso Battle reloads its Hiroba status and AI Battle rolls its condition, which their song selects normally do; the game screen clears it on start. The list ends with a Back row (`pause_menu_back`) that returns to the main rows. The current mode is left out of the list.
+- A mode is listed under the same rules as its entry board: a missing `enso_battle` / `ai_support_menu` script, `DISABLE_ENSO_BATTLE`, or a blank `entry_*` text hides it. With no pickable mode the Change Mode row is hidden, as it is outside these four modes (waiwai, tutorial).
+- Greyed too: every mode but Normal in 2P and for guests; Practice below `PRACTICE_BNCOIN_COST` BanaCoin (the cost is charged on the switch).
+- Lua: `draw(index, t, in_modes, can_change, mode_keys, mode_enabled)`; `mode_keys` are the `entry_*` text keys, `mode_enabled` 0/1. Extra text: `pause_menu_change_mode`.
 - While open the gameplay update is skipped, so drums cannot hit notes.
 - Opening it sets `GameScreen::pause_used`; that run's score is neither saved nor submitted. Restarting clears the flag.
-- Skin: a full-screen black tint, then the `entry/afk/panel` panel expanding horizontally from its centre (scissor) with `settings/box/box` rows and `box_highlight` for the selection. Texts: `pause_menu_*` in `text_config.json`.
+- Skin: a full-screen black tint, then the `entry/afk/panel` panel (stretched taller when the rows need more room than its own height) expanding horizontally from its centre (scissor) with `settings/box/box` rows and `box_highlight` for the selection. Texts: `pause_menu_*` in `text_config.json`.
 - Mouse/touch hit-testing is not implemented; touch drums act as don/kat.
+- Practice binds it to the back key (`PracticeGameScreen::open_pause_menu()`): it pauses through `pause_practice()`, resumes through `resume_practice()` only if the menu stopped a running song, restarts with `restart_practice()` and quits to practice song select. While it is open practice input and the practice menu are skipped.

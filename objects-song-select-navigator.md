@@ -32,6 +32,8 @@ The split is one-way: `Navigator` submits a `LoadRequest` and never touches the 
 | `hide_collections` | `bool` | Guests: no collection folders, favourites or recent |
 | `ai_assigned` | `bool` | AI battle rank 10: show the assigned-songs folder |
 | `waiwai` / `is_2p` | `bool` | Build the box list for the waiwai / 2P variants |
+| `online_shared` | `std::vector<fs::path>` | Online battle host: songs both players own, listed in the Shared Songs folder |
+| `remote` | `bool` | Online battle guest: the list holds the host's boxes (`show_remote`); folder summaries are skipped |
 | `inline_streaming` | `bool` | An inline folder is opening; input is locked |
 | `script` | `SongSelectScript*` | Skin hooks for drawing (see [[objects-song-select-script]]) |
 | `wheel_event` / `wheel_event_seq` | `int` | Skin-visible cursor/open/close markers (see below) |
@@ -142,6 +144,20 @@ bool jump_to_song_path(const fs::path& song_path);
 ```
 
 Reopen the folder that contains a chart, restore the cursor to its box and inline-expand it. Used by the server `/poll_jump` path in the scene.
+
+## Remote view
+
+```cpp
+void show_remote(std::vector<std::unique_ptr<BaseBox>> boxes, int cursor, std::unique_ptr<FolderBox> folder = nullptr,
+                 int first = 0, int count = 0);
+void end_remote();
+const std::vector<std::unique_ptr<BaseBox>>& boxes() const;
+int cursor() const;
+const InlineState* open_folder() const;
+bool folder_closing() const;
+```
+
+`show_remote` replaces the list with boxes built elsewhere and puts the cursor on `cursor`, with no loading. With `folder`, boxes `[first, first + count)` are that folder's inline songs, shown inside its genre frame. Without an already open folder the frame pops in and opens its sides as usual, and the folder's songs fade in; a list without `folder` keeps a frame that is popping out. `open_folder` is the inline-open folder, or null, and `folder_closing` is true while it closes. `end_remote` clears them and marks the navigator for a fresh `init`. `boxes` and `cursor` read the current list. The [[scenes-online-battle|online battle]] host reads its list through them, and the guest shows it with `show_remote`.
 
 ## Update and draw
 

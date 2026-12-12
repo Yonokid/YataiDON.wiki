@@ -5,7 +5,7 @@ Three screens make up the mode, all derived from the normal ones.
 | Screen | `Screens` | Base |
 |---|---|---|
 | `AISongSelectScreen` | `AI_SELECT` | [[scenes-song-select|SongSelectScreen]] |
-| `AIGameScreen` | `AI_GAME` | [[scenes-game-2p|Game2PScreen]] |
+| `AIGameScreen` | `AI_GAME` | [[scenes-section-battle|SectionBattleGame]] |
 | `AIResultScreen` | `AI_RESULT` | [[scenes-result|ResultScreen]] |
 
 ## AISongSelectScreen
@@ -61,7 +61,7 @@ void play_call_voice();
 
 ## AIGameScreen
 
-Inherits from `Game2PScreen`.
+Inherits from [[scenes-section-battle|SectionBattleGame]], which owns the sections, tallies, overlay and drawing. This class supplies the AI opponent.
 
 | Override | Value |
 |---|---|
@@ -72,71 +72,23 @@ Inherits from `Game2PScreen`.
 
 | Member | Type | Description |
 |---|---|---|
-| `overlay` | `optional<AIBattleOverlay>` | Battle art, see [[objects-game-ai-battle-overlay]] |
 | `brain` | `AIBrain` | The opponent's judgment model; adjusts per section |
 | `rng` | `mt19937` | Random source for the AI judgments |
-| `section_starts`, `section_count`, `current_section` | — | Section boundaries |
-| `note_section` | `unordered_map<int, int>` | Note index → section |
-| `tallies[2]`, `player_total`, `section_won`, `sections_won` | — | Per-section counts and results |
-| `match_recorded` | `bool` | Match already saved and submitted |
-| `card_hold` | `bool` | The loading card is holding the chart |
 | `ai_hits_seen` | `size_t` | AI input count already credited to the skip row |
 
-`human()` and `ai()` return the two `Player`s by seat: the player occupies their own seat and the AI the other.
+### Hooks
 
-### Modifiers and chart
+`get_player_modifiers()` takes the base modifiers and gives the AI seat auto-play.
 
-```cpp
-Modifiers get_player_modifiers(PlayerNum pn) override;
-void initialize_chart(const fs::path& song) override;
-void start_match();
-void apply_overlay_layout();
-```
+`on_screen_start()` re-rolls `ai_condition` after a pause-menu mode switch, then runs the base.
 
-`get_player_modifiers()` gives the AI seat auto-play, copies the human's `subdiff` (the support level) onto both and disables kusudama.
+`start_match()` resets `ai_match` and the brain and dresses the AI in `AI_COSTUME`. It installs `autoplay_judge`, so each AI note is judged by `ai_pick_judgment(brain.rates(player_total))`.
 
-`initialize_chart()` copies the human's `SessionData` into the other seat so both parse the same chart, then calls the base and runs `start_match()` and `apply_overlay_layout()`.
+`on_section_closed(margin)` tells the brain (`brain.on_section_end`). `opponent_angry()` is `brain.anger > 0`.
 
-`start_match()` collects the note and barline times (including branches), splits the chart into sections with `ai_section_count()` / `ai_section_starts()`, maps every note index to its section, resets the tallies and the brain, dresses the AI in `AI_COSTUME`, installs `autoplay_judge` so each AI note is judged by `ai_pick_judgment(brain.rates(...))`, hides the gogo flame and puchi markers, and resets the overlay.
+`update_opponent()` offers the skip row from the AI's lane and forwards the count to `overlay->handle_skip()`. Only the player's own hits cancel the skip.
 
-`apply_overlay_layout()` only acts when the overlay is loaded. It drops the background and movie, moves both characters onto the stage, enables the rainbow arc and hides the ending animations, gives the human's gauge the skin's `AIGauge` script (`use_script("AIGauge", "ai_battle")`), and hides the AI's gauge, score counter and lane badges while switching its lane to the AI layout.
-
-### Sections
-
-```cpp
-void update_tallies();
-void close_finished_sections();
-double section_end_ms(int section) const;
-int current_territory() const;
-void record_match(const SessionData& session);
-```
-
-`update_tallies()` recounts both seats' sections from the players' note judgments and drumroll hits every frame, and sums the human's sections into `player_total`.
-
-`current_territory()` returns the margin of the current section from `ai_territory_margin()` over the judged notes of both seats.
-
-`close_finished_sections()` closes every section whose end has passed (plus `Timing::BAD_EASY`): the human wins a section when the margin is not negative and the run was not skipped, the result is stored in `section_won`, the brain is told (`brain.on_section_end(margin)`) and the overlay marks the section. When the last section closes it records the match once.
-
-`record_match()` fills `ai_match` with the per-section tallies and win flags, `won` (a majority of sections) and `saves` (not auto-play, not a replay, not skipped, no support level). It stores the star count from the chart's level (1–10), resets the pending battle, saves the section wins locally and — when a seat code exists — submits `network.submit_ai_battle()` with a `good:ok:bad:drumroll:won` string per section.
-
-### Update
-
-```cpp
-void on_screen_start() override;
-Screens on_screen_end(Screens next_screen) override;
-std::optional<Screens> update() override;
-void draw() override;
-void update_loading_hold();
-void update_ai_skip();
-```
-
-`on_screen_start()` runs the base, creates the overlay, resets it and applies the layout.
-
-`update()` first applies `update_loading_hold()`: with the `ai_wait_loading_card` skin option, the clock is paused while the opening card is up and all input is dropped, so nothing typed during the load reaches the drums. Then the base 2P update runs; if it did not change screens and both players exist, the AI skip row and the tallies are updated and finished sections closed.
-
-`update_ai_skip()` offers the skip row from the AI's lane (the human's own hits are the only ones that cancel it) and forwards the count to `overlay->handle_skip()`.
-
-`draw()` falls back to the normal 2P draw when the overlay is not loaded. Otherwise it clears to black, draws the overlay's back layer with the clamped territory, moves both stage characters to either side of the overlay's border, draws the clash effect, the section progress and the front layer, then the lanes, both scoreboards, the AI's arcs and the finale. `SongInfo` goes to `SC::AI_GAME_SONG_INFO` when the skin defines it, otherwise through the normal overlay.
+`on_match_over()` calls `record_match()`. It fills `ai_match` with the per-section tallies and win flags, `won` (a majority of sections) and `saves` (not auto-play, not a replay, not skipped, no support level). It also stores the star count from the chart's level (1–10) and resets the pending battle. When the match saves, it saves the section wins locally. When a seat code also exists, it submits `network.submit_ai_battle()` with a `good:ok:bad:drumroll:won` string per section.
 
 ## AIResultScreen
 

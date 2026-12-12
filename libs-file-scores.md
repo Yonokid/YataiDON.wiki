@@ -51,7 +51,7 @@ void export_to_hiroba(const std::string& access_code, const std::string& player_
 void py_taiko_import(const fs::path& old_db_path);
 ```
 
-`apply_remote_scores()` writes a remote score only when it beats the local one (crown first, then score). `apply_remote_dans()` adds a `dan_scores` row for a course when the server's best result, score or arrival beats the local one. `export_to_hiroba()` submits every stored score through `network.submit_score()` with an empty input log; the entry screen calls it when a card account is imported. `py_taiko_import()` imports a PyTaiko database by matching its song names to locally parsed charts; it has no automatic call site in the current tree.
+`apply_remote_scores()` writes a remote score only when it beats the local one (crown first, then score). `apply_remote_dans()` adds a `dan_scores` row for a course when the server's best result, score or arrival beats the local one. `export_to_hiroba()` sends every stored score of the player to `network.import_scores()` as one JSON request (60 s timeout); the entry screen calls it when a card account is imported. The server clears the import flag only after it stored the scores, so a failed send is retried at the next login. `py_taiko_import()` imports a PyTaiko database by matching its song names to locally parsed charts; it has no automatic call site in the current tree.
 
 ## Hashes and paths
 

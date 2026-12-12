@@ -233,6 +233,8 @@
 - [campaign](scenes-campaign)
 - [waiwai](scenes-waiwai)
 - [ai_battle](scenes-ai-battle)
+- [online_battle](scenes-online-battle)
+- [section_battle](scenes-section-battle)
 - [enso_battle](scenes-enso-battle)
 - [tutorial](scenes-tutorial)
 - [game_over](scenes-game-over)

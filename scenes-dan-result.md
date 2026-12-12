@@ -63,7 +63,7 @@ void build_page2_timeline();
 void handle_input(double current_ms);
 ```
 
-Nothing happens in the first 500 ms of a page. After that a don — or a 30 s timeout — advances:
+Nothing happens in the first 500 ms of a page. After that the back key ends the credit (`begin_total_result()`, with the game-over overlay over this screen when that is the target). A don — or a 30 s timeout — advances:
 
 - While `congrats_showing`, input is ignored; the popup ends on its own.
 - While `celebrating`, a don after 3.5 s (or the timeout) either opens the congrats popup or starts the fade-out.
@@ -77,7 +77,7 @@ std::optional<Screens> update() override;
 void update_sounds(double now);
 ```
 
-`update()` advances the all-net icon, input, the sound cues, `page2_fade`, `fade_out`, the nameplate and the model. While celebrating, after 3 s it refreshes the nameplate from the just-updated `PlayerData` so the new dan badge appears. The congrats popup ends after `CONGRATS_END_MS`, or after the staff roll when the skin has one, and then starts the fade. A finished `fade_out` returns `Screens::DAN_SELECT`.
+`update()` advances the all-net icon, input, the sound cues, `page2_fade`, `fade_out`, the nameplate and the model. While celebrating, after 3 s it refreshes the nameplate from the just-updated `PlayerData` so the new dan badge appears. The congrats popup ends after `CONGRATS_END_MS`, or after the staff roll when the skin has one, and then starts the fade. A finished `fade_out` returns `Screens::DAN_SELECT`, or the credit-end screen after the back key.
 
 `update_sounds()` plays the page-1 plate sounds, then the page-2 cues: `total_intro`, `count_up_loop`, `achieve_tamashii` for a full gauge, `gauge_up_loop` / `gauge_down_loop` per filling row, `gauge_judgement` per row, the verdict stamp (`stamp_notclear`, `stamp_clear_normal`, `stamp_clear_upper`) and the matching voice line (a failed course also plays `atmos_fail`, a cleared one `atmos_clear`). The celebration adds `advance_intro`, `voice_advance` and `advance_shogo`; the congrats popup adds `voice_glad`, `popup_superlative` and, once the staff roll starts, stops `bgm` and plays `staffroll`.
 

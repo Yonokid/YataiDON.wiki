@@ -102,7 +102,7 @@ Touches on the drum are turned into virtual key codes (`TOUCH_L_KAT`, `TOUCH_R_K
 
 ### Back button
 
-Where `platform_touch_back_button()` is true (iOS, which has no system back), `draw_touch_drum()` first draws a **Back** pill in the top right corner of the canvas: 150×52 px at a 20 px margin (scaled), black at 70% with a white outline and white outlined text in the skin font, like the indicator bar. It is drawn on every screen, with or without the drum. Its window rectangle (render pixels over the render size) is stored each frame; a finger that lands in it pushes `keys.back_key` and is not passed on as a tap, a gesture or a drum hit.
+Where `platform_touch_back_button()` is true (iOS, which has no system back), `draw_touch_drum()` first draws a **Back** pill centered along the top edge of the canvas: 150×52 px at a 20 px margin (scaled), black at 70% with a white outline and white outlined text in the skin font, like the indicator bar. It is drawn on every screen, with or without the drum. Its window rectangle (render pixels over the render size) is stored each frame; a finger that lands in it pushes `keys.back_key` and is not passed on as a tap, a gesture or a drum hit.
 
 ### Second screen (dual-screen handhelds)
 

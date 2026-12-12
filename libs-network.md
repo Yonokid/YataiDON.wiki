@@ -26,6 +26,8 @@ The signed parameter list is a `std::map`, so parameters are canonicalised in ke
 
 Android builds pass `android_ca()` as the SSL options; it loads the platform CA store so HTTPS works with the NDK's curl.
 
+`OnlineSocket` (`online_socket.{h,cpp}`) opens the online battle WebSocket with libcurl's `curl_ws_*` API on a worker thread. The handshake carries the same signed headers for `GET /online/ws` with `access_code`. `send()` queues text frames and `receive()` drains whole incoming ones, and `close()` sends anything still queued before the close frame. libcurl answers server pings by itself but only flushes that pong on the next send, so an idle socket sends an empty unsolicited pong every 5 s. Without it, uvicorn's keepalive (20 s ping, 20 s to answer) drops a quiet socket after about 40 s. `OnlineSocket::available()` requires the client to be online and libcurl to list `wss`. cpr's bundled curl gets it from `ENABLE_WEBSOCKETS` in `cmake/deps.cmake`, and Linux system curl has it already. Builds without network support always report it unavailable.
+
 ## Online state
 
 ```cpp
@@ -67,7 +69,9 @@ const std::string& news() const;
 | `/update_paint` | POST | Save makeup (site only; owned makeup, or any with the unlock-all checkmark) |
 | `/submit_score` | POST | One play: score fields, input log, modifiers, gauge, judge params |
 | `/submit_dan` | POST | One dan attempt with its per-song rows |
-| `/song_ranking` | GET | Top three (name, score, crown) for a chart hash |
+| `/song_ranking` | GET | Top three (name, score, crown) for a chart hash. The client sends player 1's access code, and hiroba limits the list to the scope that player chose on the website (public, friends or rivals); friends are players they follow, rivals are mutual follows |
+| `/friends/follow` | POST, DELETE | Follow or unfollow a player by public id (website only) |
+| `/friends` | GET | Following, followers and rivals of the caller (website only) |
 | `/most_played_songs` | GET | Ten most played songs (all time); fetched once per session by `popular_rank(hash)` (1-10, 0 when unranked or offline, -1 while loading) or `popular_songs()` (title in the configured language + genre, nullptr while loading; Lua `network.popular_songs()`) |
 | `/leaderboard` | GET | Players by rating; fetched once per session by `top_players()` (the first 20 rated players as `{name, rating}`, nullptr while loading or offline; Lua `network.top_players()`) |
 | `/new_songs` | GET | The newest songs by the commit that added their chart (`limit`, 2 here); fetched once per session by `new_songs()` (title in the configured language + genre, nullptr while loading or offline; Lua `network.new_songs()`) |
@@ -76,14 +80,15 @@ const std::string& news() const;
 | `/gacha` | POST | Puchichara gacha |
 | `/kinotake` | POST | Kinotake play result |
 | `/don_points` | POST | Don point tally per scored song |
-| `/medals` | POST | Medal claim |
+| `/medals` | POST | Medal claim; `online_battle=true` doubles it |
 | `/revive_result` | POST | Whether a revive succeeded |
 | `/ai_battle` | GET/POST | AI battle status and result |
+| `/online/ws` | WebSocket | Online battle: matchmaking, song choice, live input relay and the final claims (`OnlineSocket`); see [[scenes-online-battle]] |
 | `/enso_battle` | GET/POST | Battle mode progress (`fetch_battle_status`) and song result (`submit_battle`); see [[scenes-enso-battle]] |
 | `/reward_shop`, `/reward_shop/buy` | GET/POST | Reward shop lineup and purchase |
 | `/campaign_costume` | POST | Unlock a campaign costume |
 | `/rewards` | GET | Owned cosmetics |
-| `/clear_import_flag` | POST | Acknowledge an account import |
+| `/import_scores` | POST | One-time import of the local `scores.db` as a JSON array in one request (`import_scores`); the server stores the rows without an input log and clears the import flag |
 
 ## API shape
 

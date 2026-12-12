@@ -25,7 +25,7 @@ Requires `global_data.config` and animation id 9 as a `FadeAnimation` (the selec
 
 A guest board (`guests_only(is_2p)`) keeps only the game tile and costumes. In 2P, when both seats are guests and the label exists, `waiwai_replaces_game()` swaps the game tile for `entry_waiwai`. In 2P the game tile's location becomes `SONG_SELECT_2P`.
 
-Font size comes from skin config `entry_box_text`; spacing from `entry_box_spacing`. A positive `y` spacing switches to a vertical carousel, otherwise tiles are laid out in a centred horizontal row using each box's width.
+Font size comes from skin config `entry_box_text`; spacing from `entry_box_spacing`. A positive `y` spacing switches to a vertical carousel, otherwise tiles are laid out in a centred horizontal row using each box's width sized for six boxes. A horizontal row shows at most six boards at once; moving the selection past either end scrolls the row so the selected board stays in view, and boards outside the window are not drawn or hit-tested.
 
 ## Members
 

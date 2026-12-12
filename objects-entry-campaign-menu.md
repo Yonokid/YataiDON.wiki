@@ -30,7 +30,7 @@ std::string get_choice();          // "skip" when nothing was picked
 
 ## Flow in the entry screen
 
-`update_campaign()` runs when the screen is in `SELECT_MODE`, a player has joined, no login is pending and the cloud animation is done. It fetches `network.active_campaigns()`, removes `mario` (that one is a costume bonus, not a menu entry) and then:
+`update_campaign()` runs when the screen is in `SELECT_MODE`, a player has joined, no login is pending and the cloud animation is done. It fetches `network.active_campaigns()`, removes `mario` (a costume bonus), `touhou` and `imas15` (play-count campaigns: Hiroba hands out one puchichara every three songs played on the cabinet while they run), none of which are menu entries, and then:
 
 - `kinotake` with a `campaign_event` script set `global_data.campaign.name = "kinotake"` and leave immediately.
 - An empty list skips the menu.

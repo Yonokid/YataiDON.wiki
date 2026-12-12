@@ -80,7 +80,7 @@ bool run_failed() const override;
 
 The score is derived from the two sessions: the gauge point from the mean of `gauge_length / 87`, the duet percent from weighted accuracy (`good × 2 + ok` over `judged × 2`), and the message tier from the point (50+ excellent, 35+ good, 17+ bad, otherwise very bad). `run_failed()` is true when either seat did not clear.
 
-`update()` advances the fade and the models, runs the shared input/timeout handling, then drives the overlay with the skip flag. `reveal_done` is set when the overlay is missing or finished, and `reveal_end_ms()` returns `0` until then so the base class keeps input locked. The overlay's `motion()` selects the model animation (`DON_MISS_NORMAL`, `DON_NORMAL`, `DON_SABI`). When the reveal is done the screen calls `begin_exit()`; a retry ends at `Screens::WAIWAI_RETRY_GAME`, a normal exit at `credit_end_screen()` or `Screens::WAIWAI_SONG_SELECT`.
+`update()` advances the fade and the models, runs the shared input/timeout handling, then drives the overlay with the skip flag. `reveal_done` is set when the overlay is missing or finished, and `reveal_end_ms()` returns `0` until then so the base class keeps input locked. The overlay's `motion()` selects the model animation (`DON_MISS_NORMAL`, `DON_NORMAL`, `DON_SABI`). The back key quits to the credit end while the reveal is still running (once the skip delay has passed). When the reveal is done the screen calls `begin_exit()`; a retry ends at `Screens::WAIWAI_RETRY_GAME`, a normal exit at `credit_end_screen()` or `Screens::WAIWAI_SONG_SELECT`.
 
 `draw()` draws the overlay, both models at (190, 470) and (1100, 470) × `screen_scale`, the overlay's front layer and the shared result overlay.
 

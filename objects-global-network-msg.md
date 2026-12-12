@@ -14,10 +14,10 @@ Loads the `NetworkMsg` class from `Scripts/global/network_msg.lua` with no argum
 ### Show, hide, update, draw
 
 ```cpp
-void show(const std::string& label);
+void show(const std::string& label, bool lock_input = true);
 void hide();
 ```
-Forward the label / hide request to the script and hold the engine input lock while the banner is up (via `set_modal_input_lock` in `libs/math/animation.h`), so presses made during a network wait are dropped instead of buffering for the screen behind it. The label is a key into the script's `NetworkMsg.LABELS` table; each key selects a bar frame, dots animation and text:
+Forward the label / hide request to the script. With `lock_input`, hold the engine input lock while the banner is up (via `set_modal_input_lock` in `libs/math/animation.h`), so presses made during a network wait are dropped instead of buffering for the screen behind it. The label is a key into the script's `NetworkMsg.LABELS` table; each key selects a bar frame, dots animation and text:
 
 | Label | Meaning |
 |---|---|
@@ -44,5 +44,6 @@ Draws the banner. The script owns position, bar frames and the fade in/out.
 
 - [[scenes-entry|Entry]] shows `clear_reading` while a login is pending or `network.probing()` is true, and hides it otherwise. The banner is part of the entry flow: the mode select does not become ready while a login is pending.
 - [[scenes-title|Title]] uses it for the tournament gacha: `clear_reading` while the request is in flight, then `clear_reading_ok` or `error_<code>` for two seconds before the capsule spins (or the tournament keeps playing). A missing access code shows `error_not_play` locally without contacting the server.
+- [[scenes-online-battle|Online Battle]] song select shows `online_searching` and `online_choosing` without the input lock, so back and quit still leave the queue.
 
 Related: [[libs-network|network]], [[objects-title-tournament-attract|TournamentAttract]].
