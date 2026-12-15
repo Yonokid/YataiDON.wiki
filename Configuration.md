@@ -11,7 +11,7 @@ The file is split into tables:
 | `[general]` | Language, offsets, score method, counters, skin updater, touch input |
 | `[audio]` | Output backend, device, sample rate, buffer size |
 | `[volume]` | Master and per-category volumes |
-| `[video]` | Fullscreen, borderless, FPS cap, vsync, renderer (bgfx) |
+| `[video]` | Fullscreen, borderless, FPS cap, vsync, renderer (bgfx), song videos |
 | `[paths]` | Active skin and song folders |
 | `[limits]` | Credit length, practice time limit, frozen timer |
 | `[keys]`, `[keys_1p]`, `[keys_2p]` | Keyboard bindings |
@@ -31,6 +31,7 @@ The file is split into tables:
 | `log_level` | `off`, `debug`, `info`, `warning`, `error`, `critical` |
 | `fps_counter` | Draw the FPS counter |
 | `judge_counter` | Draw the GOOD/OK/BAD counter during play |
+| `discord_rpc` | Show the current mode and song as Discord Rich Presence (desktop, default on) |
 | `show_timing_offset` | Show per-hit timing |
 | `song_timer` | Draw the song progress timer |
 | `display_bpm` | Show the current BPM |

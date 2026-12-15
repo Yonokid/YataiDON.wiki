@@ -70,6 +70,7 @@
 **libs/optional**
 - [fumen](libs-optional-fumen)
 - [card_reader](libs-optional-card-reader)
+- [discord_rpc](libs-optional-discord-rpc)
 - [gen3](libs-optional-gen3)
 - [gen4](libs-optional-gen4)
 - [nub](libs-optional-nub)

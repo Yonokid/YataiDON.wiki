@@ -1,6 +1,6 @@
 # Building on macOS
 
-The macOS target uses SDL3 and raylib (the default renderer) with CoreAudio. bgfx is not supported on macOS.
+The macOS target uses SDL3 with CoreAudio. The release CI builds with the bgfx renderer (Metal); raylib is the default for local builds.
 
 ## Prerequisites
 
@@ -40,7 +40,11 @@ There are no git submodules.
 ./build_re.sh
 ```
 
-The scripts copy the binary to `./YataiDON`.
+The scripts copy the binary to `./YataiDON`. To build the bgfx backend:
+
+```bash
+./build_release.sh --bgfx
+```
 
 > The build scripts use `nproc` to pick a job count, which macOS does not provide by default. Either install GNU coreutils and put its `nproc` on `PATH`, or run the CMake commands directly:
 

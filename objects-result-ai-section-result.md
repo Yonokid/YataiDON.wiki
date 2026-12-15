@@ -3,7 +3,7 @@
 ## Construction
 
 ```cpp
-explicit AISectionBoard(const AIMatchResult& match);
+explicit AISectionBoard(const AIMatchResult& match, bool players_page = false);
 ```
 
 Requires a Lua state. It builds a table with:
@@ -12,6 +12,7 @@ Requires a Lua state. It builds a table with:
 |---|---|
 | `sections[]` | Per section: `good`, `ok`, `bad`, `drumroll`, `won` |
 | `won` | Whether the match was won |
+| `players_page` | Kat also reaches a `players` mode (online battle) |
 
 and loads the `AISectionBoard` class with it. A missing script leaves `unavailable()` true and the screen falls back to the normal result layout.
 
@@ -23,12 +24,15 @@ void begin(const AIBattleProgress& progress);
 void update(double current_ms);
 bool decide();
 bool toggle();
+bool showing_players();       // Lua `mode` is "players"
 void draw_background();
 void draw();
 bool is_done();
 ```
 
 `decide()` and `toggle()` return whether Lua consumed the press (default `false`); `is_done()` defaults to `true`.
+
+In `players` mode the script draws only its button hints; the screen draws both score panels under them.
 
 `begin()` is called once, when the result score has been revealed and the server answer is available (or after a 5 s timeout). It passes either `nil` or a table:
 

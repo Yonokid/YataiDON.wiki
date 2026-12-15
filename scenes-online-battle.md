@@ -21,12 +21,12 @@ Source: `src/scenes/online_battle.{h,cpp}`. One match's state (the socket, the o
 
 1. **Search.** Select connects to `/online/ws` and sends every chart hash in the local library. The screen is dimmed with `online_searching` until a match is made.
 2. **Match.** Hiroba pairs the player with whoever has waited longest and owns at least one chart they have. That player hosts.
-3. **Song.** The host browses as usual. A **Shared Songs** folder (`online_shared_folder`, collection `ONLINE_SHARED`) holds the songs both players own. Picking a chart the opponent lacks plays `kat` and returns to browsing. The guest can't browse; it watches the host instead (see [Guest view](#guest-view)), with `online_choosing` shown above it. When the host's song arrives, the guest downloads it if it is an online-songs stub, then goes to the game. Autoplay is always off in this mode.
+3. **Song.** The host browses as usual, and may hand the pick to the opponent with the **Opponent Picks** box (`online_pass_folder`, collection `ONLINE_PASS`): the two swap roles, and the new picker can hand it back the same way. Below, "host" means whoever is picking. A **Shared Songs** folder (`online_shared_folder`, collection `ONLINE_SHARED`) holds the songs both players own. Picking a chart the opponent lacks plays `kat` and returns to browsing. The guest can't browse; it watches the host instead (see [Guest view](#guest-view)), with `online_choosing` shown above it. When the host's song arrives, the guest downloads it if it is an online-songs stub, then goes to the game. Autoplay is always off in this mode.
 4. **Start.** Each game screen reports it has loaded and holds its clock until Hiroba's start time (2 s after both have loaded). Both songs then begin together. With the `ai_wait_loading_card` screen option, the report waits until the loading card is gone (`loading_card_up()`). Otherwise the card's own hold would pause the chart again after the start.
 
 Skins draw the arena and the result board on `ONLINE_GAME` and `ONLINE_RESULT` the same way as on `AI_GAME` and `AI_RESULT`. YataiDONNijiiro does this with `AIB.screen()` in `global/ai_battle.lua`, which reports the online screens under the AI names.
 5. **Play.** Each side sends new hits on the frame they happen, together with how far its chart has played. When there are no hits, it sends that progress every 50 ms. Hits are in chart time and both charts run in step, so audio offsets cancel out. An opponent's hit arrives about half the ping late, so the opponent's sounds are muted (`AudioEngine::mute_player_sounds`, which drops everything played in their `PlayerSoundScope`) and only their lane shows their hits. The screen also turns off 2P audio (`two_player_audio()` is false), so your own hitsounds play centred instead of panned to your side. The opponent's lane replays them, see [Live replay](#live-replay).
-6. **Finish.** When the last section closes, the client sends its section count with its full input log and judge params. The result screen shows the section board.
+6. **Finish.** When the last section closes, the client sends its section count with its full input log and judge params. The result screen shows the section board. Its Kat button cycles three pages: the section summary, the per-section detail, and both players' score panels laid out like a 2P result.
 
 There is no select timer, pause menu, restart or mode switch. Instead, a host who chooses for 60 s without any input (keys, drum, touch or gamepad, from `get_last_input_ms()`) leaves the match and returns to entry; the guest then searches again. The back key in the game leaves the match, which is a forfeit. If the opponent leaves before the start, the game returns to select. During the song their lane stops and `online_opponent_left` is shown. In select the search starts over.
 
@@ -62,6 +62,8 @@ Messages are JSON text frames:
 | client → server | `hello {hashes}` |
 | server → client | `waiting`; `matched {host, opponent}`, the host also gets `shared` |
 | host → server → guest | `view {list?, cursor?, diff? \| diff_closed?, close?}`, until the song is picked |
+| host → server | `pass`, until the song is picked |
+| server → guest | `pick {shared}`: the guest is now the host |
 | host → server → guest | `song {hash, difficulty}` |
 | client → server | `loaded`; then server → both `start {in_ms}` |
 | client → server → opponent | `inputs {log: [[ms, type]…], through_ms}` |
@@ -80,6 +82,7 @@ A song played to the end in an online battle pays double [[scenes-reward-shop|Do
 |---|---|
 | `entry_online_battle`, `entry_online_battle_desc` | Entry board and its description |
 | `online_shared_folder` | The host's shared songs folder |
+| `online_pass_folder` | The box that hands the pick to the opponent |
 | `online_searching` | Select, while searching |
 | `online_choosing` | Select, guest waiting for the host's song |
 | `online_opponent_left` | Game, after the opponent left |

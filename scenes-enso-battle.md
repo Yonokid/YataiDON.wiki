@@ -98,7 +98,7 @@ The rules live in `objects/game/battle_match.h`.
 
 ### Stage and boss
 
-There is no stage choice: each song is fought on the furthest stage the player has opened. Without Hiroba progress it is stage 1. Even stages and the EX stage (`BATTLE_EX_STAGE`, 11) are boss stages (`battle_is_boss_stage`). On a boss stage:
+Each song is fought on the furthest stage the player has opened. Once the stage 10 boss has fallen and the bond level is 65, the website can pick any opened stage instead (the EX stage only once it is open); picking the furthest one returns to following progress. There is no stage choice in the game itself. Without Hiroba progress it is stage 1. Even stages and the EX stage (`BATTLE_EX_STAGE`, 11) are boss stages (`battle_is_boss_stage`). On a boss stage:
 
 - There are no minor enemies. Every hit, roll and special move damages the boss.
 - The boss's HP and maximum come from Hiroba, which keeps them per player and stage (see [Progress](#progress)). Its HP carries across songs and credits. Only a song played to the end counts, so a song that is quit does not.

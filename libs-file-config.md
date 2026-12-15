@@ -51,6 +51,7 @@ Defaults come from the `get_config()` fallbacks, not the in-class initialisers (
 | `general.touch_input` | `true` on Android/iOS, else `false` |
 | `general.skin_updater` | `true` |
 | `general.auto_update` | `true` |
+| `general.discord_rpc` | `true` |
 | `limits.timer_frozen` | `true` |
 | `limits.practice_time_limit` | `120` seconds |
 | `network.access_code_1`, `_2` | `"0"`, `"1"` |

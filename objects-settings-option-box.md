@@ -27,7 +27,7 @@ struct ConfigRef {
 | `keys_1p/`, `keys_2p/`, `gamepad_1p/`, `gamepad_2p/` | `left_kat`, `left_don`, `right_don`, `right_kat` |
 | `audio/` | `device_type`, `device`, `sample_rate`, `buffer_size` |
 | `volume/` | `sound`, `music`, `voice`, `hitsound`, `attract_mode` |
-| `video/` | `fullscreen`, `borderless`, `target_fps`, `vsync` |
+| `video/` | `fullscreen`, `borderless`, `target_fps`, `vsync`, `song_videos` |
 
 `nameplate_*` paths point at the `scores_manager` player-data cache, not at `Config`, so name and title edits are stored in `scores.db`.
 
